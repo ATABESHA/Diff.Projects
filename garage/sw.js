@@ -1,5 +1,5 @@
 // Garage service worker: app works offline after the first visit.
-const CACHE = 'garage-v2';
+const CACHE = 'garage-v3';
 const SHELL = ['./', './index.html', './manifest.json', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
