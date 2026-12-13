@@ -65,22 +65,20 @@ h1.title{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:8px 2px 4px
 .ellipsis{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ============ HERO ============ */
-.hero{position:relative;height:290px;margin:-10px -16px 0;margin-top:calc(-10px - env(safe-area-inset-top));padding-top:env(safe-area-inset-top);overflow:hidden;border-radius:0 0 30px 30px}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 32%,rgba(0,0,0,0) 55%,var(--bg) 100%)}
-.hero.floating{margin:0;margin-top:var(--home-top,0px);padding-top:0;border-radius:26px;height:270px}
-.hero.floating .shade{background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 32%,rgba(0,0,0,0) 58%,rgba(0,0,0,.55) 100%)!important}
+.hero{position:relative;height:calc(300px + var(--home-top,70px) + env(safe-area-inset-top));margin:-10px -16px 0;margin-top:calc(-10px - env(safe-area-inset-top));padding-top:env(safe-area-inset-top);overflow:hidden}
+.hero img{position:absolute;left:0;right:0;bottom:0;width:100%;height:calc(100% - env(safe-area-inset-top) - var(--home-top,70px) + 40px);object-fit:cover;object-position:center 60%;transition:opacity .5s;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 72%,transparent 100%)}
+.hero .shade{display:none}
 :is([data-theme="alpine"],[data-theme="ice"],[data-theme="sand"],[data-theme="paper"]) .hero .shade{background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,0) 60%,var(--bg) 100%)}
-.hero-top{position:relative;z-index:2;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:10px;padding:12px 16px 0;color:#fff}
-.round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:relative;color:#fff}
+.hero-top{position:relative;z-index:2;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:10px;padding:12px 16px 0;color:var(--text)}
+.round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--border);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:relative;color:var(--text)}
 .round .badge[hidden]{display:none}
 .round .badge{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:700;display:grid;place-items:center}
 .car-name{text-align:center;min-width:0}
-.car-name b{display:block;font-size:20px;font-weight:700;letter-spacing:.01em;text-shadow:0 2px 12px rgba(0,0,0,.6)}
-.car-name span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
-.hero-chips{position:absolute;z-index:2;left:16px;right:16px;bottom:14px;display:flex;gap:8px;flex-wrap:wrap}
+.car-name b{display:block;font-size:20px;font-weight:700;letter-spacing:.01em}
+.car-name span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero-chips{position:absolute;z-index:2;left:16px;right:16px;bottom:22px;justify-content:center;display:flex;gap:8px;flex-wrap:wrap}
 .hero-chips .pill{background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-:is([data-theme="alpine"],[data-theme="ice"],[data-theme="sand"],[data-theme="paper"]) .hero:not(.floating) .hero-chips .pill{background:rgba(255,255,255,.85);color:var(--text)}
+:is([data-theme="alpine"],[data-theme="ice"],[data-theme="sand"],[data-theme="paper"]) .hero-chips .pill{background:rgba(255,255,255,.85);color:var(--text)}
 .hero-chips .pill svg{width:14px;height:14px}
 .hero .flash{position:absolute;z-index:1;bottom:30%;width:46%;height:40%;opacity:0;pointer-events:none;background:radial-gradient(closest-side,rgba(255,165,30,.85),rgba(255,140,0,0));mix-blend-mode:screen}
 .hero .flash.l{left:-8%}.hero .flash.r{right:-8%}
@@ -568,8 +566,7 @@ let editing = false;
 function renderHome(){
   const c = car();
   const hero = $('#hero');
-  const top = S.homeTop ?? 118;
-  hero.classList.toggle('floating', top>0);
+  const top = S.homeTop ?? 70;
   document.documentElement.style.setProperty('--home-top', top+'px');
   $('#heroImg').src = photoSrc(c, c.st.lights);
   hero.classList.toggle('lights', !!c.st.lights && !(c.photo||'').startsWith('preset:front'));
@@ -705,8 +702,8 @@ function renderSet(){
     <div class="accents" style="margin-top:0"><button class="chip ${!S.accent?'on':''}" data-act="accent" data-v="">Theme</button>
       ${ACCENTS.map(c=>`<button class="acc-dot ${S.accent===c?'on':''}" style="background:${c}" data-act="accent" data-v="${c}" aria-label="Accent ${c}"></button>`).join('')}
       <label class="acc-pick ${S.accent&&!ACCENTS.includes(S.accent)?'on':''}" aria-label="Custom colour"><input type="color" id="accPick" value="${S.accent||'#ff7a1a'}"></label></div>
-    <div class="set-lbl" style="margin-top:20px">Home photo position</div>
-    <div class="row"><input type="range" min="0" max="200" step="2" id="topRange" value="${S.homeTop ?? 118}" class="grow"><span class="muted" id="topVal" style="width:54px;text-align:right;font-size:13px"></span></div>
+    <div class="set-lbl" style="margin-top:20px">Car photo height on home</div>
+    <div class="row"><input type="range" min="0" max="200" step="2" id="topRange" value="${S.homeTop ?? 70}" class="grow"><span class="muted" id="topVal" style="width:54px;text-align:right;font-size:13px"></span></div>
   </div>
   <div class="sec-h"><h2>${ic('i-info')}General</h2></div>
   <div class="card"><div class="f"><label>Currency</label><select id="curSel">${['EUR','USD','GBP','GEL','CHF','PLN'].map(x=>`<option ${S.currency===x?'selected':''}>${x}</option>`).join('')}</select></div></div>
@@ -717,8 +714,8 @@ function renderSet(){
     <button class="li" data-act="reset"><div class="ico" style="color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)">${ic('i-trash')}</div><div class="grow"><div class="t" style="color:var(--bad)">Reset app</div><div class="s">Delete everything on this device</div></div></button>
   </div>
   <p class="muted" style="text-align:center;font-size:12px;margin-top:22px">Garage v1.1 · data is stored on this device only<br>Lock, lights and hazard are app states for now — not connected to the car yet.</p>`;
-  const tr=$('#topRange'), tv=$('#topVal'); const tl=()=>tv.textContent = +tr.value ? tr.value+' px' : 'Top';
-  tl(); tr.oninput = () => { S.homeTop = +tr.value; tl(); save(); };
+  const tr=$('#topRange'), tv=$('#topVal'); const tl=()=>tv.textContent = tr.value+' px';
+  tl(); tr.oninput = () => { S.homeTop = +tr.value; tl(); document.documentElement.style.setProperty('--home-top', tr.value+'px'); save(); };
   $('#accPick').oninput = e => { S.accent = e.target.value; save(); applyTheme(); };
   $('#accPick').onchange = () => renderSet();
   $('#curSel').onchange = e => { S.currency = e.target.value; save(); toast('Currency set to '+S.currency); };
