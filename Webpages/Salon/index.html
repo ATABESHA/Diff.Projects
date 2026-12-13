@@ -9,7 +9,7 @@
 <meta name="claude:search" content="Web completa de una peluquería premium ficticia llamada Maison Élan, en negro, marfil, beige y dorado. Incluye portada, servicios con precios, galería con antes y después, reservas online por pasos con profesional, día y hora, equipo, opiniones y contacto con horarios. Es una plantilla de sitio web de salón de belleza o barbería lista para personalizar.">
 <meta name="description" content="Maison Élan, peluquería en Madrid: cortes de mujer y hombre, coloración, balayage, peinados para eventos, tratamientos, alisados y barbería. Reserva tu cita online en un minuto.">
 <meta name="keywords" content="peluquería Madrid, balayage, mechas, corte de pelo, barbería, peinados de novia, alisado, tratamientos capilares">
-<meta name="theme-color" content="#0f0e0c">
+<meta name="theme-color" content="#0b0a09">
 <link rel="canonical" href="https://www.maisonelan.es/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Maison Élan · Tu estilo, nuestra pasión">
@@ -23,8 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#faf7f2,#0f0e0c);--ink:light-dark(#171411,#f2ece3);--mute:light-dark(#6b6258,#a99f92);--card:light-dark(#ffffff,#1a1815);--beige:light-dark(#ece3d6,#24201b);--line:light-dark(#e2d8c9,#332d25);--gold:#b8924f;--gold2:#d9bc85;--noir:#0f0e0c;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif;--r:18px}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0f0d0c;--ink:#efe6da;--mute:#a3978a;--card:#171412;--beige:#141110;--line:#2a241f;--gold:#c49a74;--gold2:#e2c3a1;--noir:#0b0a09;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif;--r:18px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--ink);font:300 17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -36,7 +35,7 @@ section{padding:clamp(72px,10vw,128px) 0}
 .kick{font:500 14px var(--sans);color:var(--gold);margin:0 0 14px;display:flex;align-items:center;gap:12px}.kick::before{content:"";width:32px;height:1px;background:var(--gold)}
 .lead{color:var(--mute);max-width:620px;margin:18px 0 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;border-radius:999px;font:500 15px var(--sans);letter-spacing:.06em;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s,background .25s,color .25s,box-shadow .25s}
-.btn:hover{transform:translateY(-2px)}.btn.gold{background:linear-gradient(135deg,#c9a463,#a8833f);color:#fff;box-shadow:0 10px 30px -10px rgba(184,146,79,.7)}.btn.ghost{border-color:currentColor;background:transparent}
+.btn:hover{transform:translateY(-2px)}.btn.gold{background:linear-gradient(180deg,#bd916e,#7a553c);color:#fff6ea;box-shadow:inset 0 1px 0 rgba(255,236,212,.5),0 0 0 3px var(--bg),0 0 0 4px rgba(196,154,116,.6),0 14px 34px -14px rgba(196,154,116,.7)}.btn.gold:hover{background:linear-gradient(180deg,#cfa27e,#8a6045)}.btn.ghost{border-color:currentColor;background:transparent}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
 .sample{font-size:13px;color:var(--mute);margin-top:22px;font-style:italic}
@@ -53,7 +52,7 @@ section{padding:clamp(72px,10vw,128px) 0}
 .logo b{font:500 29px var(--serif);letter-spacing:.02em}.logo small{font:400 11px var(--sans);letter-spacing:.32em;color:var(--gold2);margin-top:4px}
 .top.solid .logo small{color:var(--gold)}
 .nav{display:flex;gap:28px;margin-left:auto}
-.nav a{text-decoration:none;font-size:15px;position:relative;padding:6px 0}
+.nav a{text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;position:relative;padding:6px 0}.nav a:hover{color:var(--gold2)}
 .nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold);transition:right .3s}.nav a:hover::after{right:0}
 .top .btn{min-height:44px;padding:0 22px;font-size:13px}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer}
@@ -62,7 +61,7 @@ section{padding:clamp(72px,10vw,128px) 0}
 @media(max-width:980px){
  .burger{display:block}.top .btn.desk{display:none}
  .nav{position:fixed;inset:76px 0 auto;flex-direction:column;gap:0;background:var(--bg);color:var(--ink);padding:10px 24px 28px;box-shadow:0 20px 40px -20px rgba(0,0,0,.4);transform:translateY(-12px);opacity:0;pointer-events:none;transition:.3s}
- .nav a{font:500 26px var(--serif);padding:14px 0;border-bottom:1px solid var(--line)}
+ .nav a{font:500 26px var(--serif);letter-spacing:0;text-transform:none;padding:14px 0;border-bottom:1px solid var(--line)}
  .menu-open .nav{transform:none;opacity:1;pointer-events:auto}
  .menu-open .top{background:var(--bg);color:var(--ink)}
 }
@@ -79,28 +78,54 @@ section{padding:clamp(72px,10vw,128px) 0}
 </header>
 
 <style>
-.hero{position:relative;min-height:100svh;display:grid;align-items:end;color:#f6efe4;background:#0f0e0c;padding:0;overflow:hidden}
-.hero-art{position:absolute;inset:0}.hero-art svg{width:100%;height:100%;animation:kb 24s ease-in-out infinite alternate}
-@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1) translate(-1%,1%)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,14,12,.55) 0%,rgba(15,14,12,.05) 35%,rgba(15,14,12,.55) 62%,rgba(15,14,12,.95) 100%)}
-.hero .wrap{position:relative;z-index:2;padding-bottom:clamp(56px,9vh,110px);padding-top:140px;width:100%}
-.hero h1{font-size:clamp(48px,8.4vw,112px);font-weight:400;max-width:12ch;letter-spacing:-.01em}
-.hero h1 em{font-style:italic;color:var(--gold2)}
-.hero p{font-size:clamp(17px,1.6vw,20px);max-width:520px;color:#e6dccd;margin:24px 0 36px}
-.hero .acts{display:flex;flex-wrap:wrap;gap:14px}
-.hero .btn.ghost{color:#f6efe4}
-.hero-meta{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:56px;padding-top:24px;border-top:1px solid rgba(217,188,133,.3);font-size:14px;color:#cfc3b2}
-.hero-meta b{color:#f6efe4;font-weight:500}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;color:#f1e8dc;background:#0b0a09;padding:0;overflow:hidden}
+.hero-art{position:absolute;inset:0}.hero-art svg{width:100%;height:100%}
+.hero-art::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(11,10,9,.96) 0%,rgba(11,10,9,.82) 30%,rgba(11,10,9,0) 56%)}
+.hero-in{position:relative;z-index:2;width:100%;padding-top:120px;padding-bottom:70px}
+.hero-tx{max-width:560px}
+.hero h1{font-size:clamp(46px,6.3vw,94px);font-weight:400;line-height:.98;text-transform:uppercase;letter-spacing:.01em}
+.hero h1 em{display:block;font-style:italic;text-transform:none;font-size:.86em;background:linear-gradient(95deg,#f0d9bd,#c49a74 55%,#9c6f4f);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.hero p{font-size:clamp(17px,1.4vw,19px);color:#c9bdac;max-width:440px;margin:22px 0 34px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:16px}
+.hero .btn.ghost{color:#e2c3a1;border-color:rgba(226,195,161,.45)}
+.feats{list-style:none;margin:54px 0 0;padding:0;max-width:400px}
+.feats li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(196,154,116,.16)}
+.feats li::before{content:"";position:absolute;right:calc(100% + 14px);top:50%;width:50vw;height:1px;background:linear-gradient(90deg,transparent,rgba(196,154,116,.55))}
+.feats li::after{content:"";position:absolute;left:-18px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;border:1px solid #c49a74;background:#0b0a09}
+.feats svg{width:30px;height:30px;stroke:#c49a74;fill:none;stroke-width:1.3}
+.feats b{display:block;font-weight:500;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#efe6da}
+.feats span{font-size:14px;color:#94897c}
 .hero .in1{animation:up 1.1s .1s both}.hero .in2{animation:up 1.1s .3s both}.hero .in3{animation:up 1.1s .5s both}.hero .in4{animation:up 1.1s .7s both}
 @keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.tw{animation:tw 3.2s ease-in-out infinite}@keyframes tw{50%{opacity:.15}}
+.sway{animation:sway 7s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes sway{50%{transform:rotate(2.5deg)}}
+.lay{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:1100px) and (min-width:761px){.hero-art::before{background:linear-gradient(90deg,rgba(11,10,9,.96) 0%,rgba(11,10,9,.85) 42%,rgba(11,10,9,.2) 75%)}}
+@media(max-width:760px){
+ .hero{display:block;min-height:0}
+ .hero-art{position:relative;height:62svh;min-height:400px;max-height:560px}
+ .hero-art::before{background:linear-gradient(180deg,rgba(11,10,9,.55) 0%,rgba(11,10,9,0) 22%,rgba(11,10,9,0) 62%,#0b0a09 100%)}
+ .hero-in{padding-top:0;margin-top:-70px;padding-bottom:48px}
+ .hero h1{font-size:clamp(40px,11.6vw,54px)}
+ .hero p{font-size:16px;margin:16px 0 24px}
+ .hero .acts{flex-direction:column;gap:12px}.hero .acts .btn{width:100%;min-height:54px}
+ .feats{margin-top:34px;max-width:none;padding-left:18px}
+ .feats li{padding:11px 0}.feats li::before{width:18px}
+}
 </style>
 <section class="hero" id="inicio" aria-label="Portada">
- <div class="hero-art" id="heroArt" role="img" aria-label="Interior del salón con espejos arqueados, lámparas doradas y sillones de peluquería"></div>
- <div class="wrap">
-  <h1 class="in1">Tu estilo, <em>nuestra pasión</em></h1>
-  <p class="in2">Realzamos tu belleza con creatividad, experiencia y las últimas tendencias.</p>
-  <div class="acts in3"><a class="btn gold" href="#reservar">RESERVAR CITA</a><a class="btn ghost" href="#servicios">DESCUBRIR SERVICIOS</a></div>
-  <div class="hero-meta in4"><span><b>Mar – Vie</b> 10:00 – 20:00</span><span><b>Sábado</b> 9:00 – 15:00</span><span><b>Serrano 48</b>, Madrid</span></div>
+ <div class="hero-art" id="heroArt" role="img" aria-label="Productos capilares Maison Élan sobre un pedestal de mármol y bronce, con flores metálicas"></div>
+ <div class="wrap hero-in">
+  <div class="hero-tx">
+   <h1 class="in1">Tu estilo, <em>nuestra pasión</em></h1>
+   <p class="in2">Realzamos tu belleza con creatividad, experiencia y las últimas tendencias.</p>
+   <div class="acts in3"><a class="btn gold" href="#reservar">RESERVAR CITA</a><a class="btn ghost" href="#servicios">DESCUBRIR SERVICIOS</a></div>
+   <ul class="feats in4">
+    <li><svg viewBox="0 0 32 32"><circle cx="8" cy="24" r="4"/><circle cx="16" cy="26" r="4"/><path d="M10.5 21L26 5M14 22.5L22 6"/></svg><div><b>Estilistas expertos</b><span>Formación continua en tendencias</span></div></li>
+    <li><svg viewBox="0 0 32 32"><path d="M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z"/><path d="M12 20a4 4 0 0 0 4 4"/></svg><div><b>Productos premium</b><span>Cosmética profesional de alta gama</span></div></li>
+    <li><svg viewBox="0 0 32 32"><path d="M16 3l2.6 8.4L27 14l-8.4 2.6L16 25l-2.6-8.4L5 14l8.4-2.6z"/><path d="M25 23l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg><div><b>Diagnóstico a medida</b><span>Un look pensado solo para ti</span></div></li>
+   </ul>
+  </div>
  </div>
 </section>
 
@@ -202,9 +227,7 @@ section{padding:clamp(72px,10vw,128px) 0}
 .days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
 .day{flex:none;width:68px;min-height:78px;scroll-snap-align:start;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:400 13px/1.25 var(--sans);transition:.2s}
 .day b{display:block;font:500 24px var(--serif);margin:2px 0}
-.day:hover{border-color:var(--gold)}.day[aria-pressed=true]{background:var(--noir);color:#f6efe4;border-color:var(--noir)}
-:root[data-theme=dark] .day[aria-pressed=true]{background:var(--gold)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .day[aria-pressed=true]{background:var(--gold)}}
+.day:hover{border-color:var(--gold)}.day[aria-pressed=true]{background:linear-gradient(180deg,#bd916e,#7a553c);color:#fff6ea;border-color:var(--gold)}
 .day:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
 .times{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin-top:16px}
 .times .opt{align-items:center;min-height:46px;padding:8px}
@@ -215,8 +238,8 @@ section{padding:clamp(72px,10vw,128px) 0}
 .f input,.f textarea{width:100%;font:400 16px var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:52px;transition:border-color .2s}
 .f input:focus,.f textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 25%,transparent)}
 .f.full{grid-column:1/-1}.f textarea{min-height:90px;resize:vertical}
-.f .err{color:#b3412e;font-size:13px;min-height:18px;display:block;margin-top:4px}
-.f.bad input{border-color:#b3412e}
+.f .err{color:#e0826f;font-size:13px;min-height:18px;display:block;margin-top:4px}
+.f.bad input{border-color:#e0826f}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);grid-column:1/-1}
 .chk input{width:20px;height:20px;accent-color:var(--gold);margin-top:2px;flex:none}
 .sum{position:sticky;top:96px;background:var(--noir);color:#f2ece3;border:0}
@@ -357,7 +380,7 @@ section{padding:clamp(72px,10vw,128px) 0}
 .soc{display:flex;gap:10px}
 .soc a{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.25s}
 .soc a:hover{background:var(--gold);border-color:var(--gold);color:#fff}.soc svg{width:20px;height:20px}
-.map{position:relative;border-radius:24px;overflow:hidden;min-height:420px;background:#e9e1d3;border:1px solid var(--line)}
+.map{position:relative;border-radius:24px;overflow:hidden;min-height:420px;background:#191613;border:1px solid var(--line)}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
 .map .card{position:absolute;left:18px;right:18px;bottom:18px;background:var(--card);border-radius:16px;padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
 .map .card b{font:500 20px var(--serif);display:block}.map .card span{font-size:14px;color:var(--mute)}
@@ -385,14 +408,14 @@ section{padding:clamp(72px,10vw,128px) 0}
    <div class="map rv" id="map">
     <!-- En la web real, sustituye este mapa ilustrado por: <iframe src="https://www.google.com/maps?q=Calle+de+Serrano+48+Madrid&output=embed" width="100%" height="100%" style="border:0" loading="lazy" title="Mapa"></iframe> -->
     <svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-     <rect width="600" height="460" fill="#ece5d8"/>
-     <g fill="#e2d9c8"><rect x="20" y="20" width="150" height="110" rx="6"/><rect x="200" y="20" width="170" height="110" rx="6"/><rect x="400" y="20" width="180" height="110" rx="6"/><rect x="20" y="160" width="150" height="120" rx="6"/><rect x="400" y="160" width="180" height="120" rx="6"/><rect x="20" y="310" width="150" height="130" rx="6"/><rect x="200" y="310" width="170" height="130" rx="6"/><rect x="400" y="310" width="180" height="130" rx="6"/></g>
-     <rect x="200" y="160" width="170" height="120" rx="6" fill="#d5dcc3"/>
-     <g stroke="#fff" stroke-width="16"><path d="M0 145H600M0 295H600M185 0V460M385 0V460"/></g>
-     <path d="M-20 420 L620 40" stroke="#f6f1e8" stroke-width="22"/>
-     <text x="392" y="232" fill="#a2967f" font-family="Jost" font-size="13" transform="rotate(90 392 232)">C. de Serrano</text>
-     <text x="40" y="140" fill="#a2967f" font-family="Jost" font-size="13">C. de Goya</text>
-     <g class="pin"><path d="M385 268c-16-22-26-35-26-48a26 26 0 0 1 52 0c0 13-10 26-26 48z" fill="#0f0e0c"/><circle cx="385" cy="220" r="10" fill="#d9bc85"/></g>
+     <rect width="600" height="460" fill="#191613"/>
+     <g fill="#221d19"><rect x="20" y="20" width="150" height="110" rx="6"/><rect x="200" y="20" width="170" height="110" rx="6"/><rect x="400" y="20" width="180" height="110" rx="6"/><rect x="20" y="160" width="150" height="120" rx="6"/><rect x="400" y="160" width="180" height="120" rx="6"/><rect x="20" y="310" width="150" height="130" rx="6"/><rect x="200" y="310" width="170" height="130" rx="6"/><rect x="400" y="310" width="180" height="130" rx="6"/></g>
+     <rect x="200" y="160" width="170" height="120" rx="6" fill="#1d2119"/>
+     <g stroke="#2e2721" stroke-width="16"><path d="M0 145H600M0 295H600M185 0V460M385 0V460"/></g>
+     <path d="M-20 420 L620 40" stroke="#3a3129" stroke-width="22"/>
+     <text x="392" y="232" fill="#7d6f60" font-family="Jost" font-size="13" transform="rotate(90 392 232)">C. de Serrano</text>
+     <text x="40" y="140" fill="#7d6f60" font-family="Jost" font-size="13">C. de Goya</text>
+     <g class="pin"><path d="M385 268c-16-22-26-35-26-48a26 26 0 0 1 52 0c0 13-10 26-26 48z" fill="#c49a74"/><circle cx="385" cy="220" r="10" fill="#0f0d0c"/></g>
      <ellipse cx="385" cy="272" rx="14" ry="4" fill="#000" opacity=".15"/>
     </svg>
     <div class="card"><div><b>Maison Élan</b><span>Serrano 48 · Metro Serrano (L4)</span></div><a class="btn gold" href="https://www.google.com/maps/search/?api=1&query=Calle+de+Serrano+48+Madrid" target="_blank" rel="noopener">Cómo llegar</a></div>
@@ -446,14 +469,6 @@ body.inbk .fab{opacity:0;pointer-events:none;transform:scale(.6)}
  .top .wrap{height:64px}.logo b{font-size:24px}.logo small{font-size:9.5px;letter-spacing:.28em}
  .nav{inset:calc(64px + env(safe-area-inset-top)) 0 auto;max-height:calc(100svh - 64px);overflow:auto}
  html{scroll-padding-top:64px}
- /* Portada */
- .hero{min-height:100svh}
- .hero .wrap{padding-top:120px;padding-bottom:max(36px,calc(env(safe-area-inset-bottom) + 28px))}
- .hero h1{font-size:clamp(46px,13.5vw,60px);line-height:1}
- .hero p{font-size:17px;margin:18px 0 26px}
- .hero .acts{flex-direction:column;gap:10px}.hero .acts .btn{width:100%;min-height:54px}
- .hero-meta{margin-top:30px;padding-top:18px;gap:6px 18px;font-size:13px}
- .hero::after{background:linear-gradient(180deg,rgba(15,14,12,.5) 0%,rgba(15,14,12,.1) 28%,rgba(15,14,12,.7) 55%,rgba(15,14,12,.97) 100%)}
  /* Servicios: tarjetas horizontales compactas */
  .svc-head{margin-bottom:28px}.svc-head .btn{display:none}
  .grid{gap:12px}
@@ -520,8 +535,25 @@ body.inbk .fab{opacity:0;pointer-events:none;transform:scale(.6)}
 @media(max-width:380px){
  .svc .ph{width:30%}.svc p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
  .times{grid-template-columns:repeat(3,minmax(0,1fr))}
- .hero-meta span:last-child{display:none}
 }
+</style>
+
+<style>
+/* ===== Acabado oscuro de lujo ===== */
+#servicios,#nosotros{background:radial-gradient(70% 60% at 100% 0%,rgba(196,154,116,.10),transparent 60%),var(--bg)}
+#reservar,#contacto{background:radial-gradient(60% 50% at 0% 100%,rgba(196,154,116,.09),transparent 60%),var(--beige)}
+.svc{background:linear-gradient(180deg,#1a1714,#141110)}
+.svc:hover{border-color:rgba(196,154,116,.55);box-shadow:0 30px 60px -30px rgba(0,0,0,.9),0 0 0 1px rgba(196,154,116,.25)}
+.svc h3,.tm h3{color:#f1e8dc}.price{color:var(--gold2)}
+.panel{background:linear-gradient(180deg,#1a1714,#151210)}
+.sum{background:#0b0a09;border:1px solid var(--line)}
+.opt,.day,.f input,.f textarea{background:#110f0d}
+.ab-art::after{border-color:rgba(226,195,161,.45)}
+.tm .ph{box-shadow:0 0 0 1px var(--line),0 0 0 8px var(--bg),0 0 0 9px var(--gold)}
+.top.solid{background:rgba(11,10,9,.86)}
+.kick{color:var(--gold2)}.kick::before{background:linear-gradient(90deg,transparent,var(--gold))}
+h2{color:#f3ebe0}
+.modal .box{border:1px solid var(--line)}
 </style>
 
 <script>
@@ -540,6 +572,8 @@ const HAIR={
  updo:'M104 132C100 86 200 86 196 132C186 110 116 110 104 132ZM150 52a30 30 0 1 1 0 60a30 30 0 1 1 0-60Z',
  sleek:'M92 150C86 64 214 64 208 150L208 330C190 330 186 300 186 182L114 182C114 300 110 330 92 330Z'
 };
+const LONG=['long','wave','bob','sleek'];
+const FRINGE='M98 160C88 72 212 72 202 160C198 134 186 118 164 112C150 128 124 132 108 128C102 138 99 148 98 160Z';
 const BEARD='M108 160C112 214 132 236 150 236C168 236 188 214 192 160C182 190 170 200 150 200C130 200 118 190 108 160Z';
 function figure(o){
  const id='g'+(++uid);
@@ -549,79 +583,121 @@ function figure(o){
  <linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${o.hc[0]}"/><stop offset="${o.hc[2]??1}" stop-color="${o.hc[1]}"/></linearGradient>
  <radialGradient id="${id}l" cx=".7" cy=".2" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
  <rect width="300" height="360" fill="url(#${id}b)"/>
- <circle cx="${o.cx??215}" cy="${o.cy??95}" r="${o.r??120}" fill="none" stroke="#d9bc85" stroke-opacity=".45"/>
+ <circle cx="${o.cx??215}" cy="${o.cy??95}" r="${o.r??120}" fill="none" stroke="#e2c3a1" stroke-opacity=".35"/>
  <circle cx="${o.cx??215}" cy="${o.cy??95}" r="${(o.r??120)-14}" fill="#d9bc85" fill-opacity=".08"/>
  ${o.hair==='updo'?'':''}
  <path d="M52 360C62 282 112 252 150 248C188 252 238 282 248 360Z" fill="${o.skin}" opacity=".95"/>
  <path d="M52 360C62 282 112 252 150 248C188 252 238 282 248 360Z" fill="${o.top||'#1b1814'}" opacity=".9" transform="translate(0 22)"/>
  <path d="M136 196h28v62h-28z" fill="${o.skin}"/>
- ${o.hair==='long'||o.hair==='wave'||o.hair==='sleek'?`<path d="${h}" fill="url(#${id}h)" opacity=".55" transform="translate(0 6)"/>`:''}
+ ${LONG.includes(o.hair)?`<path d="${h}" fill="url(#${id}h)"/>`:''}
+ <path d="M136 196h28v62h-28z" fill="${o.skin}"/>
  <ellipse cx="150" cy="148" rx="46" ry="58" fill="${o.skin}"/>
+ <ellipse cx="150" cy="150" rx="46" ry="58" fill="url(#${id}l)" opacity=".2"/>
  <path d="M136 206c8 6 20 6 28 0" stroke="#000" stroke-opacity=".08" stroke-width="10" fill="none"/>
  ${o.beard?`<path d="${BEARD}" fill="url(#${id}h)"/>`:''}
- <path d="${h}" fill="url(#${id}h)"/>
- <path d="${h}" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1.2"/>
+ <path d="${LONG.includes(o.hair)?FRINGE:h}" fill="url(#${id}h)"/>
+ <path d="${LONG.includes(o.hair)?FRINGE:h}" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1.2"/>
  <rect width="300" height="360" fill="url(#${id}l)"/>
  ${o.extra||''}
  </svg>`;
 }
 const SK=['#e8c9ad','#d9b08f','#c99673','#b07a57','#f0d5bd'];
 const P={
- woman:{hair:'wave',hc:['#2b1d14','#4a3022'],skin:SK[0],bg:['#e9dfd1','#cdb894']},
+ woman:{hair:'wave',hc:['#2b1d14','#5a3a28'],skin:SK[0],bg:['#3a2c22','#120f0d']},
  man:{hair:'short',hc:['#1c1714','#2e2620'],skin:SK[2],bg:['#2a2621','#0f0e0c'],top:'#3a332a'},
- color:{hair:'long',hc:['#6b2c1d','#c4693a'],skin:SK[4],bg:['#f3e6d6','#d9bc85']},
+ color:{hair:'long',hc:['#6b2c1d','#c4693a'],skin:SK[4],bg:['#4a3226','#140f0d']},
  balayage:{hair:'wave',hc:['#3b2618','#e2c28a',.95],skin:SK[1],bg:['#1d1915','#3a3026'],top:'#cdb894'},
- updo:{hair:'updo',hc:['#4a3022','#6b4630'],skin:SK[0],bg:['#efe6da','#d4c3a5'],top:'#0f0e0c',extra:'<g fill="#d9bc85"><circle cx="122" cy="96" r="4"/><circle cx="178" cy="96" r="4"/><circle cx="150" cy="84" r="4"/></g>'},
- treat:{hair:'sleek',hc:['#1a1411','#3d2a1e'],skin:SK[3],bg:['#ece3d6','#bfae94'],extra:'<g fill="#fff" opacity=".55"><circle cx="70" cy="80" r="5"/><circle cx="88" cy="60" r="3"/><circle cx="60" cy="110" r="2.5"/><circle cx="242" cy="250" r="4"/></g>'},
+ updo:{hair:'updo',hc:['#4a3022','#6b4630'],skin:SK[0],bg:['#3a2e25','#0f0d0c'],top:'#c49a74',extra:'<g fill="#d9bc85"><circle cx="122" cy="96" r="4"/><circle cx="178" cy="96" r="4"/><circle cx="150" cy="84" r="4"/></g>'},
+ treat:{hair:'sleek',hc:['#1a1411','#3d2a1e'],skin:SK[3],bg:['#2e2620','#0f0d0c'],extra:'<g fill="#fff" opacity=".55"><circle cx="70" cy="80" r="5"/><circle cx="88" cy="60" r="3"/><circle cx="60" cy="110" r="2.5"/><circle cx="242" cy="250" r="4"/></g>'},
  sleek:{hair:'sleek',hc:['#0f0b09','#2a1e17'],skin:SK[0],bg:['#26221d','#0f0e0c'],top:'#d9bc85'},
  barber:{hair:'short',hc:['#2b211b','#4a3a2e'],skin:SK[1],bg:['#3a332a','#14120f'],beard:1,top:'#0f0e0c'},
- bob:{hair:'bob',hc:['#1c1714','#3a2a20'],skin:SK[0],bg:['#d9bc85','#a8833f'],top:'#0f0e0c'},
- pixie:{hair:'pixie',hc:['#d9c08f','#b8924f'],skin:SK[4],bg:['#e8e0d4','#c9bba4']},
+ bob:{hair:'bob',hc:['#1c1714','#3a2a20'],skin:SK[0],bg:['#7a553c','#2a1d15'],top:'#0f0e0c'},
+ pixie:{hair:'pixie',hc:['#d9c08f','#b8924f'],skin:SK[4],bg:['#352b24','#110e0c']},
  copper:{hair:'long',hc:['#8a3a1c','#d07a3e'],skin:SK[4],bg:['#2a2621','#14120f'],top:'#e9dfd1'},
- blonde:{hair:'sleek',hc:['#e3cc99','#bd9a5c'],skin:SK[0],bg:['#f1ebe2','#d8cbb6']},
- fade:{hair:'short',hc:['#0f0b09','#5a4a3e',.7],skin:SK[3],bg:['#ece3d6','#c9b89c'],top:'#1b1814'},
+ blonde:{hair:'sleek',hc:['#e3cc99','#bd9a5c'],skin:SK[0],bg:['#3d3028','#120f0d']},
+ fade:{hair:'short',hc:['#0f0b09','#5a4a3e',.7],skin:SK[3],bg:['#2e2620','#0f0d0c'],top:'#7a553c'},
  before:{hair:'long',hc:['#3a2a20','#3f2e22'],skin:SK[1],bg:['#6a645c','#3e3a35'],top:'#5a544c'},
 };
 const art=(k,ex)=>figure({...P[k],...ex});
 
 /* ---------- Escena de la portada ---------- */
-$('#heroArt').innerHTML=`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+{
+const petal='M0 0C-34-18-40-86 0-112C40-86 34-18 0 0Z';
+const flower=(x,y,s,r)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><g class="sway">
+ ${[-62,-24,24,62].map(a=>`<path d="${petal}" transform="rotate(${a})" fill="url(#pB)" stroke="#f3dcc0" stroke-opacity=".35"/>`).join('')}
+ ${[-36,0,36].map(a=>`<path d="${petal}" transform="rotate(${a}) scale(.92)" fill="url(#pF)" stroke="#fff1de" stroke-opacity=".55"/>`).join('')}
+ <path d="M-3-60C-8-40-6-18 0 0" stroke="#fff3e2" stroke-opacity=".5" fill="none"/>
+ <circle cy="-12" r="12" fill="url(#goldM)"/>${[[-8,-24],[0,-28],[8,-24],[-4,-30],[4,-30]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="#f6dfb8"/>`).join('')}
+</g></g>`;
+const parts=Array.from({length:34},(_,i)=>{const a=(i*137.5)%360,x=760+((i*97)%840),y=60+((i*173)%820);return `<circle class="tw" cx="${x}" cy="${y}" r="${1+(i%3)*.8}" fill="#e9caa4" style="animation-delay:${(i%9)*.35}s"/>`}).join('');
+const veins=['M830 830C900 860 960 820 1040 880S1180 900 1260 960','M900 1000C940 930 1020 950 1080 900S1220 860 1300 820','M1180 790C1210 840 1290 850 1330 910','M850 900C880 920 900 960 960 970'].map(d=>`<path d="${d}" stroke="#8d847a" stroke-opacity=".35" stroke-width="1.3" fill="none"/>`).join('');
+const label=(x,y,sz)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="${sz}" letter-spacing="${sz/5}" fill="#c49a74">ÉLAN</text>`;
+document.getElementById('heroArt').innerHTML=`<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
 <defs>
- <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a241d"/><stop offset="1" stop-color="#14110e"/></linearGradient>
- <linearGradient id="mir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b5246"/><stop offset=".5" stop-color="#2b261f"/><stop offset="1" stop-color="#46403a"/></linearGradient>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d9a8"/><stop offset=".5" stop-color="#b8924f"/><stop offset="1" stop-color="#e6c88f"/></linearGradient>
- <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd99a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd99a" stop-opacity="0"/></radialGradient>
- <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3128"/><stop offset="1" stop-color="#0f0d0b"/></linearGradient>
- <linearGradient id="seat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9dfd1"/><stop offset="1" stop-color="#b9a98f"/></linearGradient>
+ <radialGradient id="bgR" cx=".72" cy=".45" r=".75"><stop offset="0" stop-color="#2a221d"/><stop offset=".55" stop-color="#14110f"/><stop offset="1" stop-color="#0b0a09"/></radialGradient>
+ <linearGradient id="pa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#211c18"/><stop offset="1" stop-color="#0e0c0b"/></linearGradient>
+ <linearGradient id="pb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d4c37"/><stop offset=".45" stop-color="#3d2a1f"/><stop offset="1" stop-color="#1c140f"/></linearGradient>
+ <linearGradient id="pc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1613"/><stop offset="1" stop-color="#2b211b"/></linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2c3a1" stop-opacity="0"/><stop offset=".5" stop-color="#e2c3a1" stop-opacity=".8"/><stop offset="1" stop-color="#e2c3a1" stop-opacity=".1"/></linearGradient>
+ <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#d9a77c" stop-opacity=".38"/><stop offset="1" stop-color="#d9a77c" stop-opacity="0"/></radialGradient>
+ <linearGradient id="marble" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#121110"/><stop offset=".3" stop-color="#3a3632"/><stop offset=".55" stop-color="#232120"/><stop offset="1" stop-color="#0c0b0a"/></linearGradient>
+ <linearGradient id="disc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a1411"/><stop offset=".35" stop-color="#7a5a44"/><stop offset=".6" stop-color="#3a2a20"/><stop offset="1" stop-color="#120e0c"/></linearGradient>
+ <radialGradient id="discT" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#4a3a30"/><stop offset="1" stop-color="#17120f"/></radialGradient>
+ <linearGradient id="ivory" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9d9488"/><stop offset=".3" stop-color="#f6f0e6"/><stop offset=".7" stop-color="#ddd3c4"/><stop offset="1" stop-color="#8d8478"/></linearGradient>
+ <linearGradient id="black" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#050505"/><stop offset=".28" stop-color="#4a4643"/><stop offset=".45" stop-color="#121212"/><stop offset="1" stop-color="#030303"/></linearGradient>
+ <linearGradient id="rose" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e3540"/><stop offset=".3" stop-color="#e8a5ab"/><stop offset=".65" stop-color="#b9626e"/><stop offset="1" stop-color="#5a2a33"/></linearGradient>
+ <linearGradient id="goldM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b4a33"/><stop offset=".4" stop-color="#f1d2a8"/><stop offset=".7" stop-color="#a7785a"/><stop offset="1" stop-color="#5a3c2a"/></linearGradient>
+ <linearGradient id="pF" x1="0" y1="-1" x2="0" y2="0" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fbeedd"/><stop offset=".5" stop-color="#c9a283"/><stop offset="1" stop-color="#5e4232"/></linearGradient>
+ <linearGradient id="pB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b896"/><stop offset="1" stop-color="#3d2a20"/></linearGradient>
+ <filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
 </defs>
-<rect width="1600" height="900" fill="url(#wall)"/>
-<g opacity=".18" stroke="#d9bc85">${Array.from({length:33},(_,i)=>`<path d="M${i*50} 0V640"/>`).join('')}</g>
-<rect y="640" width="1600" height="260" fill="url(#floor)"/>
-<g opacity=".12" stroke="#d9bc85">${Array.from({length:12},(_,i)=>`<path d="M800 640L${-400+i*220} 900"/>`).join('')}</g>
-${[300,800,1300].map(x=>`
- <g>
-  <path d="M${x-170} 600V300A170 170 0 0 1 ${x+170} 300V600Z" fill="url(#gold)"/>
-  <path d="M${x-156} 592V302A156 156 0 0 1 ${x+156} 302V592Z" fill="url(#mir)"/>
-  <path d="M${x-120} 590L${x+40} 180" stroke="#fff" stroke-opacity=".07" stroke-width="60"/>
-  <path d="M${x-40} 590L${x+110} 210" stroke="#fff" stroke-opacity=".05" stroke-width="22"/>
-  <rect x="${x-190}" y="600" width="380" height="16" rx="4" fill="url(#gold)"/>
-  <rect x="${x-180}" y="616" width="360" height="40" fill="#1b1814"/>
-  <circle cx="${x}" cy="90" r="150" fill="url(#glow)"/>
-  <path d="M${x} 0V58" stroke="#b8924f" stroke-width="2"/>
-  <path d="M${x-34} 92A34 34 0 0 1 ${x+34} 92Z" fill="url(#gold)"/>
-  <ellipse cx="${x}" cy="94" rx="20" ry="6" fill="#fff3d6"/>
-  <g transform="translate(${x} 0)">
-   <path d="M-95 900L-70 790H70L95 900" fill="none"/>
-   <rect x="-12" y="790" width="24" height="70" fill="url(#gold)"/>
-   <ellipse cx="0" cy="868" rx="80" ry="12" fill="url(#gold)"/>
-   <path d="M-110 700C-110 600 -95 520 -80 500H80C95 520 110 600 110 700Z" fill="url(#seat)"/>
-   <path d="M-130 790C-140 720 -130 690 -110 680H110C130 690 140 720 130 790Z" fill="url(#seat)"/>
-   <rect x="-150" y="690" width="40" height="18" rx="9" fill="url(#gold)"/><rect x="110" y="690" width="40" height="18" rx="9" fill="url(#gold)"/>
-  </g>
- </g>`).join('')}
-<g transform="translate(1530 640)"><path d="M-30 0C-40-60-10-140 0-200C10-140 40-60 30 0Z" fill="#3e4a33"/><path d="M0 0C-50-70-70-150-60-210C-30-150-10-80 0 0ZM0 0C50-70 70-150 60-210C30-150 10-80 0 0Z" fill="#2f3a27"/><rect x="-36" y="-10" width="72" height="80" rx="6" fill="url(#gold)"/></g>
-<g transform="translate(70 640)"><rect x="-30" y="-120" width="60" height="120" rx="4" fill="#e9dfd1" opacity=".9"/><rect x="-22" y="-150" width="18" height="30" rx="3" fill="#b8924f"/><rect x="4" y="-140" width="16" height="20" rx="3" fill="#d9bc85"/></g>
+<rect width="1600" height="1000" fill="url(#bgR)"/>
+<g class="lay" data-d="6">
+ <circle cx="1560" cy="70" r="250" fill="none" stroke="#3b3029"/>
+ <path d="M560 0C700 150 520 360 700 560C820 700 760 880 860 1000L1600 1000L1600 0Z" fill="url(#pa)"/>
+ <path d="M560 0C700 150 520 360 700 560C820 700 760 880 860 1000" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
+ <path d="M820 0C980 120 860 330 990 470C1080 570 1200 540 1270 430C1340 320 1290 120 1380 0Z" fill="url(#pc)"/>
+ <path d="M820 0C980 120 860 330 990 470C1080 570 1200 540 1270 430C1340 320 1290 120 1380 0" fill="none" stroke="#c49a74" stroke-opacity=".22"/>
+ <path d="M1600 170C1450 210 1370 370 1400 570C1425 730 1330 890 1250 1000L1600 1000Z" fill="url(#pb)"/>
+ <path d="M1600 170C1450 210 1370 370 1400 570C1425 730 1330 890 1250 1000" fill="none" stroke="#f0d5b5" stroke-opacity=".75" stroke-width="2"/>
+</g>
+<g class="lay" data-d="12">${parts}</g>
+<ellipse cx="1130" cy="560" rx="420" ry="360" fill="url(#glow)"/>
+<g class="lay" data-d="14">
+ <path d="M820 772H1440V1000H820Z" fill="url(#marble)"/>${veins}
+ <ellipse cx="1130" cy="772" rx="310" ry="46" fill="#2b2825"/>
+ <path d="M800 742H1460V764H800Z" fill="url(#disc)"/>
+ <ellipse cx="1130" cy="764" rx="330" ry="56" fill="url(#disc)"/>
+ <ellipse cx="1130" cy="742" rx="330" ry="56" fill="url(#discT)" stroke="#e2c3a1" stroke-opacity=".55" stroke-width="1.5"/>
+ <ellipse cx="1100" cy="745" rx="230" ry="26" fill="#000" opacity=".55" filter="url(#bl)"/>
+ <!-- frasco rosa -->
+ <rect x="900" y="604" width="66" height="138" rx="12" fill="url(#rose)"/><rect x="910" y="562" width="46" height="46" rx="6" fill="url(#black)"/><rect x="912" y="612" width="6" height="120" rx="3" fill="#fff" opacity=".35"/>${label(933,690,15)}
+ <!-- botella marfil alta -->
+ <rect x="975" y="455" width="98" height="287" rx="16" fill="url(#ivory)"/><rect x="990" y="378" width="68" height="84" rx="8" fill="url(#black)"/><rect x="988" y="466" width="9" height="260" rx="4" fill="#fff" opacity=".55"/>
+ ${label(1024,560,22)}<path d="M1004 574H1044" stroke="#c49a74"/><text x="1024" y="592" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" letter-spacing="1.6" fill="#7d6a58">SÉRUM BRILLO</text>
+ <!-- botella negra con dosificador -->
+ <rect x="1095" y="522" width="106" height="220" rx="18" fill="url(#black)"/><rect x="1095" y="522" width="106" height="9" rx="3" fill="url(#goldM)"/><rect x="1132" y="476" width="32" height="48" rx="4" fill="url(#black)"/><path d="M1118 452H1212V470H1188V476H1118Z" fill="url(#black)"/><rect x="1106" y="536" width="7" height="190" rx="3" fill="#fff" opacity=".18"/>
+ <text x="1148" y="636" text-anchor="middle" transform="rotate(-90 1148 636)" font-family="Cormorant Garamond,serif" font-size="30" letter-spacing="8" fill="url(#goldM)">ÉLAN</text>
+ <!-- tarro -->
+ <rect x="1222" y="652" width="140" height="90" rx="16" fill="url(#ivory)"/><rect x="1216" y="618" width="152" height="38" rx="10" fill="url(#goldM)"/><rect x="1236" y="660" width="8" height="74" rx="4" fill="#fff" opacity=".5"/>${label(1292,706,16)}
+ <!-- tijeras -->
+ <g transform="translate(1160 790) rotate(-6)"><path d="M-40 6L120 -10L118-4Z" fill="url(#goldM)"/><path d="M-40 14L122 4L118 10Z" fill="url(#goldM)"/><circle cx="-62" cy="2" r="15" fill="none" stroke="url(#goldM)" stroke-width="6"/><circle cx="-56" cy="26" r="15" fill="none" stroke="url(#goldM)" stroke-width="6"/><circle cx="-36" cy="10" r="3.5" fill="#f1d2a8"/></g>
+</g>
+<g class="lay" data-d="22">
+ <path d="M1540 650C1560 760 1530 880 1560 1000" stroke="#7a5a44" stroke-width="7" fill="none"/>
+ <path d="M1462 870C1480 930 1470 970 1490 1000" stroke="#7a5a44" stroke-width="8" fill="none"/>
+ ${flower(1540,640,.85,14)}
+ ${flower(1462,872,1.35,-12)}
+ <path d="M980 950C990 975 985 990 995 1000" stroke="#7a5a44" stroke-width="7" fill="none"/>
+ ${flower(980,950,1.05,24)}
+</g>
 </svg>`;
+const hero=document.getElementById('inicio'),lays=[...hero.querySelectorAll('.lay')];
+if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;lays.forEach(l=>{const d=+l.dataset.d;l.style.transform=`translate(${-dx*d}px,${-dy*d}px)`})});
+ hero.addEventListener('pointerleave',()=>lays.forEach(l=>l.style.transform=''));
+}
+}
 
 /* ---------- Servicios ---------- */
 const SVC=[
@@ -685,8 +761,8 @@ const TEAM=[
  {id:'elena',n:'Elena Soto',r:'Peinados y novias',x:'Recogidos y ondas para tu gran día.',s:['mujer','eventos','tratam','color'],off:[4],a:'updo'},
  {id:'daniel',n:'Daniel Prat',r:'Corte y alisados',x:'Cortes de precisión y keratina.',s:['mujer','hombre','alisado','tratam'],off:[5],a:'man'}
 ];
-$('#team').innerHTML=TEAM.map((t,i)=>`<div class="tm rv" style="transition-delay:${i*90}ms"><div class="ph" role="img" aria-label="${t.n}">${art(t.a,{bg:['#e9dfd1','#cdb894'],r:90,cx:220,cy:70})}</div><h3>${t.n}</h3><p>${t.r}</p><small>${t.x}</small></div>`).join('');
-$('#abArt').innerHTML=figure({...P.balayage,bg:['#e9dfd1','#b8a07a'],top:'#0f0e0c',r:150,cx:150,cy:120,extra:'<g transform="translate(232 140) rotate(30)"><rect x="-4" y="0" width="8" height="120" rx="4" fill="#0f0e0c"/><g fill="#0f0e0c">'+Array.from({length:12},(_,i)=>`<rect x="4" y="${8+i*9}" width="18" height="3" rx="1.5"/>`).join('')+'</g></g>'});
+$('#team').innerHTML=TEAM.map((t,i)=>`<div class="tm rv" style="transition-delay:${i*90}ms"><div class="ph" role="img" aria-label="${t.n}">${art(t.a,{bg:['#3a2c22','#120f0d'],r:90,cx:220,cy:70})}</div><h3>${t.n}</h3><p>${t.r}</p><small>${t.x}</small></div>`).join('');
+$('#abArt').innerHTML=figure({...P.balayage,bg:['#4a3528','#120e0c'],top:'#0f0e0c',r:150,cx:150,cy:120,extra:'<g transform="translate(232 140) rotate(30)"><rect x="-4" y="0" width="8" height="120" rx="4" fill="#0f0e0c"/><g fill="#0f0e0c">'+Array.from({length:12},(_,i)=>`<rect x="4" y="${8+i*9}" width="18" height="3" rx="1.5"/>`).join('')+'</g></g>'});
 
 /* ---------- Opiniones (ejemplo) ---------- */
 const RV=[
@@ -763,7 +839,7 @@ const rules={name:v=>v.trim().length>=3||'Escribe tu nombre completo.',tel:v=>/^
 function valid(show){
  let ok=true;
  for(const k in F){const r=rules[k](F[k].value),f=F[k].parentElement;if(r!==true){ok=false;if(show){f.classList.add('bad');f.querySelector('.err').textContent=r}}else{f.classList.remove('bad');f.querySelector('.err').textContent=''}}
- const c=$('#fOk');if(!c.checked){ok=false;if(show)c.parentElement.style.color='#b3412e'}else c.parentElement.style.color='';
+ const c=$('#fOk');if(!c.checked){ok=false;if(show)c.parentElement.style.color='#e0826f'}else c.parentElement.style.color='';
  return ok;
 }
 function all(){renderSvc();renderPro();renderDays();renderTimes();sum()}
