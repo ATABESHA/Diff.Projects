@@ -43,7 +43,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .langmenu button:hover,.langmenu button:focus-visible{background:var(--tint);outline:none}
 .langmenu .ck{width:18px;height:18px;color:var(--purple);opacity:0}.langmenu [aria-current] .ck{opacity:1}
 .langmenu [aria-current]{font-weight:700}
-.top{transition:background .35s,border-color .2s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.top{transition:background .35s,border-color .2s,opacity .6s ease-out,visibility .6s}
 .hero .top{background:transparent;border-color:transparent}
 .hero .logo img{filter:brightness(0) invert(1) drop-shadow(0 1px 8px rgba(20,10,50,.45))}
 .hero .links a{color:#fff;text-shadow:0 1px 10px rgba(20,10,50,.55);background-image:linear-gradient(#fff,#fff)}
@@ -77,7 +77,7 @@ html[lang=ka] .arrive p{font-size:17px}
 .arrive .btn.line{border-color:#fff;color:#fff}.arrive .btn.line:hover{background:rgba(255,255,255,.16)}
 .arrive :focus-visible{outline-color:#fff}
 .foot{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.intro .top{transform:translateY(-101%)}.intro .foot{transform:translateY(101%)}
+.intro .top{opacity:0;visibility:hidden;transition:none}.intro .foot{transform:translateY(101%)}
 .intro :is(.view,.arrive){visibility:hidden}
 .intro #petals,.intro #vine{opacity:0}
 
@@ -271,14 +271,12 @@ footer a{display:inline-block;padding:4px 0}
  .isl a:active{transform:scale(.95)}
  /* On the phone's first screen nothing is pinned to the top: Safari then shows the photo right up behind the
     island instead of a flat strip. Once the photo is scrolled past, the bar pins again and slides in. */
- /* Phones: nothing is pinned to the top of the screen, so Safari shows the page itself, blurred, behind the clock and
-    the island instead of a flat strip. Each page starts with a band of its own picture (--lead) above the bar,
-    and the page settles a little down so that band sits behind the status bar. The island at the bottom does the navigation. */
+ /* Phones: each page starts with a band of its own picture (--lead) and settles a little down, so that band sits
+    behind the clock and the island. The bar stays pinned, see-through over the photo and frosted elsewhere. */
  :root{--lead:64px}
  html{scroll-padding-top:0}
- .top,#vine{position:absolute;top:var(--lead)}#vine{overflow-x:clip}
+ .top{background:rgba(250,248,253,.78);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
  #petals{top:56px}
- .cats{top:0}
  /* the photo runs on under Safari's glass toolbar; the words stay in the part of the screen above it */
  .land{--under:170px;height:calc(100vh + var(--under));height:calc(100lvh + var(--under))}
  .biglogo{width:min(80vw,40svh)}

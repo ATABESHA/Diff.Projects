@@ -383,7 +383,7 @@ const swap=(id,el)=>{pagesEl.forEach(p=>p.hidden=p.id!==id);root.dataset.page=id
  $$('.links a,.foot a,.logo').forEach(a=>{const t=a.getAttribute('href').slice(1);t===id||(id==='home'&&t==='home')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  const d=$('#'+id).dataset;document.title=isKa()?d.ka:d.en;
  if(id==='contact')loadMap();
- const y=el?el.getBoundingClientRect().top+scrollY-(lead()?8:$('.top').offsetHeight+8):0;scrollTo({top:y<innerHeight*.6?lead():y,behavior:'instant'});flora.rise();heroState()};
+ const y=el?el.getBoundingClientRect().top+scrollY-($('.top').offsetHeight+8):0;scrollTo({top:y<innerHeight*.6?lead():y,behavior:'instant'});flora.rise();heroState()};
 let cur=null;
 const show=(h,quiet)=>{const [id,el]=where(h);closeEvent();
  if(id===cur){if(el)el.scrollIntoView({behavior:still?'auto':'smooth'});else scrollTo({top:lead(),behavior:still?'auto':'smooth'});return}
