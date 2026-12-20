@@ -374,7 +374,10 @@ if(dlg){dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[d
 /* ---- pages: one document, each part shown by the address after # ---- */
 const pagesEl=$$('.page'),main=$('#main'),land=$('.land');
 const where=h=>{if(!h||h==='home')return['home',null];const el=document.getElementById(h),p=el?.closest('.page');return p?[p.id,el===p?null:el]:['home',null]};
-const heroState=()=>{const on=root.dataset.page==='home'&&land&&scrollY<land.offsetHeight-$('.top').offsetHeight;root.classList.toggle('hero',!!on);
+const phone=matchMedia('(max-width:700px),(max-width:1000px) and (orientation:portrait)');
+const heroState=()=>{const on=!!(root.dataset.page==='home'&&land&&scrollY<land.offsetHeight-$('.top').offsetHeight),was=root.classList.contains('hero');root.classList.toggle('hero',on);
+ // the bar was scrolling with the photo; when it pins again it slides in from the top
+ if(was&&!on&&phone.matches&&!still&&scrollY>0){root.classList.remove('barin');void root.offsetWidth;root.classList.add('barin');setTimeout(()=>root.classList.remove('barin'),500)}
  $('meta[name=theme-color]').content=on?'#2a2238':'#faf8fd'};
 const swap=(id,el)=>{pagesEl.forEach(p=>p.hidden=p.id!==id);root.dataset.page=id;
  $$('.links a,.foot a,.logo').forEach(a=>{const t=a.getAttribute('href').slice(1);t===id||(id==='home'&&t==='home')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
