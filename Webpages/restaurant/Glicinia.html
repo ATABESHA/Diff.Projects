@@ -4,244 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>გლიცინია — ოჯახური კაფე გლიცინიის ბაღით</title>
-<meta name="description" content="გლიცინია: ოჯახური კაფე გლიცინიის ბაღით, ხაჭაპური, ლობიანი და დესერტები. Glicinia: a family café with a wisteria garden, serving khachapuri, lobiani and desserts.">
+<meta name="description" content="ოჯახური კაფე გლიცინიის ბაღით. Khachapuri, lobiani and desserts in a wisteria garden.">
 <meta name="theme-color" content="#faf8fd">
 <meta property="og:type" content="website">
-<meta property="og:title" content="გლიცინია · Glicinia café">
-<meta property="og:description" content="ოჯახური კაფე გლიცინიის ბაღით · A family café with a wisteria garden">
+<meta property="og:title" content="გლიცინია — ოჯახური კაფე გლიცინიის ბაღით · Glicinia, a family café with a wisteria garden">
+<meta property="og:description" content="ოჯახური კაფე გლიცინიის ბაღით. · Khachapuri, lobiani and desserts in a wisteria garden.">
 <link rel="icon" href="badge.jpg">
+<link rel="preload" as="image" href="wis/arch-large.webp"><link rel="preload" as="image" href="real/garden.webp">
+<script>/* play the loading animation, except when coming back from another page of the site */
+try{const n=performance.getEntriesByType('navigation')[0]?.type,own=sessionStorage.getItem('gl-in');sessionStorage.removeItem('gl-in');
+if(!(own&&n!=='reload')&&n!=='back_forward'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('intro');setTimeout(()=>document.documentElement.classList.remove('intro'),12000)}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@100..900&display=swap">
-<style>
-/* Colours come from the logo: wisteria purple, its leaf green, and white. */
-@font-face{font-family:Outfit;src:url(fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--ground:#faf8fd;--tint:#efe9f8;--ink:#2b2140;--muted:#625877;--line:#d9cfe8;--purple:#5f429f;--deep:#4a3180;--leaf:#3d6b35;--error:#a8243b;--r:14px;--bar:68px;--foot:0px}
-*{box-sizing:border-box}
-html{scroll-padding-top:calc(var(--bar) - 1px);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 Outfit,"Noto Sans Georgian",system-ui,sans-serif;padding-bottom:var(--foot)}
-html[lang=ka] body{font-size:16px}
-html[lang=ka] .en,html[lang=en] .ka{display:none}
-h1,h2,h3,p{margin:0}
-h2{font-size:clamp(32px,4.4vw,56px);line-height:1.1;font-weight:250;letter-spacing:-.015em;text-wrap:balance}
-html[lang=ka] h2{font-size:clamp(27px,3.6vw,46px);line-height:1.2}
-h2 b{font-weight:800}
-h3{font-size:20px;line-height:1.3;font-weight:600}
-img{display:block;max-width:100%}
-a{color:inherit}
-button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--purple);outline-offset:3px;border-radius:6px}
-.wrap{width:min(1200px,100% - 2*max(20px,4vw));margin-inline:auto}
-.muted{color:var(--muted)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:1.5px solid var(--purple);border-radius:var(--r);background:var(--purple);color:#fff;font-weight:600;font-size:16px;line-height:1.2;text-decoration:none;cursor:pointer;transition:background .2s,transform .15s}
-.btn:hover{background:var(--deep)}.btn:active{transform:scale(.97)}
-.btn.line{background:transparent;color:var(--purple)}.btn.line:hover{background:var(--tint)}
-.skip{position:fixed;left:12px;top:-60px;z-index:60}.skip:focus{top:12px}
-
-/* header */
-.top{position:fixed;inset:0 0 auto;z-index:40;height:var(--bar);background:var(--ground);border-bottom:1px solid transparent;transition:border-color .2s}
-.top.scrolled{border-color:var(--line)}
-.top .btn{white-space:nowrap}
-.top .wrap{height:100%;display:flex;align-items:center;gap:26px}
-.logo{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:21px;font-weight:700;text-decoration:none}
-.logo img{width:48px;height:48px;border-radius:50%}
-.links{display:flex;gap:24px}
-.links a{padding:10px 0;text-decoration:none;font-size:16px;font-weight:500;background:linear-gradient(var(--purple),var(--purple)) 0 80%/0 2px no-repeat;transition:background-size .25s}
-.links a:hover,.links a[aria-current]{background-size:100% 2px}
-.lang{display:flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.lang button{min-width:44px;height:44px;border:0;background:none;cursor:pointer;font-size:14px;font-weight:600;color:var(--muted)}
-.lang button[aria-pressed=true]{background:var(--tint);color:var(--deep)}
-.lang button:focus-visible{outline-offset:-3px}
-.foot{display:none}
-
-/* landing */
-.land{position:relative;min-height:100vh;min-height:100svh;display:grid;align-items:center;overflow:clip;padding:calc(var(--bar) + 5vw) 0 40px}
-.land .wrap{position:relative;z-index:3;display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
-.land h1{margin:0;font-size:clamp(42px,6vw,88px);line-height:1.04;font-weight:200;letter-spacing:-.02em;text-wrap:balance}
-html[lang=ka] .land h1{font-size:clamp(34px,4.7vw,68px);line-height:1.16}
-.land h1 b{font-weight:800}
-.land p{margin:22px 0 30px;max-width:40ch;font-size:19px;line-height:1.55;color:var(--muted)}
-html[lang=ka] .land p{font-size:17px}
-.land .go{display:flex;flex-wrap:wrap;gap:12px}
-.window{position:relative;justify-self:end;width:min(100%,400px,52svh);aspect-ratio:4/5}
-.window .view{width:100%;height:100%;object-fit:cover;border-radius:50% 50% 20px 20px/40% 40% 20px 20px}
-.window .plate{position:absolute;left:-24%;bottom:-5%;width:64%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:9px solid #fff;box-shadow:0 22px 36px -10px rgba(43,33,64,.45)}
-
-/* living wisteria: the script swings these and drops the petals */
-.hang{position:absolute;inset:0 0 auto;height:0;pointer-events:none;z-index:2}
-.land .hang{top:34px}
-.hang img{position:absolute;max-width:none;transform-origin:50% 0;will-change:transform}
-#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
-
-/* dish orbit. Adapted from dish-orbit-carousel. Positions are on a 960 x 520 canvas that JS scales. */
-.orbits,.garden{position:relative;overflow-x:clip}
-.stage{position:relative;z-index:3;height:calc(100vh - var(--bar));height:calc(100svh - var(--bar));min-height:360px;overflow:hidden}
-.canvas{position:absolute;left:50%;top:50%;width:960px;height:520px;transform:translate(-50%,-50%) scale(var(--s,1))}
-.arc{position:absolute;left:0;top:0;width:960px;height:520px;overflow:visible;pointer-events:none}
-.arc path{opacity:.34}
-.canvas .lead{position:absolute;left:400px;top:46px;width:430px;font-size:21px;line-height:1.25;font-weight:600;letter-spacing:0;color:var(--deep)}
-html[lang=ka] .canvas .lead{font-size:18px}
-.pager{position:absolute;left:52px;top:150px;display:flex;flex-direction:column}
-.pager button{width:26px;height:26px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
-.pager i{width:4px;height:4px;border-radius:4px;background:var(--ink);opacity:.5;transition:height .4s,opacity .3s}
-.pager [aria-current] i{height:22px;opacity:1;background:var(--purple)}
-.plates{position:absolute;left:130px;top:82px;width:245px;height:245px;touch-action:pan-y;cursor:grab}
-.orbit{position:absolute;inset:0;transform-origin:69% -217%;visibility:hidden;will-change:transform}
-.orbit img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:7px solid #fff;box-shadow:0 18px 30px -8px rgba(43,33,64,.38);user-select:none}
-.heads{position:absolute;left:400px;top:98px;width:310px;height:142px}
-.hd{position:absolute;inset:0;visibility:hidden}
-.t1,.t2{display:block;width:100%;white-space:nowrap;text-transform:uppercase;line-height:1.18;font-size:56px}
-html[lang=ka] :is(.t1,.t2){text-transform:none}
-.t1{font-weight:200}.t2{font-weight:800}
-.acts{position:absolute;left:400px;top:262px;display:flex;gap:10px}
-.canvas .btn{font-size:14px;min-height:42px;padding:8px 17px;white-space:nowrap}
-.card{position:absolute;left:728px;top:112px;width:216px;height:200px;padding:20px;border-radius:20px;background:#fff;box-shadow:0 20px 44px -24px rgba(43,33,64,.4)}
-.body{position:absolute;inset:20px;visibility:hidden}
-.price{display:inline-block;padding:4px 14px 6px;border-radius:12px;font-size:34px;font-weight:700;line-height:1.2;color:var(--ink)}
-.body h3{font-size:17px;margin:14px 0 4px}
-.body p{font-size:14px;line-height:1.45}
-.strip{position:absolute;left:130px;top:370px;width:560px;display:flex;align-items:center;gap:4px}
-.arrow{width:40px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;flex:none;color:var(--purple);transition:transform .2s}
-.arrow:first-child:hover{transform:translateX(-3px)}.arrow:last-child:hover{transform:translateX(3px)}
-.arrow svg{width:22px;height:22px}
-.thumb{flex:1 1 0;min-width:0;height:118px;padding:9px 3px;border:0;border-radius:14px;background:none;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;font-size:11.5px;line-height:1.25;font-weight:500;transition:background .3s}
-.thumb img{width:56px;height:56px;object-fit:cover;border-radius:50%;border:3px solid #fff;box-shadow:0 5px 9px -3px rgba(43,33,64,.4);transition:transform .3s}
-.thumb:hover img{transform:scale(1.07)}
-.thumb[aria-current]{background:#fff;box-shadow:0 12px 24px -18px rgba(43,33,64,.5)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-
-/* menu */
-section:not(.orbits,.land){padding-block:clamp(72px,9vw,128px)}
-.menuhead{display:flex;justify-content:space-between;align-items:end;gap:24px 48px;flex-wrap:wrap}
-.menuhead p{max-width:40ch}
-.cats{position:sticky;top:var(--bar);z-index:20;background:var(--ground);margin-top:28px;border-block:1px solid var(--line)}
-.cats ul{display:flex;gap:30px;margin:0;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none}
-.cats a{display:block;padding:15px 0;white-space:nowrap;text-decoration:none;font-weight:600;font-size:16px;color:var(--muted);transition:color .2s}
-.cats a:hover{color:var(--purple)}.cats a:focus-visible{outline-offset:-3px}
-#book{scroll-margin-top:32px}
-.group{scroll-margin-top:30px;padding-top:52px}
-.group h3{font-size:28px;font-weight:700;margin-bottom:10px}
-html[lang=ka] .group h3{font-size:24px}
-.dishes{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;margin:0;padding:0;list-style:none}
-.dishes li{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.dishes img{width:96px;height:96px;transition:transform .35s}
-.dishes li:hover img{transform:scale(1.07) rotate(6deg)}
-.dishes h4{margin:0;font-size:18px;line-height:1.3;font-weight:600}
-html[lang=ka] .dishes h4{font-size:16.5px}
-.dishes p{font-size:15px;line-height:1.45;color:var(--muted);margin-top:3px}
-.dishes .p{font-size:20px;font-weight:700;white-space:nowrap;color:var(--deep)}
-.dishes .p.q{font-size:14px;font-weight:500;color:var(--muted);white-space:normal;max-width:8ch;text-align:right}
-.note{margin-top:28px;font-size:15px}
-
-/* café and garden */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:center}
-.two h2{margin-bottom:22px}.two p+p{margin-top:14px}.two p{max-width:56ch}
-.pic{overflow:hidden;border-radius:20px}.pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.pic:hover img{transform:scale(1.025)}
-.cafe{background:var(--tint)}
-.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin:clamp(44px,5vw,72px) 0 0;padding:0;list-style:none}
-.rooms li{border-top:2px solid var(--purple);padding-top:16px}
-.garden{background:var(--ink);color:#fff}
-.archway{width:min(100%,420px);margin-inline:auto}
-.garden p{color:#d8cfe8}
-.garden .btn{background:#fff;border-color:#fff;color:var(--deep);margin-top:28px}.garden .btn:hover{background:var(--tint)}
-.garden :focus-visible{outline-color:#fff}
-
-/* booking */
-.visit{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(40px,7vw,104px);align-items:start}
-form{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
-.w2{grid-column:1/-1}
-label{display:block;margin-bottom:6px;font-size:15px;font-weight:600}
-input,select,textarea{width:100%;min-height:50px;padding:10px 14px;border:1px solid #8b7fa3;border-radius:var(--r);background:#fff;font-size:16px}
-textarea{min-height:96px;resize:vertical;display:block}
-[aria-invalid=true]{border:2px solid var(--error)}
-.err{color:var(--error);font-size:14px;margin-top:5px}.err:empty{display:none}
-#bookmsg:empty{display:none}
-#bookmsg{padding:14px 16px;border-radius:var(--r);background:var(--tint)}
-.info{margin:0}.info div{padding:16px 0;border-top:1px solid var(--line)}
-.info dt{font-size:15px;color:var(--muted)}.info dd{margin:2px 0 0;font-size:19px;font-weight:600;white-space:pre-line}
-.visit aside h2{font-size:clamp(26px,2.6vw,34px);margin-bottom:20px}
-footer{border-top:1px solid var(--line);padding:30px 0}
-footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:15px}
-footer a{display:inline-block;padding:4px 0}
-
-@media(max-width:900px){.dishes{grid-template-columns:1fr}}
-@media(max-width:700px),(max-width:1000px) and (orientation:portrait){
- :root{--bar:60px;--foot:calc(60px + env(safe-area-inset-bottom,0px))}
- .links{display:none}.top .wrap{gap:10px}.logo img{width:42px;height:42px}.top .btn{display:none}
- .foot{position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:repeat(3,1fr) 1.35fr;height:var(--foot);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));gap:4px;background:var(--ground);border-top:1px solid var(--line)}
- .foot a{display:grid;place-items:center;text-align:center;font-size:14px;line-height:1.15;font-weight:600;text-decoration:none;border-radius:10px}
- .foot a:last-child{background:var(--purple);color:#fff}
- .stage{height:calc(100svh - var(--bar) - var(--foot))}
- .land{min-height:calc(100svh - var(--foot));padding:calc(var(--bar) + 24px) 0 24px}
- .land .wrap{grid-template-columns:1fr;gap:26px}
- .window{order:-1;justify-self:center;width:min(58vw,30svh);translate:9% 0}
- .window .plate{border-width:6px}
- .land p{margin:14px 0 20px;font-size:17px}html[lang=ka] .land p{font-size:16px}
- .land .go .btn{flex:1 1 auto}
- .canvas{left:0;top:0;width:100%;height:100%;transform:none;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:4px 20px 10px}
- .arc{width:200%;height:auto;left:-60%;top:0}
- .canvas .lead,html[lang=ka] .canvas .lead{position:relative;left:auto;top:auto;width:100%;padding-right:38%;font-size:17px}
- .pager{left:6px;top:24%}
- .plates{position:relative;left:auto;top:auto;width:min(56vw,30svh);height:min(56vw,30svh);flex:none}
- .heads{position:relative;left:auto;top:auto;width:calc(100% - 20px);height:clamp(104px,17svh,136px);text-align:center}
- .t1,.t2{line-height:1.12}
- .acts{position:relative;left:auto;top:auto}
- .acts .btn:first-child{display:none}
- .card{position:relative;left:auto;top:auto;width:100%;height:clamp(112px,17svh,132px);padding:16px}
- .body{inset:16px;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-content:start}
- .price{grid-row:span 2;align-self:start;font-size:30px;white-space:nowrap}.body h3{margin:0 0 3px;font-size:16px}
- .strip{position:absolute;left:8px;right:8px;top:27%;width:auto;justify-content:flex-end;pointer-events:none}
- .strip .thumb,.strip .arrow:first-child{display:none}.strip .arrow{pointer-events:auto;width:44px;border-radius:50%;background:#fff;box-shadow:0 6px 14px -6px rgba(43,33,64,.5)}
- .dishes li{grid-template-columns:72px minmax(0,1fr) auto;gap:12px}.dishes img{width:72px;height:72px}
- .two,.visit{grid-template-columns:1fr}.rooms{grid-template-columns:1fr;gap:24px}
- .btn{width:auto}form .btn{width:100%}
-}
-@media(min-width:701px) and (max-width:1000px) and (orientation:portrait){
- .canvas .lead,html[lang=ka] .canvas .lead{font-size:26px}.heads{height:220px}.card{max-width:560px}.arc{top:8%}
- .rooms{grid-template-columns:repeat(3,1fr)}
-}
-@media(max-width:700px) and (max-height:700px){
- .window{width:21svh}.land .wrap{gap:20px}.land .go .btn:first-child{display:none}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
-<body>
+<body data-ka="გლიცინია — ოჯახური კაფე გლიცინიის ბაღით" data-en="Glicinia, a family café with a wisteria garden">
 <canvas id="petals" aria-hidden="true"></canvas>
-<a class="btn skip" href="#menu"><span class="ka">მენიუზე გადასვლა</span><span class="en">Skip to menu</span></a>
+<div id="vine" aria-hidden="true"></div>
+<a class="btn skip" href="#main"><span class="ka">მთავარ ნაწილზე გადასვლა</span><span class="en">Skip to content</span></a>
 <header class="top"><div class="wrap">
-  <a class="logo" href="#home"><img src="badge.jpg" alt="" width="48" height="48"><span class="ka">გლიცინია</span><span class="en">Glicinia</span></a>
+  <a class="logo" href="Glicinia.html"><img src="brand/logo.webp" alt="კაფე გლიცინია / Café Glicinia" width="982" height="580"></a>
   <nav class="links" aria-label="Main">
-    <a href="#menu"><span class="ka">მენიუ</span><span class="en">Menu</span></a>
-    <a href="#about"><span class="ka">კაფე</span><span class="en">The café</span></a>
-    <a href="#contact"><span class="ka">კონტაქტი</span><span class="en">Contact</span></a>
+    <a href="menu.html"><span class="ka">მენიუ</span><span class="en">Menu</span></a>
+    <a href="events.html"><span class="ka">ღონისძიებები</span><span class="en">Events</span></a>
+    <a href="cafe.html"><span class="ka">კაფე</span><span class="en">The café</span></a>
+    <a href="contact.html"><span class="ka">კონტაქტი</span><span class="en">Contact</span></a>
   </nav>
   <div class="lang" role="group" aria-label="ენა / Language">
     <button type="button" data-lang="ka" lang="ka" aria-label="ქართული">ქარ</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
   </div>
-  <a class="btn" href="#book"><span class="ka">მაგიდის დაჯავშნა</span><span class="en">Book a table</span></a>
+  <a class="btn" href="contact.html#book"><span class="ka">მაგიდის დაჯავშნა</span><span class="en">Book a table</span></a>
 </div></header>
 <nav class="foot" aria-label="Pages">
-  <a href="#menu"><span class="ka">მენიუ</span><span class="en">Menu</span></a>
-  <a href="#about"><span class="ka">კაფე</span><span class="en">Café</span></a>
-  <a href="#contact"><span class="ka">კონტაქტი</span><span class="en">Contact</span></a>
-  <a href="#book"><span class="ka">დაჯავშნა</span><span class="en">Book a table</span></a>
+  <a href="menu.html"><span class="ka">მენიუ</span><span class="en">Menu</span></a>
+  <a href="events.html"><span class="ka">ღონისძიებები</span><span class="en">Events</span></a>
+  <a href="contact.html"><span class="ka">კონტაქტი</span><span class="en">Contact</span></a>
+  <a href="contact.html#book"><span class="ka">დაჯავშნა</span><span class="en">Book a table</span></a>
 </nav>
 
-<main>
-<section class="land" id="home">
-  <div class="hang" data-hang="big" aria-hidden="true"></div>
-  <div class="wrap">
-    <div>
-      <h1><span class="ka">სადაც ყოველი კერძი <b>სახლის გემოსაა</b></span><span class="en">Where every meal <b>feels like home</b></span></h1>
-      <p><span class="ka">ოჯახური კაფე გლიცინიის ბაღით, ძველი ავეჯით და სახლში გამომცხვარი ხაჭაპურით.</span><span class="en">A family café with a wisteria garden, old furniture and khachapuri baked like at home.</span></p>
-      <div class="go"><a class="btn" href="#book"><span class="ka">მაგიდის დაჯავშნა</span><span class="en">Book a table</span></a><a class="btn line" href="#menu"><span class="ka">მენიუს ნახვა</span><span class="en">See the menu</span></a></div>
-    </div>
-    <div class="window"><img class="view" src="wis/wall.jpg" width="1024" height="1024" alt="Wisteria flowers hanging in soft light"><img class="plate" src="round/adjaruli.webp" width="520" height="520" alt="Adjarian khachapuri with egg yolk"></div>
+<main id="main">
+<section class="land" id="home"><div class="scene">
+  <div class="view"><img src="real/garden.webp" width="1840" height="2452" alt="Garden terrace under a roof of hanging wisteria, with a sofa, cushions and a laid table" fetchpriority="high"></div>
+  <img class="gate" src="wis/arch-large.webp" width="1125" height="1179" alt="" fetchpriority="high">
+  <div class="arrive">
+    <div class="biglogo" role="img" aria-label="კაფე გლიცინია / Café Glicinia"><img src="brand/logo-roof.webp" alt=""><img src="brand/logo-kafe.webp" alt=""><img src="brand/logo-name.webp" alt=""></div>
+    <h1><span class="ka">სადაც ყოველი კერძი <b>სახლის გემოსაა</b></span><span class="en">Where every meal <b>feels like home</b></span></h1>
+    <p><span class="ka">ოჯახური კაფე გლიცინიის ბაღით, ძველი ავეჯით და სახლში გამომცხვარი ხაჭაპურით.</span><span class="en">A family café with a wisteria garden, old furniture and khachapuri baked like at home.</span></p>
+    <div class="go"><a class="btn white" href="contact.html#book"><span class="ka">მაგიდის დაჯავშნა</span><span class="en">Book a table</span></a><a class="btn line" href="menu.html"><span class="ka">მენიუს ნახვა</span><span class="en">See the menu</span></a></div>
   </div>
-</section>
+</div></section>
 
-<section class="orbits" id="dishes"><div class="hang" data-hang="side" aria-hidden="true"></div><div class="stage">
+<section class="orbits" id="dishes"><div class="stage">
   <div class="canvas" role="region" aria-roledescription="carousel" aria-label="რჩეული კერძები / Favourite dishes" tabindex="0">
     <svg class="arc" viewBox="0 0 960 520" aria-hidden="true"><path/></svg>
     <h2 class="lead"><span class="ka">სტუმრების რჩეული</span><span class="en">Guest favourites</span></h2>
@@ -249,8 +63,8 @@ footer a{display:inline-block;padding:4px 0}
     <div class="plates"></div>
     <div class="heads"></div>
     <div class="acts">
-      <a class="btn" href="#book"><span class="ka">მაგიდის დაჯავშნა</span><span class="en">Book a table</span></a>
-      <a class="btn line" href="#menu"><span class="ka">სრული მენიუ</span><span class="en">See full menu</span></a>
+      <a class="btn" href="contact.html#book"><span class="ka">მაგიდის დაჯავშნა</span><span class="en">Book a table</span></a>
+      <a class="btn line" href="menu.html"><span class="ka">სრული მენიუ</span><span class="en">See full menu</span></a>
     </div>
     <div class="card"></div>
     <div class="strip"></div>
@@ -258,290 +72,20 @@ footer a{display:inline-block;padding:4px 0}
   <p class="sr" aria-live="polite" id="live"></p>
 </div></section>
 
-<section id="menu"><div class="wrap">
-  <div class="menuhead"><h2><span class="ka">ჩვენი <b>მენიუ</b></span><span class="en">Our <b>menu</b></span></h2>
-  <p class="muted"><span class="ka">ყველაფერი ადგილზე მზადდება, ოჯახური რეცეპტებით. ფასები ლარშია (₾).</span><span class="en">Everything is made on the spot from family recipes. Prices are in Georgian lari (₾).</span></p></div>
-  <nav class="cats" aria-label="მენიუს კატეგორიები / Menu categories"><ul id="cats"></ul></nav>
-  <div id="groups"></div>
-  <p class="note muted"><span class="ka">მენიუს ნახატები ილუსტრაციებია. ალერგიის შემთხვევაში გვკითხეთ შემადგენლობა — ზოგ კერძში არის ნიგოზი, რძე, კვერცხი და გლუტენი.</span><span class="en">Menu pictures are drawings. If you have an allergy, ask us about ingredients: some dishes contain walnuts, milk, egg and gluten.</span></p>
-</div></section>
-
-<section class="cafe" id="about"><div class="wrap">
-  <div class="two">
-    <div><h2><span class="ka">კაფე, რომელიც <b>სახლს ჰგავს</b></span><span class="en">A café that feels like <b>someone’s home</b></span></h2>
-      <p><span class="ka">გლიცინია პატარა ოჯახური კაფეა, რომელიც ორმა ადამიანმა საკუთარი ხელით შექმნა. ავეჯი სხვადასხვა ეპოქიდან შევაგროვეთ და ბევრი რამ თავად გავაკეთეთ.</span><span class="en">Glicinia is a small family café that two people built with their own hands. We gathered furniture from different decades and made much of it ourselves.</span></p>
-      <p><span class="ka">ერთნაირ სკამებს აქ ვერ ნახავთ, ოთხკაციან მაგიდაზე კი შეიძლება ოთხი სხვადასხვა თეფში დაგხვდეთ.</span><span class="en">You won’t find matching chairs here, and a table for four may get four different plates.</span></p></div>
-    <div class="pic"><img src="sandwich.jpg" width="1100" height="734" loading="lazy" alt="Sandwich on fresh bread with greens, tomato and cheese"></div>
-  </div>
-  <ul class="rooms">
-    <li><h3><span class="ka">ბიბლიოთეკა</span><span class="en">Library</span></h3><p class="muted"><span class="ka">წიგნები და მშვიდი ყავა</span><span class="en">Books and a slow coffee</span></p></li>
-    <li><h3><span class="ka">ვინტაჟური ოთახი</span><span class="en">Vintage room</span></h3><p class="muted"><span class="ka">სავარძლები სხვა ეპოქიდან</span><span class="en">Armchairs from other decades</span></p></li>
-    <li><h3><span class="ka">ბაღი</span><span class="en">Garden</span></h3><p class="muted"><span class="ka">მაგიდები გლიცინიის ჩრდილში</span><span class="en">Tables in the shade of the wisteria</span></p></li>
+<section><div class="wrap">
+  <h2><span class="ka">გაიცანით <b>გლიცინია</b></span><span class="en">Get to know <b>Glicinia</b></span></h2>
+  <ul class="doors">
+    <li><a href="menu.html"><div class="pic"><img src="real/mchadi-sandwich.webp" width="1000" height="980" loading="lazy" alt="Cornbread sandwich with cheese, mint and green sauce"></div><h3><span class="ka"><span>მენიუ</span></span><span class="en"><span>Menu</span></span></h3><p><span class="ka">ხაჭაპური, ლობიანი, პიცა და დესერტები</span><span class="en">Khachapuri, lobiani, pizza and desserts</span></p></a></li>
+    <li><a href="events.html"><div class="pic"><img src="real/stage.webp" width="720" height="720" loading="lazy" alt="Musicians at a keyboard on the garden stage in the evening"></div><h3><span class="ka"><span>ღონისძიებები</span></span><span class="en"><span>Events</span></span></h3><p><span class="ka">კარაოკე ყოველ პარასკევს, კონცერტები და გამოფენები</span><span class="en">Karaoke every Friday, concerts and exhibitions</span></p></a></li>
+    <li><a href="cafe.html"><div class="pic"><img src="real/cafe.webp" width="720" height="900" loading="lazy" alt="Long table laid for guests under a wooden roof"></div><h3><span class="ka"><span>კაფე</span></span><span class="en"><span>The café</span></span></h3><p><span class="ka">ბიბლიოთეკა, ვინტაჟური ოთახი და ბაღი</span><span class="en">A library, a vintage room and the garden</span></p></a></li>
   </ul>
 </div></section>
 
-<section class="garden"><div class="hang" data-hang="side2" aria-hidden="true"></div><div class="wrap two">
-  <img class="archway" src="wis/arch.webp" width="375" height="393" loading="lazy" alt="Arch covered in purple wisteria">
-  <div><h2><span class="ka">ბაღი <b>გლიცინიის ქვეშ</b></span><span class="en">A garden <b>under the wisteria</b></span></h2>
-    <p><span class="ka">გაზაფხულზე ბაღი იისფრად იფარება. თბილ დღეებში მაგიდები გარეთ გაგვაქვს და ყავასა და ხაჭაპურს ყვავილების ჩრდილში მოგართმევთ.</span><span class="en">In spring the garden turns lilac. On warm days we move the tables outside and serve coffee and khachapuri in the shade of the flowers.</span></p>
-    <a class="btn" href="#book" data-seat="garden"><span class="ka">მაგიდა ბაღში</span><span class="en">Book a garden table</span></a></div>
-</div></section>
-
-<section id="contact"><div class="wrap visit">
-  <div id="book"><h2><span class="ka">დაჯავშნეთ <b>მაგიდა</b></span><span class="en">Book a <b>table</b></span></h2>
-    <form id="bookform" novalidate>
-      <div class="w2"><label for="bname"><span class="ka">სახელი</span><span class="en">Your name</span></label><input id="bname" name="name" autocomplete="name" required></div>
-      <div><label for="bphone"><span class="ka">ტელეფონი</span><span class="en">Phone</span></label><input id="bphone" name="phone" type="tel" autocomplete="tel" required pattern="[+0-9 \-\(\)]{6,}"></div>
-      <div><label for="bguests"><span class="ka">სტუმრები</span><span class="en">Guests</span></label><select id="bguests" name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option></select></div>
-      <div><label for="bdate"><span class="ka">თარიღი</span><span class="en">Date</span></label><input id="bdate" name="date" type="date" required></div>
-      <div><label for="btime"><span class="ka">დრო</span><span class="en">Time</span></label><input id="btime" name="time" type="time" value="19:00" required></div>
-      <div class="w2"><label for="bplace"><span class="ka">სად გსურთ დაჯდომა?</span><span class="en">Where would you like to sit?</span></label><select id="bplace" name="place"></select></div>
-      <div class="w2"><label for="bnote"><span class="ka">სურვილი (არასავალდებულო)</span><span class="en">Special request (optional)</span></label><textarea id="bnote" name="note"></textarea></div>
-      <div class="w2"><button class="btn" type="submit"><span class="ka">მოთხოვნის გაგზავნა</span><span class="en">Send booking request</span></button></div>
-      <p class="w2" id="bookmsg" role="status"></p>
-    </form></div>
-  <aside><h2><span class="ka">სად <b>ვართ</b></span><span class="en">Find <b>us</b></span></h2><dl class="info" id="info"></dl></aside>
-</div></section>
+<section class="call"><div class="wrap"><h2><span class="ka">დაჯავშნეთ <b>მაგიდა</b></span><span class="en">Book a <b>table</b></span></h2><div class="go"><a class="btn" href="contact.html#book"><span class="ka">მაგიდის დაჯავშნა</span><span class="en">Book a table</span></a><a class="btn line" data-tel href="contact.html"></a></div></div></section>
 </main>
-<footer><div class="wrap"><span><span class="ka">გლიცინია — კაფე სახლში</span><span class="en">Glicinia, a café at home</span></span><a href="#home"><span class="ka">ზემოთ დაბრუნება</span><span class="en">Back to top</span></a></div></footer>
+<footer><div class="wrap"><span><span class="ka">გლიცინია — კაფე სახლში</span><span class="en">Glicinia, a café at home</span></span><a href="credits.html"><span class="ka">ფოტოების ავტორები</span><span class="en">Photo credits</span></a></div></footer>
 
 <script src="vendor/gsap.min.js"></script>
-<script>
-/* ============ FILL THIS IN ============
-   Anything left as '' stays hidden on the page.
-   whatsapp: digits only, with country code. When it is set, the booking form opens WhatsApp with the request written out. */
-const CAFE={
- address:{ka:'',en:''},
- mapUrl:'',
- phone:'',
- whatsapp:'',
- hours:{ka:'',en:''},   // use \n for a new line
- instagram:'',          // full links
- facebook:''
-};
-
-/* menu: [ka, en, price (null = ask), picture in food/, ka description, en description] */
-const menu=[
- {ka:'ცომეული და პიცა',en:'Bakery & pizza',items:[
-  ['აჭარული ხაჭაპური','Adjarian khachapuri',18,'adjaruli','ნავის ფორმის ხაჭაპური კვერცხის გულით და კარაქით.','Boat-shaped cheese bread with egg yolk and butter.'],
-  ['იმერული ხაჭაპური','Imeretian khachapuri',18,'imeruli','მრგვალი ხაჭაპური იმერული ყველით.','Round bread filled with Imeretian cheese.'],
-  ['ხაჭაპური პიტნით','Khachapuri with mint',15,'khachapuri-mint','ყველით და ახალი პიტნით.','Cheese bread with fresh mint.'],
-  ['მჭადის სენდვიჩი','Cornbread sandwich',null,'mchadi-sandwich','სენდვიჩი მჭადში, ახალი მწვანილით.','A sandwich in cornbread with fresh greens.'],
-  ['ბაღდათელი ქლაბ სენდვიჩი','Baghdati club sandwich',19,'club','ქლაბ სენდვიჩი ბაღდათურად.','A club sandwich, Baghdati style.'],
-  ['განსხვავებული ლობიანი','Lobiani, our own way',25,'lobiani','ლობიანი ჩვენებური რეცეპტით.','Georgian bean pie made our own way.'],
-  ['ლობიანი სულგუნით','Lobiani with sulguni',21,'lobiani-sulguni','ლობიანი სულგუნის ყველით.','Bean pie with sulguni cheese.'],
-  ['პიცა მარგარიტა','Margherita pizza',23,'margherita','ტომატის სოუსი, მოცარელა, რეჰანი.','Tomato sauce, mozzarella and basil.'],
-  ['პიცა პეპერონი','Pepperoni pizza',19,'pepperoni','ტომატის სოუსი, მოცარელა, პეპერონი.','Tomato sauce, mozzarella and pepperoni.']]},
- {ka:'ცხელი კერძები და წვნიანი',en:'Hot dishes & soups',items:[
-  ['ოსპის წვნიანი','Lentil soup',16,'lentil-soup','თბილი, სახლური ოსპის წვნიანი.','A warm, homemade lentil soup.'],
-  ['ქათმის ბურთულები სოუსში','Chicken balls in sauce',17,'chicken-balls','ქათმის ბურთულები სოუსში, მჭადით.','Chicken balls in sauce, served with mchadi.'],
-  ['მჭადის ბურთულები ქინძის ბაჟეში','Mchadi balls in cilantro sauce',15,'mchadi-balls','მჭადის ბურთულები ქინძის ბაჟეში.','Cornbread balls in cilantro walnut sauce.'],
-  ['იმერული პასტა','Imeretian pasta',17,'pasta','პასტა იმერულად.','Pasta, Imeretian style.'],
-  ['ომლეტი','Omelette',16,'omelette','ფაფუკი ომლეტი.','A soft, fluffy omelette.'],
-  ['შემწვარი კარტოფილი','Fried potatoes',16,'fried-potatoes','ტაფაზე შემწვარი კარტოფილი მწვანილით.','Pan-fried potatoes with herbs.'],
-  ['კარტოფილი ფრი','French fries',23,'fries','ხრაშუნა კარტოფილი ფრი.','Crispy French fries.'],
-  ['მჭადი','Mchadi (cornbread)',null,'mchadi','ქართული სიმინდის პური.','Georgian cornbread.']]},
- {ka:'სალათები და ყველი',en:'Salads & cheese',items:[
-  ['კიტრი-პამიდვრის სალათა ნიგვზით','Cucumber & tomato salad with walnuts',15,'salad','კიტრი, პამიდორი და ნიგოზი.','Cucumber, tomato and walnuts.'],
-  ['სულგუნი','Sulguni cheese',13,'sulguni','ქართული სულგუნის ყველი.','Georgian sulguni cheese.'],
-  ['იმერული ყველი','Imeretian cheese',13,'imeruli-cheese','ახალი იმერული ყველი.','Fresh Imeretian cheese.']]},
- {ka:'დესერტები',en:'Desserts & sweets',items:[
-  ['ბელგიური ვაფლი','Belgian waffle',12,'waffle','ბელგიური ვაფლი კენკრით.','Belgian waffle with berries.'],
-  ['ფანქეიქი','Pancakes',15,'pancakes','ფუმფულა ფანქეიქების კოშკი.','A stack of fluffy pancakes.'],
-  ['ბლინი არაჟნით და მურაბით','Crêpes with sour cream and jam',14,'blini-jam','თხელი ბლინები არაჟნით და მურაბით.','Thin crêpes with sour cream and jam.'],
-  ['ბლინი შოკოლადით და ნაყინით','Crêpes with chocolate and ice cream',14,'blini-choco','ბლინები შოკოლადით და ნაყინით.','Crêpes with chocolate and ice cream.'],
-  ['ნაყინი','Ice cream',5,'icecream','ნაყინის ბურთულები.','Scoops of ice cream.']]}
-];
-/* Dishes in the big carousel: [category, item, photo, colour, [ka thin, ka heavy], [en thin, en heavy]] */
-const FAVS=[
- [0,0,'adjaruli','#f0bd45',['აჭარული','ხაჭაპური'],['Adjarian','Khachapuri']],
- [0,1,'imeruli','#eba05c',['იმერული','ხაჭაპური'],['Imeretian','Khachapuri']],
- [0,2,'cheese-bread','#8cc487',['ხაჭაპური','პიტნით'],['Khachapuri','with mint']],
- [3,0,'waffle','#ec8f9b',['ბელგიური','ვაფლი'],['Belgian','Waffle']],
- [3,1,'pancakes','#93a5ea',['ფუმფულა','ფანქეიქი'],['Fluffy','Pancakes']]
-];
-
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const both=(k,e)=>`<span class="ka">${k}</span><span class="en">${e}</span>`;
-const isKa=()=>document.documentElement.lang==='ka';
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-
-/* ---- menu ---- */
-$('#cats').innerHTML=menu.map((m,k)=>`<li><a href="#cat${k+1}">${both(m.ka,m.en)}</a></li>`).join('');
-$('#groups').innerHTML=menu.map((m,k)=>`<div class="group" id="cat${k+1}"><h3>${both(m.ka,m.en)}</h3><ul class="dishes">${m.items.map(it=>`<li><img src="food/${it[3]}.webp" alt="" width="96" height="96" loading="lazy"><div><h4>${both(it[0],it[1])}</h4><p>${both(it[4],it[5])}</p></div><span class="p${it[2]?'':' q'}">${it[2]?it[2]+' ₾':both('იკითხეთ ფასი','ask for price')}</span></li>`).join('')}</ul></div>`).join('');
-
-/* ---- living wisteria: hanging flowers on springs, and petals in the air ----
-   Scrolling, moving the mouse, dragging a finger and changing a dish all push the same air. */
-const flora=(()=>{
- // [left %, width vw, top vw, picture, mirrored]
- const SETS={big:[[-3,24,-5.5,'branch',0],[17,9,-3,'cluster',0],[27,10,-7,'cluster',1],[40,7,-6,'cluster',0],[55,17,-8.5,'branch',1],[71,9,-4.7,'cluster',0],[80,24,-6.2,'branch',0]],
-  side:[[74,7,-1.5,'cluster',1],[81,21,-2,'branch',0]],side2:[[80,5,-1.5,'cluster',0],[86,15,-2,'branch',1]]};
- $$('.hang').forEach(h=>h.innerHTML=SETS[h.dataset.hang].map(([l,w,t,img,f])=>`<img src="wis/${img}.webp" alt="" data-f="${f?-1:1}" style="left:${l}%;width:max(${w}vw,${Math.round(w*6.5)}px);top:${t}vw;transform:scaleX(${f?-1:1})">`).join(''));
- if(still)return{shake(){}};
- const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,m)=>Math.max(-m,Math.min(m,v));
-
- /* petal pictures, painted once after the real flower: pale round banner petals with a white and yellow base, violet wing petals */
- const S=160,paint=(kind,back,light)=>{const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');g.translate(S/2,S/2);
-  const P=new Path2D(kind.path);g.save();g.clip(P);
-  let q=g.createRadialGradient(0,52,4,0,20,104);kind.col.forEach((k,i)=>q.addColorStop(i/(kind.col.length-1),k));g.fillStyle=q;g.fillRect(-80,-80,160,160);
-  if(kind.base&&!back){q=g.createRadialGradient(0,30,2,0,18,34);q.addColorStop(0,'rgba(255,255,255,.95)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.save();g.scale(.62,1.25);g.fillRect(-80,-80,160,160);g.restore()}
-  g.lineWidth=.9;for(let i=-13;i<=13;i++){const a=i/13;g.strokeStyle=`rgba(${kind.vein},${back?.2:.13+.1*Math.abs(Math.sin(i*2.3))})`;g.beginPath();g.moveTo(a*5,60);g.bezierCurveTo(a*26,30,a*62,4,a*78,-64+Math.abs(a)*46);g.stroke()}
-  if(kind.base&&!back){q=g.createRadialGradient(0,47,1,0,44,17);q.addColorStop(0,'rgba(214,172,20,.95)');q.addColorStop(.5,'rgba(240,212,80,.7)');q.addColorStop(1,'rgba(250,235,150,0)');g.fillStyle=q;g.fillRect(-40,10,80,60)}
-  // cupped: soft light along the top, shade beside the midrib
-  q=g.createLinearGradient(-66,0,66,0);q.addColorStop(0,'rgba(60,30,120,.2)');q.addColorStop(.28,'rgba(255,255,255,.2)');q.addColorStop(.5,'rgba(70,40,140,.16)');q.addColorStop(.72,'rgba(255,255,255,.2)');q.addColorStop(1,'rgba(60,30,120,.2)');g.fillStyle=q;g.fillRect(-80,-80,160,160);
-  if(back){g.fillStyle='rgba(246,240,255,.3)';g.fillRect(-80,-80,160,160)}
-  g.fillStyle=`rgba(52,28,104,${[0,.12,.26][light]})`;g.fillRect(-80,-80,160,160);g.restore();
-  g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=1.4;g.stroke(P);return c};
- const round='M0 62C-8 54-62 46-67 0-70-42-34-64 0-52 34-64 70-42 67 0 62 46 8 54 0 62Z',wing='M-2 64C-26 48-50 8-38-30-30-60 6-72 26-50 50-22 40 34-2 64Z';
- const KINDS=[{path:round,base:1,vein:'96,72,180',col:['#fffdf6','#e6dffb','#c3b7f0','#a897e4']},{path:round,base:1,vein:'120,70,170',col:['#fffaf8','#ecdcf8','#d0b4ee','#b592de']},{path:wing,vein:'74,34,140',col:['#eadcf6','#c79fe6','#9766d2','#6c42b6']},{path:wing,vein:'90,50,150',col:['#f1e6fa','#d7b9ee','#b18ae0','#8c62cc']}]
-  .map(k=>[0,1].map(b=>[0,1,2].map(l=>paint(k,b,l))));
-
- const cv=$('#petals'),cx=cv.getContext('2d');let W,H,hangs=[],pts=[];
- const air={x:0,y:0},m={x:-999,y:-999,dx:0,dy:0};let sy=scrollY,t0=0,raf=0;
- const make=(x,y,extra)=>{const z=rnd(.55,1);return{x:x??rnd(0,W),y:y??rnd(-H,H),z,r:z*rnd(W<700?13:16,W<700?20:26),k:KINDS[Math.random()*4|0],vx:0,vy:0,fall:z*rnd(.75,1.25),a:rnd(0,6.3),va:rnd(-.012,.012),tilt:rnd(0,6.3),vt:rnd(.012,.03)*(Math.random()<.5?-1:1),cup:rnd(.35,.75),s:rnd(0,99),extra}};
- const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
-  const want=Math.round(Math.max(15,Math.min(40,W/38)));pts=pts.filter(p=>!p.extra).slice(0,want);while(pts.length<want)pts.push(make());
-  const old=hangs;hangs=$$('.hang img').map((el,i)=>{const b=el.parentNode.getBoundingClientRect();return{el,f:+el.dataset.f,x:b.left+el.offsetLeft+el.offsetWidth/2,y:b.top+scrollY+el.offsetTop,w:el.offsetWidth,h:el.offsetHeight,ang:old[i]?.ang||0,vel:0,s:i*1.7,dir:i%2?1:-1}})};
- const shed=(h,n)=>{for(let i=0;i<n&&pts.length<90;i++){const p=make(h.x+rnd(-.35,.35)*h.w,h.y-scrollY+rnd(.3,.85)*h.h,true);p.vx=-h.vel*rnd(.5,2);pts.push(p)}};
-
- // half a petal on each side of the midrib, each turned a little differently, so it folds and cups as it tumbles
- const half=(p,side)=>{const c=Math.cos(p.tilt+side*p.cup),l=Math.abs(c),img=p.k[c<0?1:0][l>.7?0:l>.35?1:2],r=p.r,w=Math.max(.06,l)*(c<0?-1:1)*side;
-  cx.save();cx.scale(w,1);cx.drawImage(img,S/2,0,S/2,S,-.3,-r,r+.3,r*2);cx.restore()};
-
- const tick=now=>{raf=requestAnimationFrame(tick);const k=Math.min(3,(now-t0)/16.7||1);t0=now;
-  const sd=clamp(scrollY-sy,260);sy=scrollY;const mdx=clamp(m.dx,90),mdy=clamp(m.dy,90);m.dx=m.dy=0;
-  air.x=clamp(air.x+mdx*.006,3.2)*Math.pow(.965,k);air.y=clamp(air.y-sd*.03,9)*Math.pow(.93,k);
-  const breeze=Math.sin(now/3100)*.28+Math.sin(now/1270)*.12;
-  for(const h of hangs){const top=h.y-scrollY;if(top>H+60||top+h.h*1.2<-60)continue;
-   const near=m.x>h.x-h.w*.6&&m.x<h.x+h.w*.6&&m.y>top&&m.y<top+h.h*1.05,reach=near?(m.y-top)/h.h:0;
-   if(near&&Math.abs(mdx)+Math.abs(mdy)>34&&Math.random()<.3)shed(h,1);
-   h.vel+=(-.0065*h.ang-(breeze+Math.sin(now/1900+h.s)*.25)*.011-air.x*.012-mdx*reach*.012+sd*h.dir*.0016)*k;h.vel*=Math.pow(.972,k);h.ang=clamp(h.ang+h.vel*k,17);
-   h.el.style.transform=`rotate(${h.ang.toFixed(3)}deg) scaleX(${h.f})`}
-  cx.clearRect(0,0,W,H);
-  for(let i=pts.length;i--;){const p=pts[i],gx=p.x-m.x,gy=p.y-m.y,d=Math.hypot(gx,gy);
-   if(d<190&&(mdx||mdy)){const f=(1-d/190)**2;p.vx+=(mdx*.11+gx/(d+9)*Math.hypot(mdx,mdy)*.05)*f;p.vy+=(mdy*.11+gy/(d+9)*Math.hypot(mdx,mdy)*.05)*f;p.vt+=(mdx+mdy)*f*.0007;p.va+=mdx*f*.0005}
-   // flutter: a petal slides sideways as it tilts and falls faster edge-on
-   const flat=Math.abs(Math.cos(p.tilt)),tx=Math.sin(p.tilt)*.85+breeze*1.6+air.x*p.z+Math.sin(now/700+p.s)*Math.abs(air.y)*.35,ty=p.fall*(1.35-.6*flat)+air.y*p.z*.8;
-   const drag=1-Math.pow(.94,k);p.vx+=(tx-p.vx)*drag;p.vy+=(ty-p.vy)*drag;p.x+=p.vx*k;p.y+=p.vy*k-sd*.3*p.z;
-   p.vt=clamp(p.vt,.16);p.vt+=(Math.sign(p.vt||1)*(.02+Math.abs(air.y)*.005)-p.vt)*.03*k;p.va=clamp(p.va,.09)*Math.pow(.99,k)+Math.sin(now/1500+p.s)*.0003*k;p.tilt+=p.vt*k;p.a+=p.va*k;
-   if(p.y>H+40){if(p.extra){pts.splice(i,1);continue}p.y=-40;p.x=rnd(0,W)}else if(p.y<-60&&p.vy<0||p.y<-H){if(p.extra){pts.splice(i,1);continue}p.y=H+30;p.x=rnd(0,W)}
-   if(p.x<-40)p.x=W+30;else if(p.x>W+40)p.x=-30;
-   cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.globalAlpha=.55+.45*p.z;half(p,-1);half(p,1);cx.restore()}};
- addEventListener('pointermove',e=>{if(m.x>-900){m.dx+=e.clientX-m.x;m.dy+=e.clientY-m.y}m.x=e.clientX;m.y=e.clientY},{passive:true});
- const off=()=>{m.x=m.y=-999};document.addEventListener('pointerleave',off);addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')off()});addEventListener('pointercancel',off);
- size();new ResizeObserver(size).observe(document.body);addEventListener('resize',size);addEventListener('load',size);
- const run=()=>{cancelAnimationFrame(raf);if(!document.hidden){t0=performance.now();sy=scrollY;raf=requestAnimationFrame(tick)}};
- document.addEventListener('visibilitychange',run);run();
- return{shake(box,d){hangs.forEach(h=>{if(box.contains(h.el)){h.vel-=d*.28;shed(h,4)}});air.x=clamp(air.x+d*.9,3.2)},tick,state:()=>({hangs:hangs.map(h=>+h.ang.toFixed(2)),pts,air})};
-})();
-
-/* ---- dish orbit carousel (plain-JS version of dish-orbit-carousel.tsx) ---- */
-const orbit=(()=>{
- const n=FAVS.length,dish=FAVS.map(f=>menu[f[0]].items[f[1]]),stage=$('.stage'),canvas=$('.canvas'),path=$('.arc path');
- const SWING=50,REST=[[50,98],[46,124],[60,126],[40,100]];
- $('.plates').innerHTML=FAVS.map(f=>`<div class="orbit"><img src="round/${f[2]}.webp" alt="" width="520" height="520" draggable="false"></div>`).join('');
- $('.heads').innerHTML=FAVS.map(f=>`<div class="hd"><div><span class="t1">${both(f[4][0],f[5][0])}</span><span class="t2">${both(f[4][1],f[5][1])}</span></div></div>`).join('');
- $('.card').innerHTML=FAVS.map((f,i)=>`<div class="body"><span class="price" style="background:${f[3]}">${dish[i][2]} ₾</span><h3>${both(dish[i][0],dish[i][1])}</h3><p class="muted">${both(dish[i][4],dish[i][5])}</p></div>`).join('');
- $('.pager').innerHTML=FAVS.map(()=>`<button type="button"><i></i></button>`).join('');
- const arr=(d,k,e)=>`<button type="button" class="arrow"><span class="sr">${both(k,e)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></button>`;
- $('.strip').innerHTML=arr('m15 5-7 7 7 7','წინა კერძი','Previous dish')+FAVS.map((f,i)=>`<button type="button" class="thumb"><img src="round/${f[2]}.webp" alt="" width="56" height="56" draggable="false"><span>${both(dish[i][0],dish[i][1])}</span></button>`).join('')+arr('m9 5 7 7-7 7','შემდეგი კერძი','Next dish');
- const plates=$$('.orbit'),heads=$$('.hd'),bodies=$$('.body'),thumbs=$$('.thumb'),pager=$$('.pager button'),arrows=$$('.arrow');
- let cur=0,tl=null;const arc={a0:REST[0][0],a1:REST[0][1]};
-
- // the coloured band: a tapering stroke along the plates' circular orbit
- const draw=()=>{const o=[],q=[];for(let i=0;i<=48;i++){const t=(1-Math.cos(Math.PI*i/48))/2,a=(arc.a0+(arc.a1-arc.a0)*t)*Math.PI/180,h=59*Math.pow(Math.max(0,Math.sin(Math.PI*t)),.45),c=Math.cos(a),s=Math.sin(a);
-  o.push((299+c*(650+h)).toFixed(1)+' '+(-450+s*(650+h)).toFixed(1));q.push((299+c*(650-h)).toFixed(1)+' '+(-450+s*(650-h)).toFixed(1))}
-  path.setAttribute('d','M'+o.join('L')+'L'+q.reverse().join('L')+'Z')};
- const mark=()=>{[thumbs,pager].forEach(l=>l.forEach((b,i)=>i===cur?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')))};
- const label=()=>{pager.forEach((b,i)=>b.setAttribute('aria-label',dish[i][isKa()?0:1]))};
- const say=()=>{$('#live').textContent=`${cur+1} / ${n}: ${dish[cur][isKa()?0:1]}, ${dish[cur][2]} ₾`};
- const rest=i=>{plates.forEach((_,k)=>gsap.set([plates[k],heads[k],bodies[k]],{autoAlpha:k===i?1:0,rotation:0,y:0}));
-  gsap.set(heads[i].querySelectorAll('.t1,.t2'),{clipPath:'inset(-30% 0% -30% 0%)'});gsap.set(bodies[i].children,{autoAlpha:1,y:0});
-  [arc.a0,arc.a1]=REST[i%4];draw();gsap.set(path,{fill:FAVS[i][3]})};
-
- const select=(to,d)=>{if(to===cur)return;const from=cur;cur=to;mark();say();
-  if(tl)tl.progress(1).kill();
-  if(still)return rest(to);
-  const A=heads[from],B=heads[to],q=(e,s)=>e.querySelector(s),H1='inset(-30% 0% -30% 100%)',H2='inset(-30% 100% -30% 0%)',S='inset(-30% 0% -30% 0%)',r=REST[to%4];
-  flora.shake($('#dishes .hang'),d);
-  tl=gsap.timeline({onComplete:()=>{tl=null}});
-  tl.to(plates[from],{rotation:SWING*d,duration:.62,ease:'power2.in'},0).set(plates[from],{autoAlpha:0,rotation:0},.62)
-   .fromTo(plates[to],{autoAlpha:1,rotation:-SWING*d},{rotation:0,duration:.95,ease:'power3.out'},.3)
-   .to(q(A,'.t1'),{clipPath:H1,duration:.42,ease:'power2.in'},0).to(q(A,'.t2'),{clipPath:H2,duration:.42,ease:'power2.in'},.06)
-   .set(A,{autoAlpha:0},.5).set(B,{autoAlpha:1},.5)
-   .fromTo(q(B,'.t1'),{clipPath:H1},{clipPath:S,duration:.7,ease:'power3.out'},.55).fromTo(q(B,'.t2'),{clipPath:H2},{clipPath:S,duration:.7,ease:'power3.out'},.62)
-   .to(bodies[from],{autoAlpha:0,y:-6,duration:.3},.05).set(bodies[to],{autoAlpha:1,y:0},.4)
-   .fromTo(bodies[to].children,{autoAlpha:0,y:10},{autoAlpha:1,y:0,duration:.5,stagger:.06,ease:'power2.out'},.4)
-   .to(arc,{a0:38,a1:146,duration:.6,ease:'power2.inOut',onUpdate:draw},0).to(arc,{a0:r[0],a1:r[1],duration:.85,ease:'power3.out',onUpdate:draw},.6)
-   .to(path,{fill:FAVS[to][3],duration:1.1},.1)};
-
- const go=(to,d)=>{to=(to+n)%n;if(to!==cur)select(to,d??(to>cur?1:-1))};
- [thumbs,pager].forEach(l=>l.forEach((b,i)=>b.onclick=()=>go(i)));
- arrows[0].onclick=()=>go(cur-1,-1);arrows[1].onclick=()=>go(cur+1,1);
- canvas.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();go(cur+d,d)}});
- const pl=$('.plates');
- // The wheel changes dishes only when the pointer is already on the plate. Anywhere else the page just scrolls,
- // and a scroll that started elsewhere is never caught. Past the first or last dish the page scrolls on.
- let last=-1e4,own=false,acc=0,busy=0;
- addEventListener('wheel',e=>{if(e.timeStamp-last>220){own=pl.contains(e.target);acc=0}last=e.timeStamp},{passive:true,capture:true});
- pl.addEventListener('wheel',e=>{if(!own||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
-  const d=Math.sign(e.deltaY),t=e.timeStamp;if(t>busy&&(cur+d<0||cur+d>=n))return;
-  e.preventDefault();if(t<busy)return;acc+=e.deltaY;if(Math.abs(acc)>30){acc=0;busy=t+650;go(cur+d,d)}},{passive:false});
- let sw=null;
- pl.addEventListener('pointerdown',e=>sw=[e.clientX,e.clientY]);pl.addEventListener('pointercancel',()=>sw=null);
- addEventListener('pointerup',e=>{if(!sw)return;const x=e.clientX-sw[0],y=e.clientY-sw[1];sw=null;if(Math.abs(x)>40&&Math.abs(x)>1.4*Math.abs(y))go(cur+(x<0?1:-1),x<0?1:-1)});
-
- // scale the canvas, then size each title line so it always fits (Georgian words are wide)
- const fit=()=>{canvas.style.setProperty('--s',Math.min(stage.clientWidth/980,(stage.clientHeight-16)/500,1.5));
-  const box=$('.heads'),max=Math.min(innerWidth>700?84:56,canvas.offsetWidth===960?56:84,box.clientHeight/2.36);
-  $$('.t1,.t2').forEach(t=>{t.style.fontSize=max+'px';const s=[...t.children].find(x=>x.offsetWidth);if(s&&s.offsetWidth>box.clientWidth)t.style.fontSize=max*box.clientWidth/s.offsetWidth*.99+'px'})};
- new ResizeObserver(fit).observe(stage);document.fonts.ready.then(fit);document.fonts.addEventListener('loadingdone',fit);
- rest(0);mark();
- return{lang(){label();fit()}};
-})();
-
-/* ---- contact details ---- */
-const L=o=>both(o.ka||o.en,o.en||o.ka);
-const rows=[
- (CAFE.address.ka||CAFE.address.en)&&[both('მისამართი','Address'),CAFE.mapUrl?`<a href="${CAFE.mapUrl}" target="_blank" rel="noopener">${L(CAFE.address)}</a>`:L(CAFE.address)],
- (CAFE.hours.ka||CAFE.hours.en)&&[both('სამუშაო საათები','Opening hours'),L(CAFE.hours)],
- CAFE.phone&&[both('ტელეფონი','Phone'),`<a href="tel:${CAFE.phone.replace(/[^+\d]/g,'')}">${CAFE.phone}</a>`],
- CAFE.instagram&&['Instagram',`<a href="${CAFE.instagram}" target="_blank" rel="noopener">${both('ნახეთ Instagram-ზე','See us on Instagram')}</a>`],
- CAFE.facebook&&['Facebook',`<a href="${CAFE.facebook}" target="_blank" rel="noopener">${both('ნახეთ Facebook-ზე','See us on Facebook')}</a>`]
-].filter(Boolean);
-$('#info').innerHTML=rows.length?rows.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join(''):`<div><dd>${both('მისამართი, საათები და ტელეფონი მალე დაემატება.','Address, opening hours and phone are coming soon.')}</dd></div>`;
-
-/* ---- booking ---- */
-const form=$('#bookform'),SEATS=[['any','სადაც ადგილია','Anywhere'],['garden','ბაღი','Garden'],['library','ბიბლიოთეკა','Library'],['vintage','ვინტაჟური ოთახი','Vintage room']];
-form.place.innerHTML=SEATS.map(s=>`<option value="${s[0]}"></option>`).join('');
-const pad=x=>String(x).padStart(2,'0'),day=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-form.date.min=day(new Date());
-const need=[['bname','დაწერეთ სახელი','Enter your name'],['bphone','დაწერეთ ტელეფონის ნომერი','Enter a phone number'],['bdate','აირჩიეთ დღეს ან მომდევნო თარიღი','Choose today or a later date'],['btime','აირჩიეთ მომავალი დრო','Choose a time that hasn’t passed']];
-need.forEach(([id])=>{const f=$('#'+id),p=document.createElement('p');p.className='err';p.id=id+'-err';f.after(p);f.setAttribute('aria-describedby',p.id);f.addEventListener('input',()=>{p.textContent='';f.removeAttribute('aria-invalid')})});
-form.addEventListener('submit',e=>{e.preventDefault();const msg=$('#bookmsg');msg.innerHTML='';let first=null;const now=new Date();
- need.forEach(([id,ka,en])=>{const f=$('#'+id),bad=!f.checkValidity()||!f.value.trim()||(id==='btime'&&form.date.value===day(now)&&f.value<=`${pad(now.getHours())}:${pad(now.getMinutes())}`);
-  $('#'+id+'-err').innerHTML=bad?both(ka,en):'';bad?f.setAttribute('aria-invalid','true'):f.removeAttribute('aria-invalid');if(bad&&!first)first=f});
- if(first)return first.focus();
- if(CAFE.whatsapp){const k=isKa(),s=SEATS.find(x=>x[0]===form.place.value),v=x=>form[x].value.trim();
-  const text=[k?'გამარჯობა! მინდა მაგიდის დაჯავშნა.':'Hello! I would like to book a table.',`${k?'სახელი':'Name'}: ${form.elements.name.value.trim()}`,`${k?'ტელეფონი':'Phone'}: ${v('phone')}`,`${k?'თარიღი':'Date'}: ${v('date')} ${v('time')}`,`${k?'სტუმრები':'Guests'}: ${v('guests')}`,`${k?'ადგილი':'Seating'}: ${s[k?1:2]}`,v('note')&&`${k?'სურვილი':'Request'}: ${v('note')}`].filter(Boolean).join('\n');
-  window.open(`https://wa.me/${CAFE.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(text)}`,'_blank','noopener');
-  msg.innerHTML=both('WhatsApp გაიხსნა. ჯავშნის მოსათხოვნად იქ დააჭირეთ გაგზავნას.','WhatsApp has opened. Press send there to request your booking.')}
- else msg.innerHTML=both('ონლაინ დაჯავშნა ჯერ არ მუშაობს და მოთხოვნა არ გაგზავნილა.','Online booking isn’t working yet, so your request was not sent.')+(CAFE.phone?` <a href="tel:${CAFE.phone.replace(/[^+\d]/g,'')}">${CAFE.phone}</a>`:'')});
-$$('[data-seat]').forEach(a=>a.addEventListener('click',()=>form.place.value=a.dataset.seat));
-
-/* ---- language and header ---- */
-const setLang=l=>{document.documentElement.lang=l;$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
- document.title=l==='ka'?'გლიცინია — ოჯახური კაფე გლიცინიის ბაღით':'Glicinia — family café with a wisteria garden';
- SEATS.forEach((s,i)=>form.place.options[i].textContent=s[l==='ka'?1:2]);orbit.lang();try{localStorage.setItem('gl-lang',l)}catch(e){}};
-$$('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
-let saved=null;try{saved=localStorage.getItem('gl-lang')}catch(e){}
-saved=new URLSearchParams(location.search).get('lang')||saved; // ?lang=en or ?lang=ka in a link picks the language
-setLang(saved==='en'?'en':'ka');
-const onScroll=()=>$('.top').classList.toggle('scrolled',scrollY>8);addEventListener('scroll',onScroll,{passive:true});onScroll();
-const seen=new IntersectionObserver(es=>es.forEach(e=>{const a=$(`.links a[href="#${e.target.id}"]`);e.isIntersecting?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')}),{rootMargin:'-45% 0px -50%'});
-['menu','about','contact'].forEach(id=>seen.observe(document.getElementById(id)));
-// the menu is built by script, so a link straight to a section has to be followed again once it exists
-if(location.hash.length>1)addEventListener('load',()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
-</script>
+<script src="site.js"></script>
 </body>
 </html>

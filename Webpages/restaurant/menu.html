@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>მენიუ — კაფე გლიცინია</title>
+<meta name="description" content="ხაჭაპური, ლობიანი, პიცა და დესერტები ფასებით. Khachapuri, lobiani, pizza and desserts with prices.">
+<meta name="theme-color" content="#faf8fd">
+<meta property="og:type" content="website">
+<meta property="og:title" content="მენიუ — კაფე გლიცინია · Menu — Café Glicinia">
+<meta property="og:description" content="ხაჭაპური, ლობიანი, პიცა და დესერტები ფასებით. · Khachapuri, lobiani, pizza and desserts with prices.">
+<link rel="icon" href="badge.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@100..900&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="side" data-ka="მენიუ — კაფე გლიცინია" data-en="Menu — Café Glicinia">
+<canvas id="petals" aria-hidden="true"></canvas>
+<div id="vine" aria-hidden="true"></div>
+<a class="btn skip" href="#main"><span class="ka">მთავარ ნაწილზე გადასვლა</span><span class="en">Skip to content</span></a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="Glicinia.html"><img src="brand/logo.webp" alt="კაფე გლიცინია / Café Glicinia" width="982" height="580"></a>
+  <nav class="links" aria-label="Main">
+    <a href="menu.html" aria-current="page"><span class="ka">მენიუ</span><span class="en">Menu</span></a>
+    <a href="events.html"><span class="ka">ღონისძიებები</span><span class="en">Events</span></a>
+    <a href="cafe.html"><span class="ka">კაფე</span><span class="en">The café</span></a>
+    <a href="contact.html"><span class="ka">კონტაქტი</span><span class="en">Contact</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="ენა / Language">
+    <button type="button" data-lang="ka" lang="ka" aria-label="ქართული">ქარ</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+  </div>
+  <a class="btn" href="contact.html#book"><span class="ka">მაგიდის დაჯავშნა</span><span class="en">Book a table</span></a>
+</div></header>
+<nav class="foot" aria-label="Pages">
+  <a href="menu.html" aria-current="page"><span class="ka">მენიუ</span><span class="en">Menu</span></a>
+  <a href="events.html"><span class="ka">ღონისძიებები</span><span class="en">Events</span></a>
+  <a href="contact.html"><span class="ka">კონტაქტი</span><span class="en">Contact</span></a>
+  <a href="contact.html#book"><span class="ka">დაჯავშნა</span><span class="en">Book a table</span></a>
+</nav>
+
+<main id="main">
+<section id="menu"><div class="wrap">
+  <div class="menuhead"><h1><span class="ka">ჩვენი <b>მენიუ</b></span><span class="en">Our <b>menu</b></span></h1>
+  <p class="muted"><span class="ka">ყველაფერი ადგილზე მზადდება, ოჯახური რეცეპტებით. ფასები ლარშია (₾).</span><span class="en">Everything is made on the spot from family recipes. Prices are in Georgian lari (₾).</span></p></div>
+  <nav class="cats" aria-label="მენიუს კატეგორიები / Menu categories"><ul id="cats"></ul></nav>
+  <div id="groups"></div>
+  <p class="note muted"><span class="ka">ზოგ ფოტოზე ჩვენი კერძის მსგავსი კერძია. ალერგიის შემთხვევაში გვკითხეთ შემადგენლობა — ზოგ კერძში არის ნიგოზი, რძე, კვერცხი და გლუტენი.</span><span class="en">Some photos show a similar dish, not our own plate. If you have an allergy, ask us about ingredients: some dishes contain walnuts, milk, egg and gluten.</span></p>
+
+</div></section>
+</main>
+<footer><div class="wrap"><span><span class="ka">გლიცინია — კაფე სახლში</span><span class="en">Glicinia, a café at home</span></span><a href="credits.html"><span class="ka">ფოტოების ავტორები</span><span class="en">Photo credits</span></a></div></footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
