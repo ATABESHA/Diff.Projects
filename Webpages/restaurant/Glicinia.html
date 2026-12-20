@@ -10,48 +10,54 @@
 <meta property="og:title" content="გლიცინია — ოჯახური კაფე გლიცინიის ბაღით · Glicinia, a family café with a wisteria garden">
 <meta property="og:description" content="ოჯახური კაფე გლიცინიის ბაღით. · Khachapuri, lobiani and desserts in a wisteria garden.">
 <link rel="icon" href="badge.jpg">
-<link rel="preload" as="image" href="wis/arch-large.webp"><link rel="preload" as="image" href="real/garden.webp">
-<script>/* play the loading animation, except when coming back from another page of the site */
-try{const n=performance.getEntriesByType('navigation')[0]?.type,own=sessionStorage.getItem('gl-in');sessionStorage.removeItem('gl-in');
-if(!(own&&n!=='reload')&&n!=='back_forward'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('intro');setTimeout(()=>document.documentElement.classList.remove('intro'),12000)}}catch(e){}</script>
+<link rel="preload" as="image" href="wis/arch-large.webp"><link rel="preload" as="image" href="real/hall.webp">
+<script>/* the loading animation plays when the main page is opened or reloaded, not when coming back to it */
+try{const n=performance.getEntriesByType('navigation')[0]?.type,h=location.hash.slice(1);
+if((!h||h==='home')&&n!=='back_forward'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('intro');setTimeout(()=>document.documentElement.classList.remove('intro'),12000)}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@100..900&display=swap">
 <link rel="stylesheet" href="site.css">
 </head>
-<body data-ka="გლიცინია — ოჯახური კაფე გლიცინიის ბაღით" data-en="Glicinia, a family café with a wisteria garden">
+<body>
 <canvas id="petals" aria-hidden="true"></canvas>
 <div id="vine" aria-hidden="true"></div>
-<a class="btn skip" href="#main"><span class="ka">მთავარ ნაწილზე გადასვლა</span><span class="en">Skip to content</span></a>
+<a class="btn skip" href="#main" data-plain><span class="ka">მთავარ ნაწილზე გადასვლა</span><span class="en">Skip to content</span></a>
 <header class="top"><div class="wrap">
-  <a class="logo" href="Glicinia.html"><img src="brand/logo.webp" alt="კაფე გლიცინია / Café Glicinia" width="982" height="580"></a>
+  <a class="logo" href="#home"><img src="brand/logo.webp" alt="კაფე გლიცინია / Café Glicinia" width="982" height="580"></a>
   <nav class="links" aria-label="Main">
-    <a href="menu.html"><span class="ka">მენიუ</span><span class="en">Menu</span></a>
-    <a href="events.html"><span class="ka">ღონისძიებები</span><span class="en">Events</span></a>
-    <a href="cafe.html"><span class="ka">კაფე</span><span class="en">The café</span></a>
-    <a href="contact.html"><span class="ka">კონტაქტი</span><span class="en">Contact</span></a>
+    <a href="#menu"><span class="ka">მენიუ</span><span class="en">Menu</span></a>
+    <a href="#events"><span class="ka">ღონისძიებები</span><span class="en">Events</span></a>
+    <a href="#cafe"><span class="ka">კაფე</span><span class="en">The café</span></a>
+    <a href="#contact"><span class="ka">კონტაქტი</span><span class="en">Contact</span></a>
   </nav>
-  <div class="lang" role="group" aria-label="ენა / Language">
-    <button type="button" data-lang="ka" lang="ka" aria-label="ქართული">ქარ</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+  <div class="lang">
+    <button type="button" class="langbtn" aria-haspopup="true" aria-expanded="false" aria-controls="langmenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="gl"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20a14.5 14.5 0 0 0 0-20M2 12h20"/></svg><span class="sr">ენა / Language: </span><span class="cur"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="cv"><path d="m6 9 6 6 6-6"/></svg></button>
+    <ul class="langmenu" id="langmenu" hidden>
+      <li><button type="button" data-lang="ka" lang="ka">ქართული<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ck"><path d="M20 6 9 17l-5-5"/></svg></button></li>
+      <li><button type="button" data-lang="en" lang="en">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ck"><path d="M20 6 9 17l-5-5"/></svg></button></li>
+    </ul>
   </div>
-  <a class="btn" href="contact.html#book"><span class="ka">მაგიდის დაჯავშნა</span><span class="en">Book a table</span></a>
+  <a class="btn book" href="#book"><span class="ka"><span class="long">მაგიდის </span>დაჯავშნა</span><span class="en">Book<span class="long"> a table</span></span></a>
 </div></header>
-<nav class="foot" aria-label="Pages">
-  <a href="menu.html"><span class="ka">მენიუ</span><span class="en">Menu</span></a>
-  <a href="events.html"><span class="ka">ღონისძიებები</span><span class="en">Events</span></a>
-  <a href="contact.html"><span class="ka">კონტაქტი</span><span class="en">Contact</span></a>
-  <a href="contact.html#book"><span class="ka">დაჯავშნა</span><span class="en">Book a table</span></a>
-</nav>
+<nav class="foot" aria-label="Pages"><div class="isl">
+  <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="lb"><span class="ka">მთავარი</span><span class="en">Home</span></span></a>
+  <a href="#menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20m14-7V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7"/></svg><span class="lb"><span class="ka">მენიუ</span><span class="en">Menu</span></span></a>
+  <a href="#events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.127 22H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5.125"/><path d="M14.62 18.8A2.25 2.25 0 1 1 18 15.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0zM16 2v4M3 10h18M8 2v4"/></svg><span class="lb"><span class="ka">ღონისძიებები</span><span class="en">Events</span></span></a>
+  <a href="#cafe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v2m4-2v2m2 4a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1M6 2v2"/></svg><span class="lb"><span class="ka">კაფე</span><span class="en">Café</span></span></a>
+  <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span class="lb"><span class="ka">კონტაქტი</span><span class="en">Contact</span></span></a>
+</div></nav>
 
-<main id="main">
-<section class="land" id="home"><div class="scene">
-  <div class="view"><img src="real/garden.webp" width="1840" height="2452" alt="Garden terrace under a roof of hanging wisteria, with a sofa, cushions and a laid table" fetchpriority="high"></div>
+<main id="main" tabindex="-1">
+<div class="page" id="home" data-ka="გლიცინია — ოჯახური კაფე გლიცინიის ბაღით" data-en="Glicinia, a family café with a wisteria garden">
+<section class="land"><div class="scene">
+  <div class="view"><img src="real/hall.webp" width="1920" height="1049" alt="Café hall under a ceiling of hanging wisteria, with white chairs and marble tables" fetchpriority="high"></div>
   <img class="gate" src="wis/arch-large.webp" width="1125" height="1179" alt="" fetchpriority="high">
   <div class="arrive">
     <div class="biglogo" role="img" aria-label="კაფე გლიცინია / Café Glicinia"><img src="brand/logo-roof.webp" alt=""><img src="brand/logo-kafe.webp" alt=""><img src="brand/logo-name.webp" alt=""></div>
     <h1><span class="ka">სადაც ყოველი კერძი <b>სახლის გემოსაა</b></span><span class="en">Where every meal <b>feels like home</b></span></h1>
     <p><span class="ka">ოჯახური კაფე გლიცინიის ბაღით, ძველი ავეჯით და სახლში გამომცხვარი ხაჭაპურით.</span><span class="en">A family café with a wisteria garden, old furniture and khachapuri baked like at home.</span></p>
-    <div class="go"><a class="btn white" href="contact.html#book"><span class="ka">მაგიდის დაჯავშნა</span><span class="en">Book a table</span></a><a class="btn line" href="menu.html"><span class="ka">მენიუს ნახვა</span><span class="en">See the menu</span></a></div>
+    <div class="go"><a class="btn white" href="#book"><span class="ka">მაგიდის დაჯავშნა</span><span class="en">Book a table</span></a><a class="btn line" href="#menu"><span class="ka">მენიუს ნახვა</span><span class="en">See the menu</span></a></div>
   </div>
 </div></section>
 
@@ -63,8 +69,8 @@ if(!(own&&n!=='reload')&&n!=='back_forward'&&!matchMedia('(prefers-reduced-motio
     <div class="plates"></div>
     <div class="heads"></div>
     <div class="acts">
-      <a class="btn" href="contact.html#book"><span class="ka">მაგიდის დაჯავშნა</span><span class="en">Book a table</span></a>
-      <a class="btn line" href="menu.html"><span class="ka">სრული მენიუ</span><span class="en">See full menu</span></a>
+      <a class="btn" href="#book"><span class="ka">მაგიდის დაჯავშნა</span><span class="en">Book a table</span></a>
+      <a class="btn line" href="#menu"><span class="ka">სრული მენიუ</span><span class="en">See full menu</span></a>
     </div>
     <div class="card"></div>
     <div class="strip"></div>
@@ -75,15 +81,122 @@ if(!(own&&n!=='reload')&&n!=='back_forward'&&!matchMedia('(prefers-reduced-motio
 <section><div class="wrap">
   <h2><span class="ka">გაიცანით <b>გლიცინია</b></span><span class="en">Get to know <b>Glicinia</b></span></h2>
   <ul class="doors">
-    <li><a href="menu.html"><div class="pic"><img src="real/mchadi-sandwich.webp" width="1000" height="980" loading="lazy" alt="Cornbread sandwich with cheese, mint and green sauce"></div><h3><span class="ka"><span>მენიუ</span></span><span class="en"><span>Menu</span></span></h3><p><span class="ka">ხაჭაპური, ლობიანი, პიცა და დესერტები</span><span class="en">Khachapuri, lobiani, pizza and desserts</span></p></a></li>
-    <li><a href="events.html"><div class="pic"><img src="real/stage.webp" width="720" height="720" loading="lazy" alt="Musicians at a keyboard on the garden stage in the evening"></div><h3><span class="ka"><span>ღონისძიებები</span></span><span class="en"><span>Events</span></span></h3><p><span class="ka">კარაოკე ყოველ პარასკევს, კონცერტები და გამოფენები</span><span class="en">Karaoke every Friday, concerts and exhibitions</span></p></a></li>
-    <li><a href="cafe.html"><div class="pic"><img src="real/cafe.webp" width="720" height="900" loading="lazy" alt="Long table laid for guests under a wooden roof"></div><h3><span class="ka"><span>კაფე</span></span><span class="en"><span>The café</span></span></h3><p><span class="ka">ბიბლიოთეკა, ვინტაჟური ოთახი და ბაღი</span><span class="en">A library, a vintage room and the garden</span></p></a></li>
+    <li><a href="#menu"><div class="pic"><img src="real/mchadi-sandwich.webp" width="1000" height="980" loading="lazy" alt="Cornbread sandwich with cheese, mint and green sauce"></div><h3><span class="ka"><span>მენიუ</span></span><span class="en"><span>Menu</span></span></h3><p><span class="ka">ხაჭაპური, ლობიანი, პიცა და დესერტები</span><span class="en">Khachapuri, lobiani, pizza and desserts</span></p></a></li>
+    <li><a href="#events"><div class="pic"><img src="real/stage.webp" width="720" height="720" loading="lazy" alt="Musicians at a keyboard on the garden stage in the evening"></div><h3><span class="ka"><span>ღონისძიებები</span></span><span class="en"><span>Events</span></span></h3><p><span class="ka">კარაოკე ყოველ პარასკევს, კონცერტები და გამოფენები</span><span class="en">Karaoke every Friday, concerts and exhibitions</span></p></a></li>
+    <li><a href="#cafe"><div class="pic"><img src="real/cafe.webp" width="720" height="900" loading="lazy" alt="Long table laid for guests under a wooden roof"></div><h3><span class="ka"><span>კაფე</span></span><span class="en"><span>The café</span></span></h3><p><span class="ka">ბიბლიოთეკა, ვინტაჟური ოთახი და ბაღი</span><span class="en">A library, a vintage room and the garden</span></p></a></li>
   </ul>
 </div></section>
 
-<section class="call"><div class="wrap"><h2><span class="ka">დაჯავშნეთ <b>მაგიდა</b></span><span class="en">Book a <b>table</b></span></h2><div class="go"><a class="btn" href="contact.html#book"><span class="ka">მაგიდის დაჯავშნა</span><span class="en">Book a table</span></a><a class="btn line" data-tel href="contact.html"></a></div></div></section>
+<section class="call"><div class="wrap"><h2><span class="ka">დაჯავშნეთ <b>მაგიდა</b></span><span class="en">Book a <b>table</b></span></h2><div class="go"><a class="btn" href="#book"><span class="ka">მაგიდის დაჯავშნა</span><span class="en">Book a table</span></a><a class="btn line" data-tel href="#contact"></a></div></div></section>
+</div>
+<div class="page" id="menu" data-ka="მენიუ — კაფე გლიცინია" data-en="Menu — Café Glicinia" hidden>
+<section><div class="wrap">
+  <div class="menuhead"><h1><span class="ka">ჩვენი <b>მენიუ</b></span><span class="en">Our <b>menu</b></span></h1>
+  <p class="muted"><span class="ka">ყველაფერი ადგილზე მზადდება, ოჯახური რეცეპტებით. ფასები ლარშია (₾).</span><span class="en">Everything is made on the spot from family recipes. Prices are in Georgian lari (₾).</span></p></div>
+  <nav class="cats" aria-label="მენიუს კატეგორიები / Menu categories"><ul id="cats"></ul></nav>
+  <div id="groups"></div>
+  <p class="note muted"><span class="ka">ზოგ ფოტოზე ჩვენი კერძის მსგავსი კერძია. ალერგიის შემთხვევაში გვკითხეთ შემადგენლობა — ზოგ კერძში არის ნიგოზი, რძე, კვერცხი და გლუტენი.</span><span class="en">Some photos show a similar dish, not our own plate. If you have an allergy, ask us about ingredients: some dishes contain walnuts, milk, egg and gluten.</span></p>
+
+</div></section>
+</div>
+<div class="page" id="events" data-ka="ღონისძიებები — კაფე გლიცინია" data-en="Events — Café Glicinia" hidden>
+<section class="events"><div class="wrap">
+  <div class="evhead">
+    <div><h1><span class="ka">ღონისძიებები <b>გლიცინიაში</b></span><span class="en">Events <b>at Glicinia</b></span></h1>
+      <p><span class="ka">კარაოკე ყოველ პარასკევს, კონცერტები, გამოფენები და ჭადრაკი. დააჭირეთ ღონისძიებას მეტის სანახავად.</span><span class="en">Karaoke every Friday, concerts, exhibitions and chess. Tap an event to read more.</span></p></div>
+    <div class="evnav"><button type="button" class="arrow" data-step="-1"><span class="sr"><span class="ka">წინა</span><span class="en">Previous</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" class="arrow" data-step="1"><span class="sr"><span class="ka">შემდეგი</span><span class="en">Next</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+  </div>
+  <ul class="evrail" id="evrail" aria-label="ღონისძიებები / Events"></ul>
+  <div class="evdots" id="evdots" aria-hidden="true"></div>
+  <h2 class="soonh"><span class="ka">ახლო <b>დღეებში</b></span><span class="en">Coming <b>up</b></span></h2>
+  <ul class="soon" id="soon"></ul>
+</div></section>
+</div>
+<div class="page" id="cafe" data-ka="კაფე — გლიცინია" data-en="The café — Glicinia" hidden>
+<section class="cafe" id="about"><div class="wrap">
+  <div class="two">
+    <div><h1><span class="ka">კაფე, რომელიც <b>სახლს ჰგავს</b></span><span class="en">A café that feels like <b>someone’s home</b></span></h1>
+      <p><span class="ka">გლიცინია პატარა ოჯახური კაფეა, რომელიც ორმა ადამიანმა საკუთარი ხელით შექმნა. ავეჯი სხვადასხვა ეპოქიდან შევაგროვეთ და ბევრი რამ თავად გავაკეთეთ.</span><span class="en">Glicinia is a small family café that two people built with their own hands. We gathered furniture from different decades and made much of it ourselves.</span></p>
+      <p><span class="ka">ერთნაირ სკამებს აქ ვერ ნახავთ, ოთხკაციან მაგიდაზე კი შეიძლება ოთხი სხვადასხვა თეფში დაგხვდეთ.</span><span class="en">You won’t find matching chairs here, and a table for four may get four different plates.</span></p></div>
+    <div class="pic tall"><img src="real/cafe.webp" width="720" height="900" loading="lazy" alt="Long table laid for guests under a wooden roof, with the garden behind the windows"></div>
+  </div>
+  <ul class="rooms">
+    <li><h3><span class="ka">ბიბლიოთეკა</span><span class="en">Library</span></h3><p class="muted"><span class="ka">წიგნები და მშვიდი ყავა</span><span class="en">Books and a slow coffee</span></p></li>
+    <li><h3><span class="ka">ვინტაჟური ოთახი</span><span class="en">Vintage room</span></h3><p class="muted"><span class="ka">სავარძლები სხვა ეპოქიდან</span><span class="en">Armchairs from other decades</span></p></li>
+    <li><h3><span class="ka">ბაღი</span><span class="en">Garden</span></h3><p class="muted"><span class="ka">მაგიდები გლიცინიის ჩრდილში</span><span class="en">Tables in the shade of the wisteria</span></p></li>
+  </ul>
+</div></section>
+
+<section class="garden"><div class="wrap two">
+  <div class="pic tall"><img src="real/terrace.webp" width="630" height="787" loading="lazy" alt="Garden terrace with string lights, birdhouses and tall plants"></div>
+  <div><h2><span class="ka">ბაღი <b>გლიცინიის ქვეშ</b></span><span class="en">A garden <b>under the wisteria</b></span></h2>
+    <p><span class="ka">გაზაფხულზე ბაღი იისფრად იფარება. თბილ დღეებში მაგიდები გარეთ გაგვაქვს და ყავასა და ხაჭაპურს ყვავილების ჩრდილში მოგართმევთ.</span><span class="en">In spring the garden turns lilac. On warm days we move the tables outside and serve coffee and khachapuri in the shade of the flowers.</span></p>
+    <a class="btn" href="#book" data-seat="garden"><span class="ka">მაგიდა ბაღში</span><span class="en">Book a garden table</span></a></div>
+</div></section>
+
+<section class="cafe"><div class="wrap">
+  <div class="kitchen" ><h3><span class="ka">ჩვენი სამზარეულოდან</span><span class="en">From our kitchen</span></h3>
+    <div class="shots">
+      <div class="pic"><img src="real/mchadi-sandwich.webp" width="1000" height="980" loading="lazy" alt="Cornbread sandwich with cheese, mint and green sauce"></div>
+      <div class="pic"><img src="real/pizza-ham.webp" width="1000" height="936" loading="lazy" alt="Pizza with ham on a wooden board"></div>
+      <div class="pic"><img src="real/mchadi-cheese.webp" width="1000" height="918" loading="lazy" alt="Mchadi cornbread with sliced cheese, tomato and garlic"></div>
+      <div class="pic"><img src="real/pizza-pepperoni.webp" width="996" height="1000" loading="lazy" alt="Pepperoni pizza on a wooden board"></div>
+    </div></div>
+</div></section>
+</div>
+<div class="page" id="contact" data-ka="კონტაქტი და დაჯავშნა — კაფე გლიცინია" data-en="Contact and booking — Café Glicinia" hidden>
+<section><div class="wrap visit">
+  <div id="book"><h1><span class="ka">დაჯავშნეთ <b>მაგიდა</b></span><span class="en">Book a <b>table</b></span></h1>
+    <form id="bookform" novalidate>
+      <div class="w2"><label for="bname"><span class="ka">სახელი</span><span class="en">Your name</span></label><input id="bname" name="name" autocomplete="name" required></div>
+      <div><label for="bphone"><span class="ka">ტელეფონი</span><span class="en">Phone</span></label><input id="bphone" name="phone" type="tel" autocomplete="tel" required pattern="[+0-9 \-\(\)]{6,}"></div>
+      <div><label for="bguests"><span class="ka">სტუმრები</span><span class="en">Guests</span></label><select id="bguests" name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option></select></div>
+      <div><label for="bdate"><span class="ka">თარიღი</span><span class="en">Date</span></label><input id="bdate" name="date" type="date" required></div>
+      <div><label for="btime"><span class="ka">დრო</span><span class="en">Time</span></label><input id="btime" name="time" type="time" value="19:00" required></div>
+      <div class="w2 daynote" id="daynote" role="status"></div>
+      <div class="w2"><label for="bplace"><span class="ka">სად გსურთ დაჯდომა?</span><span class="en">Where would you like to sit?</span></label><select id="bplace" name="place"></select></div>
+      <div class="w2"><label for="bnote"><span class="ka">სურვილი (არასავალდებულო)</span><span class="en">Special request (optional)</span></label><textarea id="bnote" name="note"></textarea></div>
+      <div class="w2"><button class="btn" type="submit"><span class="ka">მოთხოვნის გაგზავნა</span><span class="en">Send booking request</span></button></div>
+      <p class="w2" id="bookmsg" role="status"></p>
+    </form></div>
+  <aside><h2><span class="ka">სად <b>ვართ</b></span><span class="en">Find <b>us</b></span></h2><dl class="info" id="info"></dl>
+    <div class="map" id="map"></div>
+    <ul class="social big" data-social></ul></aside>
+</div></section>
+</div>
+<div class="page" id="credits" data-ka="ფოტოების ავტორები — კაფე გლიცინია" data-en="Photo credits — Café Glicinia" hidden>
+<section><div class="wrap"><h1><span class="ka">ფოტოების <b>ავტორები</b></span><span class="en">Photo <b>credits</b></span></h1>
+<p class="note"><span class="ka">ეს ფოტოები თავისუფალი ლიცენზიით გამოიყენება. ყველა მათგანი მოჭრილია.</span><span class="en">These photos are used under free licences. All of them were cropped.</span></p>
+<ul class="credits">
+<li><b><span class="ka">ბაღდათელი ქლაბ სენდვიჩი</span><span class="en">Baghdati club sandwich</span></b><br><a href="https://www.flickr.com/photos/15511507@N00/16600641702">club sandwich</a>, hepp, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+<li><b><span class="ka">განსხვავებული ლობიანი</span><span class="en">Lobiani, our own way</span></b><br><a href="https://commons.wikimedia.org/wiki/File:Lobiani_-_bean-filled_bread.jpg">Lobiani - bean-filled bread</a>, Eka Samkharadze, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+<li><b><span class="ka">ლობიანი სულგუნით</span><span class="en">Lobiani with sulguni</span></b><br><a href="https://commons.wikimedia.org/wiki/File:Georgian_cuisine_(33309208688).jpg">Georgian cuisine (33309208688)</a>, Gigi Griffis from Full-Time Traveler, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+<li><b><span class="ka">პიცა მარგარიტა</span><span class="en">Margherita pizza</span></b><br><a href="https://commons.wikimedia.org/wiki/File:Margherita_Originale.JPG">Margherita Originale</a>, Mario56, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li>
+<li><b><span class="ka">ოსპის წვნიანი</span><span class="en">Lentil soup</span></b><br><a href="https://www.flickr.com/photos/8286199@N08/3210281474">Red Lentil Soup - Creamy</a>, bobjudge, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+<li><b><span class="ka">ქათმის ბურთულები სოუსში</span><span class="en">Chicken balls in sauce</span></b><br><a href="https://www.flickr.com/photos/10559879@N00/3716096437">Greek Keftedes Meatballs with Turkish Bread and Mint Yoghurt - Cafe Stax AUD13.90</a>, avlxyz, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li>
+<li><b><span class="ka">მჭადი</span><span class="en">Mchadi (cornbread)</span></b><br><a href="https://commons.wikimedia.org/wiki/File:Mchadi_2.jpg">Mchadi 2</a>, Georgian Recipes at Georgia About, <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a></li>
+<li><b><span class="ka">იმერული პასტა</span><span class="en">Imeretian pasta</span></b><br><a href="https://www.flickr.com/photos/80665970@N03/9455455592">Walnut, Parsley and Parmesan Linguine</a>, simpleprovisions, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+<li><b><span class="ka">ომლეტი</span><span class="en">Omelette</span></b><br><a href="https://www.flickr.com/photos/56053642@N00/5955322064">Brunch</a>, rlerdorf, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+<li><b><span class="ka">შემწვარი კარტოფილი</span><span class="en">Fried potatoes</span></b><br><a href="https://www.flickr.com/photos/25802865@N08/52965087886">Pan Fried Potatoes</a>, chooyutshing, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+<li><b><span class="ka">კარტოფილი ფრი</span><span class="en">French fries</span></b><br><a href="https://commons.wikimedia.org/wiki/File:Truffle_oil_french_fries_(33024792848).jpg">Truffle oil french fries (33024792848)</a>, Tony Webster from Minneapolis, Minnesota, United States, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li>
+<li><b><span class="ka">კიტრი-პამიდვრის სალათა ნიგვზით</span><span class="en">Cucumber &amp; tomato salad with walnuts</span></b><br><a href="https://www.flickr.com/photos/18295242@N00/250225446">Cucumber Tomato Salad</a>, Laurel Fan, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li>
+<li><b><span class="ka">სულგუნი</span><span class="en">Sulguni cheese</span></b><br><a href="https://commons.wikimedia.org/wiki/File:Sulguni_Georgian_cheese.jpg">Sulguni Georgian cheese</a>, Jon Gudorf Photography, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li>
+<li><b><span class="ka">ბლინი არაჟნით და მურაბით</span><span class="en">Crêpes with sour cream and jam</span></b><br><a href="https://commons.wikimedia.org/wiki/File:Blini_stuffed_with_vanilla_cottage_cheese_with_soured_cream_and_raspberry_jam_in_Veselka.jpg">Blini stuffed with vanilla cottage cheese with soured cream and raspberry jam in Veselka</a>, Victoria, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+<li><b><span class="ka">ბლინი შოკოლადით და ნაყინით</span><span class="en">Crêpes with chocolate and ice cream</span></b><br><a href="https://commons.wikimedia.org/wiki/File:Oreo_Cookie_Cr%C3%AApe_-_Cr%C3%AApeaffaire,_Brighton_2024-03-19.jpg">Oreo Cookie Crêpe - Crêpeaffaire, Brighton 2024-03-19</a>, Andy Li, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li>
+<li><b><span class="ka">ნაყინი</span><span class="en">Ice cream</span></b><br><a href="https://commons.wikimedia.org/wiki/File:Bowl_~_Ice_cream.jpg">Bowl ~ Ice cream</a>, Mitchellhobbs, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+<li><b><span class="ka">მჭადის ბურთულები ქინძის ბაჟეში</span><span class="en">Mchadi balls in cilantro sauce</span></b><br><a href="https://commons.wikimedia.org/wiki/File:Mchadi_with_Beetroot_pkhali,_pomegranate_seeds_and_herbs.jpg">Mchadi with Beetroot pkhali, pomegranate seeds and herbs</a>, Eka Samkharadze, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+<li><b><span class="ka">მთავარი ფოტო</span><span class="en">Main photo</span></b><br><span class="ka">დარბაზი გლიცინიის ჭერით — ფოტოს წყარო დასაზუსტებელია</span><span class="en">Hall with a wisteria ceiling: photo source to be confirmed</span></li>
+<li><b><span class="ka">პლატფორმების ლოგოები</span><span class="en">Platform logos</span></b><br>SVG Logos (Gil Barbara) and Simple Icons, CC0. <span class="ka">ლოგოები მათი მფლობელების სავაჭრო ნიშნებია.</span><span class="en">The logos are trademarks of their owners.</span></li>
+</ul></div></section>
+</div>
 </main>
-<footer><div class="wrap"><span><span class="ka">გლიცინია — კაფე სახლში</span><span class="en">Glicinia, a café at home</span></span><a href="credits.html"><span class="ka">ფოტოების ავტორები</span><span class="en">Photo credits</span></a></div></footer>
+<footer><div class="wrap"><span><span class="ka">გლიცინია — კაფე სახლში</span><span class="en">Glicinia, a café at home</span></span><ul class="social" data-social></ul><a href="#credits"><span class="ka">ფოტოების ავტორები</span><span class="en">Photo credits</span></a></div></footer>
+
+<dialog class="evdlg" id="evdlg" aria-labelledby="evdlg-t">
+  <button type="button" class="x" data-close><span class="sr"><span class="ka">დახურვა</span><span class="en">Close</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <div class="dpic"></div>
+  <div class="dtxt"><p class="when"></p><h2 id="evdlg-t"></h2><div class="long"></div><a class="btn" href="#book"><span class="ka">მაგიდის დაჯავშნა</span><span class="en">Book a table</span></a></div>
+</dialog>
 
 <script src="vendor/gsap.min.js"></script>
 <script src="site.js"></script>

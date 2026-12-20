@@ -7,12 +7,48 @@ const CAFE={
  phone:'+995 558 46 48 41', // from the exhibition poster
  whatsapp:'',
  hours:{ka:'',en:''},   // use \n for a new line
- instagram:'https://www.instagram.com/cafe.glitsinia/', // full links
- facebook:''
+ // the map shows this place; replace it with the street address once you have it
+ mapQuery:'Glitsinia cafe, Baghdati, Georgia',
+ // full links to the café's accounts; each one that is filled in shows its logo in the footer and on Contact
+ instagram:'https://www.instagram.com/cafe.glitsinia/',
+ facebook:'',
+ tiktok:'',
+ youtube:'',
+ telegram:'',
+ tripadvisor:'',
+ googleMaps:''   // the café's Google Maps page; when empty the logo opens a search for mapQuery
 };
 /* Dated events. Each one shows in the Events section until its day has passed. Example:
  {date:'2027-01-16',time:'18:00',ka:'ჭადრაკის ჩემპიონატი',en:'Chess championship'}, */
 const EVENTS=[
+];
+/* Kinds of events, shown as swipeable cards on the Events page; a tap opens the longer description. */
+const EVENT_KINDS=[
+ {id:'karaoke',video:'video/evening.mp4',pic:'video/evening.jpg',alt:'Music, dancing and long tables in the café garden',
+  when:['ყოველ პარასკევს, საღამოს','Every Friday evening'],t:['კარაოკე','Karaoke'],
+  s:['აირჩიეთ სიმღერა და აიღეთ მიკროფონი.','Pick a song and take the microphone.'],
+  l:['ყოველ პარასკევს საღამოს ბაღი სცენად იქცევა. აირჩიეთ სიმღერა და იმღერეთ მეგობრებთან ერთად, ან უბრალოდ მოუსმინეთ ვახშმის დროს.\nპარასკევობით მაგიდები სწრაფად ივსება, ამიტომ წინასწარ დაჯავშნეთ. ხანდახან პროგრამა იცვლება — მოსვლამდე დაგვირეკეთ.',
+     'Every Friday evening the garden becomes a stage. Pick a song and sing with your friends, or just listen over dinner.\nTables fill up fast on Fridays, so book ahead. The programme sometimes changes, so call us before you come.'],book:{for:'friday'}},
+ {id:'exhibitions',pic:'events/exhibition.webp',alt:'Poster: photo exhibition by students of Giorgi Tsaava’s photo school, 27 June, 17:00, free entry',
+  when:['თარიღებს Instagram-ზე ვაცხადებთ','Dates on our Instagram'],t:['გამოფენები','Exhibitions'],
+  s:['მხატვრები და ფოტოგრაფები ჩვენს კედლებზე.','Painters and photographers on our walls.'],
+  l:['მხატვრები და ფოტოგრაფები ნამუშევრებს ჩვენს დარბაზში და ბაღში გამოფენენ. აქ გაიმართა გიორგი ცაავას ფოტოსკოლის სტუდენტების გამოფენაც.\nთუ გსურთ თქვენი ნამუშევრების გამოფენა, მოგვწერეთ.',
+     'Painters and photographers show their work in our rooms and garden. Students of Giorgi Tsaava’s photo school held their exhibition here.\nIf you would like to show your own work, write to us.']},
+ {id:'concerts',pic:'real/terrace.webp',alt:'Garden terrace with string lights, birdhouses and tall plants',
+  when:['თბილ საღამოებს','On warm evenings'],t:['კონცერტები','Concerts'],
+  s:['ცოცხალი მუსიკა ბაღის სცენაზე.','Live music on the garden stage.'],
+  l:['თბილ საღამოებს ბაღის სცენაზე ცოცხალი მუსიკა ჟღერს. კონცერტების თარიღებს Instagram-ზე ვაცხადებთ.\nკონცერტის საღამოს მაგიდა წინასწარ დაჯავშნეთ.',
+     'On warm evenings there is live music on the garden stage. We announce concert dates on Instagram.\nBook a table ahead for a concert night.']},
+ {id:'chess',pic:'events/chess.svg',alt:'Chess board with a knight',
+  when:['თარიღებს Instagram-ზე ვაცხადებთ','Dates on our Instagram'],t:['ჭადრაკი','Chess'],
+  s:['ჭადრაკის ჩემპიონატები კაფის მაგიდებთან.','Chess championships at the café tables.'],
+  l:['კაფის მაგიდებთან ჭადრაკის ჩემპიონატებს ვმასპინძლობთ. მოდით სათამაშოდ ან უბრალოდ საყურებლად.\nშემდეგი ტურნირის შესახებ გვკითხეთ.',
+     'We host chess championships at the café tables. Come to play, or just to watch.\nAsk us about the next tournament.']},
+ {id:'children',pic:'events/children.webp',alt:'Drawing of children around a library table with books and ribbons',
+  when:['ბიბლიოთეკაში','In the library'],t:['ბავშვებისთვის','For children'],
+  s:['წიგნები და ხელსაქმე ბიბლიოთეკაში.','Books and crafts in the library.'],
+  l:['ბიბლიოთეკაში ბავშვებისთვის წიგნები და ხელსაქმეა.\nშემდეგი შეხვედრის შესახებ გვკითხეთ.',
+     'Books and crafts for children in our library.\nAsk us when the next afternoon is.'],book:{seat:'library'}}
 ];
 
 /* menu: [ka, en, price (null = ask), picture in dishes/, ka description, en description] */
@@ -61,7 +97,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const both=(k,e)=>`<span class="ka">${k}</span><span class="en">${e}</span>`;
 const isKa=()=>document.documentElement.lang==='ka';
 try{const l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('gl-lang');if(l==='en')document.documentElement.lang='en'}catch(e){}
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement,onHome=()=>(root.dataset.page||'home')==='home';
 
 /* ---- menu ---- */
 if($('#groups')){
@@ -73,9 +109,9 @@ $('#groups').innerHTML=menu.map((m,k)=>`<div class="group" id="cat${k+1}"><h3>${
    Scrolling, moving the mouse, dragging a finger and changing a dish all push the same air. */
 const flora=(()=>{
  // Wisteria hangs in the free spaces of the bar: outside the logo, between logo and links, and outside the last button.
- const bar=$('.top'),vine=$('#vine'),home=$('#home');let hangs=[],key='';
+ const bar=$('.top'),vine=$('#vine');let hangs=[],key='';
  const plant=()=>{const W=document.documentElement.clientWidth,seen=[...bar.querySelectorAll('.wrap>*')].filter(e=>e.offsetWidth).map(e=>e.getBoundingClientRect()),a=seen[0],b=seen[1],z=seen[seen.length-1];
-  const k=[W,innerHeight,a.right,b.left,z.right].map(Math.round).join();if(k===key)return;key=k;
+  const k=[W,innerHeight,a.right,b.left,z.right].map(Math.round).join();if(k===key)return rise();key=k;
   const out=[],put=(img,x,w,f,top)=>out.push({img,x,w,f,top,h:w*(img==='branch'?552/528:389/206)}),edge=Math.max(a.left-8,14),gap=b.left-a.right,m=a.right;
   const eb=Math.min(330,Math.max(96,edge*1.9));put('branch',edge-eb/2,eb,0,-eb*.1);put('branch',W-edge+eb/2,eb,1,-eb*.1);
   if(edge>170){put('cluster',edge-40,78,0,-14);put('cluster',W-edge+46,70,1,-20)}
@@ -85,14 +121,16 @@ const flora=(()=>{
   hangs=out.map((o,i)=>({...o,el:vine.children[i],ang:0,vel:0,s:i*1.7,dir:i%2?1:-1}));[...hangs].sort((a,b)=>a.x-b.x).forEach((h,i)=>h.rank=i);rise()};
  // Scrolling draws the flowers up until only their tips hang in the bar.
  // While the page loads they sit along the crown of the arch; "away" carries them from there (0) to the bar (1).
- let up=0,away=1,arch=null;const rise=()=>{const b=home?.3:.6;up=Math.min(1,b+(1-b)*scrollY/(home?innerHeight*.6:260));hangs.forEach(pose)};
+ let up=0,away=1,arch=null;const rise=()=>{const h=onHome(),b=h?.3:.6;up=Math.min(1,b+(1-b)*scrollY/(h?innerHeight*.6:260));hangs.forEach(pose)};
+ // While the arch is on screen each flower sits on its crown and grows with it; "away" (0 to 1) hands it over to its place in the bar.
+ // Position moves in a straight blend and size in a logarithmic one, so nothing jumps or races ahead of the arch.
  const pose=(h,i)=>{i??=hangs.indexOf(h);h.y=h.top-up*Math.max(0,h.top+h.h-bar.offsetHeight-6);let x=h.x,y=h.y,s=1;
-  if(away<1&&arch){const a=Math.PI*(1-(h.rank+.5)/hangs.length),w=arch.w*(h.img==='branch'?.25:.105),q=away;
-   x+=(arch.x+arch.w*(.5+.375*Math.cos(a))-x)*(1-q);y+=(arch.y+arch.w*(.47-.43*Math.sin(a))-y)*(1-q);s=w/h.w+(1-w/h.w)*q}
+  if(away<1&&arch){const a=Math.PI*(1-(h.rank+.5)/hangs.length),k=away,ax=arch.x+arch.w*(.5+.375*Math.cos(a)),ay=arch.y+arch.w*(.47-.43*Math.sin(a)),as=arch.w*(h.img==='branch'?.25:.105)/h.w;
+   x=ax+(x-ax)*k;y=ay+(y-ay)*k;s=Math.exp(Math.log(as)*(1-k))}
   h.el.style.transform=`translate(${(x-h.w/2).toFixed(1)}px,${y.toFixed(1)}px) rotate(${h.ang.toFixed(3)}deg) scale(${(h.f?-s:s).toFixed(4)},${s.toFixed(4)})`};
  new ResizeObserver(plant).observe(bar);$$('.top .wrap>*').forEach(e=>new ResizeObserver(plant).observe(e));addEventListener('resize',plant);addEventListener('scroll',rise,{passive:true});plant();
  const carry=(q,a)=>{away=q;arch=a;hangs.forEach(pose)};
- if(still)return{shake(){},carry};
+ if(still)return{shake(){},carry,rise};
  const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,m)=>Math.max(-m,Math.min(m,v));
 
  /* petal pictures, painted once after the real flower: pale round banner petals with a white and yellow base, violet wing petals */
@@ -146,12 +184,12 @@ const flora=(()=>{
  size();new ResizeObserver(size).observe(document.body);addEventListener('resize',size);addEventListener('load',size);
  const run=()=>{cancelAnimationFrame(raf);if(!document.hidden){t0=performance.now();sy=scrollY;raf=requestAnimationFrame(tick)}};
  document.addEventListener('visibilitychange',run);run();
- return{carry,shake(d){hangs.forEach(h=>{h.vel-=d*.2;shed(h,2)});air.x=clamp(air.x+d*.9,3.2)},tick,state:()=>({hangs:hangs.map(h=>+h.ang.toFixed(2)),pts,air})};
+ return{carry,rise,shake(d){hangs.forEach(h=>{h.vel-=d*.2;shed(h,2)});air.x=clamp(air.x+d*.9,3.2)},tick,state:()=>({hangs:hangs.map(h=>+h.ang.toFixed(2)),pts,air})};
 })();
 
 /* ---- main page: the arch appears in the middle of the screen, waits, then the page opens through it by itself ---- */
 (()=>{const sc=$('.scene');if(!sc)return;
- const root=document.documentElement,view=$('.view'),pic=$('.view img'),gate=$('.gate'),arrive=$('.arrive'),logo=[...$('.biglogo').children],PW=736,PH=981;
+ const root=document.documentElement,view=$('.view'),pic=$('.view img'),gate=$('.gate'),arrive=$('.arrive'),logo=[...$('.biglogo').children],PW=960,PH=524.5;
  // the opening, measured on the arch picture as fractions of its width
  const O={l:.228,r:.766,top:.25,mid:.522,bottom:1.03,cx:.497,cy:.64},mix=(a,b,t)=>a+(b-a)*t;
  const st={show:0,z:1};let W,H,gw,max;
@@ -164,8 +202,8 @@ const flora=(()=>{
   view.style.clipPath=open?'none':`path('M${l} ${b}V${m}A${(r-l)/2} ${m-t} 0 0 1 ${r} ${m}V${b}Z')`;
   if(open)return flora.carry(1);
   gate.style.transform=`translate(${x}px,${y}px) scale(${w/gw})`;gate.style.opacity=st.show*Math.min(1,(1-z)*7);view.style.opacity=st.show;
-  // the flowers let go of the arch and stay at the top of the screen
-  const f=gw*mix(.94,1,st.show);flora.carry(z,{x:W/2-O.cx*f,y:(H-gw*1.048)/2+gw*O.cy-O.cy*f,w:f})};
+  // the flowers ride the arch as it starts to grow, then let go of it gently and settle at the top of the screen
+  const k=Math.min(1,Math.max(0,(z-.02)/.66)),hand=k*k*(3-2*k);flora.carry(hand,{x,y,w})};
  new ResizeObserver(size).observe(sc);size();
  if(!root.classList.contains('intro'))return void gate.remove();
  const S='inset(-5% 0% -5% 0%)',ready=Promise.race([Promise.all([gate,pic,...$$('#vine img')].map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,5000))]);
@@ -183,8 +221,6 @@ const flora=(()=>{
   evs.forEach(e=>addEventListener(e,hurry,{passive:false}));
  });
 })();
-// Moving between the site's own pages never replays the animation; opening or reloading the main page does.
-addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a&&a.origin===location.origin&&a.target!=='_blank')try{sessionStorage.setItem('gl-in','1')}catch(e){}});
 
 /* ---- dish orbit carousel (plain-JS version of dish-orbit-carousel.tsx) ---- */
 const orbit=$('.stage')&&(()=>{
@@ -251,23 +287,39 @@ const orbit=$('.stage')&&(()=>{
  return{lang(){label();fit()}};
 })();
 
-/* ---- contact details ---- */
-const L=o=>both(o.ka||o.en,o.en||o.ka);
+
+/* ---- contact details, map and the café's accounts ---- */
+const L=o=>both(o.ka||o.en,o.en||o.ka),tel=()=>'tel:'+CAFE.phone.replace(/[^+\d]/g,'');
+const mapsLink=CAFE.googleMaps||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CAFE.mapQuery);
 const rows=[
- (CAFE.address.ka||CAFE.address.en)&&[both('მისამართი','Address'),CAFE.mapUrl?`<a href="${CAFE.mapUrl}" target="_blank" rel="noopener">${L(CAFE.address)}</a>`:L(CAFE.address)],
+ (CAFE.address.ka||CAFE.address.en)&&[both('მისამართი','Address'),`<a href="${mapsLink}" target="_blank" rel="noopener">${L(CAFE.address)}</a>`],
  (CAFE.hours.ka||CAFE.hours.en)&&[both('სამუშაო საათები','Opening hours'),L(CAFE.hours)],
- CAFE.phone&&[both('ტელეფონი','Phone'),`<a href="tel:${CAFE.phone.replace(/[^+\d]/g,'')}">${CAFE.phone}</a>`],
- CAFE.instagram&&['Instagram',`<a href="${CAFE.instagram}" target="_blank" rel="noopener">${both('ნახეთ Instagram-ზე','See us on Instagram')}</a>`],
- CAFE.facebook&&['Facebook',`<a href="${CAFE.facebook}" target="_blank" rel="noopener">${both('ნახეთ Facebook-ზე','See us on Facebook')}</a>`]
+ CAFE.phone&&[both('ტელეფონი','Phone'),`<a href="${tel()}">${CAFE.phone}</a>`]
 ].filter(Boolean);
-if($('#info'))$('#info').innerHTML=rows.length?rows.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join(''):`<div><dd>${both('მისამართი, საათები და ტელეფონი მალე დაემატება.','Address, opening hours and phone are coming soon.')}</dd></div>`;
+if($('#info'))$('#info').innerHTML=rows.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('');
+const NETS=[['instagram','Instagram'],['facebook','Facebook'],['tiktok','TikTok'],['youtube','YouTube'],['telegram','Telegram'],['tripadvisor','Tripadvisor']];
+const nets=[...NETS.filter(([k])=>CAFE[k]).map(([k,n])=>[CAFE[k],k,n]),CAFE.whatsapp&&['https://wa.me/'+CAFE.whatsapp.replace(/\D/g,''),'whatsapp','WhatsApp'],[mapsLink,'google-maps','Google Maps']].filter(Boolean);
+$$('[data-social]').forEach(u=>u.innerHTML=nets.map(([href,k,n])=>`<li><a href="${href}" target="_blank" rel="noopener" title="${n}"><img src="icons/${k}.svg" alt="${n}" width="24" height="24"><span>${n}</span></a></li>`).join(''));
+// the map loads only when Contact is first opened
+const loadMap=()=>{const m=$('#map');if(!m||m.firstChild||!CAFE.mapQuery)return;
+ m.innerHTML=`<iframe title="Map / რუკა" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(CAFE.mapQuery)}&z=15&output=embed"></iframe><a class="btn line" href="${mapsLink}" target="_blank" rel="noopener"><img src="icons/google-maps.svg" alt="" width="17" height="24">${both('Google Maps-ში გახსნა','Open in Google Maps')}</a>`};
+
+/* ---- dates: dated events, and karaoke on every Friday ---- */
+const pad=x=>String(x).padStart(2,'0'),day=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const longDate=(d,l)=>new Date(d+'T12:00').toLocaleDateString(l,{weekday:'long',day:'numeric',month:'long'});
+const onDay=d=>{const list=EVENTS.filter(e=>e.date===d).map(e=>({ka:e.ka,en:e.en,time:e.time}));
+ if(d&&new Date(d+'T12:00').getDay()===5)list.push({ka:'კარაოკე',en:'Karaoke night',kind:'karaoke'});return list};
 
 /* ---- booking ---- */
-const pad=x=>String(x).padStart(2,'0'),day=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const form=$('#bookform'),SEATS=[['any','სადაც ადგილია','Anywhere'],['garden','ბაღი','Garden'],['library','ბიბლიოთეკა','Library'],['vintage','ვინტაჟური ოთახი','Vintage room']];
+const prefill=o=>{if(!form)return;if(SEATS.some(s=>s[0]===o.seat))form.place.value=o.seat;
+ if(o.for==='friday'){const d=new Date();d.setDate(d.getDate()+(5-d.getDay()+7)%7);form.date.value=day(d);form.note.value=isKa()?'კარაოკე':'Karaoke';dayNote()}};
+// when a chosen day has an event, say so under the date
+const dayNote=()=>{const n=$('#daynote');if(!n)return;const l=onDay(form.date.value);
+ n.innerHTML=l.length?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.127 22H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5.125"/><path d="M14.62 18.8A2.25 2.25 0 1 1 18 15.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0zM16 2v4M3 10h18M8 2v4"/></svg><span>${l.map(e=>`${both('ამ დღეს: ','On this day: ')}<b>${both(e.ka,e.en)}</b>${e.time?', '+e.time:''}${e.kind?` <a href="#events" data-ev="${e.kind}">${both('დაწვრილებით','More about it')}</a>`:''}`).join('<br>')}</span>`:''};
 if(form){
 form.place.innerHTML=SEATS.map(s=>`<option value="${s[0]}"></option>`).join('');
-form.date.min=day(new Date());
+form.date.min=day(new Date());form.date.addEventListener('input',dayNote);form.date.addEventListener('change',dayNote);
 const need=[['bname','დაწერეთ სახელი','Enter your name'],['bphone','დაწერეთ ტელეფონის ნომერი','Enter a phone number'],['bdate','აირჩიეთ დღეს ან მომდევნო თარიღი','Choose today or a later date'],['btime','აირჩიეთ მომავალი დრო','Choose a time that hasn’t passed']];
 need.forEach(([id])=>{const f=$('#'+id),p=document.createElement('p');p.className='err';p.id=id+'-err';f.after(p);f.setAttribute('aria-describedby',p.id);f.addEventListener('input',()=>{p.textContent='';f.removeAttribute('aria-invalid')})});
 form.addEventListener('submit',e=>{e.preventDefault();const msg=$('#bookmsg');msg.innerHTML='';let first=null;const now=new Date();
@@ -278,29 +330,90 @@ form.addEventListener('submit',e=>{e.preventDefault();const msg=$('#bookmsg');ms
   const text=[k?'გამარჯობა! მინდა მაგიდის დაჯავშნა.':'Hello! I would like to book a table.',`${k?'სახელი':'Name'}: ${form.elements.name.value.trim()}`,`${k?'ტელეფონი':'Phone'}: ${v('phone')}`,`${k?'თარიღი':'Date'}: ${v('date')} ${v('time')}`,`${k?'სტუმრები':'Guests'}: ${v('guests')}`,`${k?'ადგილი':'Seating'}: ${s[k?1:2]}`,v('note')&&`${k?'სურვილი':'Request'}: ${v('note')}`].filter(Boolean).join('\n');
   window.open(`https://wa.me/${CAFE.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(text)}`,'_blank','noopener');
   msg.innerHTML=both('WhatsApp გაიხსნა. ჯავშნის მოსათხოვნად იქ დააჭირეთ გაგზავნას.','WhatsApp has opened. Press send there to request your booking.')}
- else msg.innerHTML=both('ონლაინ დაჯავშნა ჯერ არ მუშაობს და მოთხოვნა არ გაგზავნილა.','Online booking isn’t working yet, so your request was not sent.')+(CAFE.phone?` <a href="tel:${CAFE.phone.replace(/[^+\d]/g,'')}">${CAFE.phone}</a>`:'')});
-// links can fill the form in: ?seat=garden chooses the table, ?for=friday the next Friday and karaoke
-const ask=new URLSearchParams(location.search);if(SEATS.some(s=>s[0]===ask.get('seat')))form.place.value=ask.get('seat');
-if(ask.get('for')==='friday'){const d=new Date();d.setDate(d.getDate()+(5-d.getDay()+7)%7);form.date.value=day(d);form.note.value=(ask.get('lang')||document.documentElement.lang)==='ka'?'კარაოკე':'Karaoke'}
+ else msg.innerHTML=both('ონლაინ დაჯავშნა ჯერ არ მუშაობს და მოთხოვნა არ გაგზავნილა.','Online booking isn’t working yet, so your request was not sent.')+(CAFE.phone?` <a href="${tel()}">${CAFE.phone}</a>`:'')});
 }
 
-/* ---- events ---- */
-if($('#soon'))$('#soon').innerHTML=EVENTS.filter(e=>e.date>=day(new Date())).sort((a,b)=>a.date<b.date?-1:1).map(e=>{const f=l=>new Date(e.date+'T12:00').toLocaleDateString(l,{weekday:'long',day:'numeric',month:'long'});return`<li><time datetime="${e.date}">${both(f('ka'),f('en-GB'))}${e.time?', '+e.time:''}</time><span>${both(e.ka,e.en)}</span></li>`}).join('');
+/* ---- events: swipeable cards, and a description that opens over the page ---- */
+const rail=$('#evrail'),dlg=$('#evdlg');
+const playIcon=on=>`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${on?'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z':'M8 5v14l11-7z'}"/></svg>`;
+if(rail){
+ const dated=EVENTS.filter(e=>e.date>=day(new Date())).sort((a,b)=>a.date<b.date?-1:1);
+ rail.innerHTML=EVENT_KINDS.map((e,i)=>`<li><button type="button" class="evcard" data-ev="${e.id}"><span class="pic">${e.video?`<video src="${e.video}" poster="${e.pic}" muted loop playsinline preload="none" aria-label="${e.alt}"></video>`:`<img src="${e.pic}" alt="${e.alt}" loading="lazy">`}</span><span class="evtxt"><span class="when">${both(...e.when)}</span><span class="h">${both(...e.t)}</span><span class="s">${both(...e.s)}</span><span class="more">${both('დაწვრილებით','Read more')} →</span></span></button>${e.video?`<button type="button" class="playb"></button>`:''}</li>`).join('');
+ const dots=$('#evdots');dots.innerHTML=EVENT_KINDS.map(()=>'<i></i>').join('');
+ const cards=$$('.evrail>li'),step=d=>{const w=cards[0].offsetWidth+parseFloat(getComputedStyle(rail).columnGap||0);rail.scrollBy({left:d*w,behavior:still?'auto':'smooth'})};
+ $$('.evnav .arrow').forEach(b=>b.onclick=()=>step(+b.dataset.step));
+ const sync=()=>{const max=rail.scrollWidth-rail.clientWidth,i=max<=0?0:Math.round(rail.scrollLeft/max*(cards.length-1));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+  const [p,n]=$$('.evnav .arrow');p.disabled=rail.scrollLeft<4;n.disabled=rail.scrollLeft>max-4};
+ rail.addEventListener('scroll',sync,{passive:true});new ResizeObserver(sync).observe(rail);
+ // a mouse can drag the row too; a drag never opens a card
+ let drag=null,moved=0;
+ rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;drag={x:e.clientX,l:rail.scrollLeft};moved=0});
+ addEventListener('pointermove',e=>{if(!drag)return;moved=Math.max(moved,Math.abs(e.clientX-drag.x));if(moved>6){rail.classList.add('drag');rail.scrollLeft=drag.l-(e.clientX-drag.x)}});
+ addEventListener('pointerup',()=>{if(!drag)return;drag=null;rail.classList.remove('drag');if(moved>6){const w=cards[0].offsetWidth,g=parseFloat(getComputedStyle(rail).columnGap||0);rail.scrollTo({left:Math.round(rail.scrollLeft/(w+g))*(w+g),behavior:'smooth'})}});
+ rail.addEventListener('click',e=>{if(moved>6){e.stopPropagation();e.preventDefault();moved=0}},true);
+ // the karaoke film plays only while it is on screen; its button stops it for good
+ const v=rail.querySelector('video'),pb=rail.querySelector('.playb');let held=still;
+ const face=()=>{pb.innerHTML=`<span class="sr">${!v.paused?both('ვიდეოს გაჩერება','Pause the film'):both('ვიდეოს ჩართვა','Play the film')}</span>`+playIcon(!v.paused)};
+ v.onplay=v.onpause=face;face();pb.onclick=()=>{held=!v.paused;held?v.pause():v.play()};
+ new IntersectionObserver(([e])=>{if(!e.isIntersecting)v.pause();else if(!held)v.play().catch(()=>{})},{threshold:.4}).observe(v);
+ // coming up: dated events, then the next Fridays' karaoke
+ const fr=[];for(let d=new Date(),k=0;fr.length<3&&k<30;k++,d.setDate(d.getDate()+1))if(d.getDay()===5)fr.push({date:day(d),ka:'კარაოკე',en:'Karaoke night',kind:'karaoke'});
+ $('#soon').innerHTML=[...dated,...fr].sort((a,b)=>a.date<b.date?-1:1).slice(0,6).map(e=>`<li><time datetime="${e.date}">${both(longDate(e.date,'ka'),longDate(e.date,'en-GB'))}${e.time?', '+e.time:''}</time><span>${both(e.ka,e.en)}</span>${e.kind?`<a href="#events" data-ev="${e.kind}">${both('დაწვრილებით','More')}</a>`:''}</li>`).join('');
+}
+let dlgVideo=null;
+const openEvent=id=>{const e=EVENT_KINDS.find(x=>x.id===id);if(!e||!dlg)return;
+ dlg.querySelector('.dpic').innerHTML=e.video?`<video src="${e.video}" poster="${e.pic}" muted loop playsinline autoplay aria-label="${e.alt}"></video>`:`<img src="${e.pic}" alt="${e.alt}">`;
+ dlg.querySelector('.when').innerHTML=both(...e.when);$('#evdlg-t').innerHTML=both(...e.t);
+ dlg.querySelector('.long').innerHTML=e.l[0].split('\n').map((p,i)=>`<p>${both(p,e.l[1].split('\n')[i])}</p>`).join('');
+ const b=dlg.querySelector('.btn');b.dataset.for=e.book?.for||'';b.dataset.seat=e.book?.seat||'';
+ dlgVideo=dlg.querySelector('video');if(dlgVideo&&still)dlgVideo.removeAttribute('autoplay');
+ dlg.showModal();if(!still)gsap.fromTo(dlg,{y:innerWidth<700?60:16,autoAlpha:0},{y:0,autoAlpha:1,duration:.38,ease:'power3.out'})};
+const closeEvent=()=>{if(!dlg?.open)return;if(still)return dlg.close();gsap.to(dlg,{y:innerWidth<700?60:12,autoAlpha:0,duration:.22,ease:'power2.in',onComplete:()=>{dlg.close();gsap.set(dlg,{clearProps:'all'})}})};
+if(dlg){dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))closeEvent()});dlg.addEventListener('cancel',e=>{e.preventDefault();closeEvent()});dlg.addEventListener('close',()=>{dlg.querySelector('.dpic').innerHTML=''})}
 
-/* ---- the garden film: plays only while it is on screen, and the button stops it for good ---- */
-if($('.clip'))(()=>{const v=$('.clip video'),b=$('.clip button');let held=still;
- const face=()=>{const on=!v.paused;b.innerHTML=`<span class="sr">${on?both('ვიდეოს გაჩერება','Pause the film'):both('ვიდეოს ჩართვა','Play the film')}</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${on?'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z':'M8 5v14l11-7z'}"/></svg>`};
- v.onplay=v.onpause=face;face();b.onclick=()=>{held=!v.paused;held?v.pause():v.play()};
- new IntersectionObserver(([e])=>{if(!e.isIntersecting)v.pause();else if(!held)v.play().catch(()=>{})},{threshold:.35}).observe(v)})();
+/* ---- pages: one document, each part shown by the address after # ---- */
+const pagesEl=$$('.page'),main=$('#main'),land=$('.land');
+const where=h=>{if(!h||h==='home')return['home',null];const el=document.getElementById(h),p=el?.closest('.page');return p?[p.id,el===p?null:el]:['home',null]};
+const heroState=()=>{const on=root.dataset.page==='home'&&land&&scrollY<land.offsetHeight-$('.top').offsetHeight;root.classList.toggle('hero',!!on);
+ $('meta[name=theme-color]').content=on?'#2a2238':'#faf8fd'};
+const swap=(id,el)=>{pagesEl.forEach(p=>p.hidden=p.id!==id);root.dataset.page=id;
+ $$('.links a,.foot a,.logo').forEach(a=>{const t=a.getAttribute('href').slice(1);t===id||(id==='home'&&t==='home')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ const d=$('#'+id).dataset;document.title=isKa()?d.ka:d.en;
+ if(id==='contact')loadMap();
+ const y=el?el.getBoundingClientRect().top+scrollY-$('.top').offsetHeight-8:0;scrollTo({top:y<innerHeight*.6?0:y,behavior:'instant'});flora.rise();heroState()};
+let cur=null;
+const show=(h,quiet)=>{const [id,el]=where(h);closeEvent();
+ if(id===cur){if(el)el.scrollIntoView({behavior:still?'auto':'smooth'});else scrollTo({top:0,behavior:still?'auto':'smooth'});return}
+ const first=cur===null;cur=id;
+ if(first||still)return swap(id,el);
+ // a soft change: the page sinks away, the new one rises in; the bar, the flowers and the petals never move
+ gsap.killTweensOf(main);gsap.to(main,{autoAlpha:0,y:8,duration:.16,ease:'power1.in',onComplete(){swap(id,el);flora.shake(.6);
+  gsap.fromTo(main,{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.36,ease:'power2.out',clearProps:'transform,opacity,visibility'});if(!quiet)main.focus({preventScroll:true})}})};
+addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]:not([data-plain])');
+ const card=e.target.closest('.evcard');if(card)return openEvent(card.dataset.ev);
+ if(!a)return;e.preventDefault();const h=a.getAttribute('href').slice(1);
+ if(a.dataset.ev){if(cur!=='events'){history.pushState(null,'','#events');lastHash=location.hash;show('events')}return setTimeout(()=>openEvent(a.dataset.ev),cur==='events'?0:420)}
+ prefill({seat:a.dataset.seat,for:a.dataset.for});
+ const [id]=where(h);(id===cur?history.replaceState:history.pushState).call(history,null,'',h==='home'?location.pathname+location.search:'#'+h);lastHash=location.hash;show(h)});
+let lastHash=location.hash;const follow=()=>{if(location.hash===lastHash&&cur!==null)return;lastHash=location.hash;show(location.hash.slice(1),true)};
+addEventListener('popstate',follow);addEventListener('hashchange',follow);
+addEventListener('scroll',heroState,{passive:true});addEventListener('resize',heroState);
 
-/* ---- language and header ---- */
-const setLang=l=>{document.documentElement.lang=l;$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
- const t=document.body.dataset;document.title=l==='ka'?t.ka:t.en;if(form)SEATS.forEach((s,i)=>form.place.options[i].textContent=s[l==='ka'?1:2]);orbit?.lang();try{localStorage.setItem('gl-lang',l)}catch(e){}};
-$$('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+/* ---- language: a small menu in the bar ---- */
+const lb=$('.langbtn'),lm=$('#langmenu');
+const langOpen=o=>{lm.hidden=!o;lb.setAttribute('aria-expanded',o);if(o)lm.querySelector('[aria-current]')?.focus()};
+lb.onclick=()=>langOpen(lm.hidden);
+addEventListener('click',e=>{if(!lm.hidden&&!e.target.closest('.lang'))langOpen(false)});
+lm.addEventListener('keydown',e=>{const b=[...lm.querySelectorAll('button')],i=b.indexOf(document.activeElement);
+ if(e.key==='Escape'){langOpen(false);lb.focus()}else if(/Arrow(Down|Up)/.test(e.key)){e.preventDefault();b[(i+(e.key==='ArrowDown'?1:-1)+b.length)%b.length].focus()}});
+const setLang=l=>{root.lang=l;$$('[data-lang]').forEach(b=>b.dataset.lang===l?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));$('.langbtn .cur').textContent=l==='ka'?'ქარ':'EN';
+ const d=$('#'+(cur||'home')).dataset;document.title=l==='ka'?d.ka:d.en;if(form)SEATS.forEach((s,i)=>form.place.options[i].textContent=s[l==='ka'?1:2]);orbit?.lang();try{localStorage.setItem('gl-lang',l)}catch(e){}};
+$$('[data-lang]').forEach(b=>b.onclick=()=>{setLang(b.dataset.lang);langOpen(false);lb.focus()});
 let saved=null;try{saved=localStorage.getItem('gl-lang')}catch(e){}
-saved=new URLSearchParams(location.search).get('lang')||saved; // ?lang=en or ?lang=ka in a link picks the language
+const ask=new URLSearchParams(location.search);saved=ask.get('lang')||saved; // ?lang=en or ?lang=ka in a link picks the language
 setLang(saved==='en'?'en':'ka');
-$$('[data-tel]').forEach(a=>{if(CAFE.phone){a.href='tel:'+CAFE.phone.replace(/[^+\d]/g,'');a.textContent=CAFE.phone}else a.remove()});
+$$('[data-tel]').forEach(a=>{if(CAFE.phone){a.href=tel();a.textContent=CAFE.phone}else a.remove()});
 const onScroll=()=>$('.top').classList.toggle('scrolled',scrollY>8);addEventListener('scroll',onScroll,{passive:true});onScroll();
-// the menu is built by script, so a link straight to a category has to be followed again once it exists
-if(location.hash.length>1)addEventListener('load',()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+// old links: ?seat=garden picks the table, ?for=friday the next Friday and karaoke
+prefill({seat:ask.get('seat'),for:ask.get('for')});
+show(location.hash.slice(1),true);
