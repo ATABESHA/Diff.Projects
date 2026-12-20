@@ -276,6 +276,11 @@ footer a{display:inline-block;padding:4px 0}
  :root{--lead:64px}
  html{scroll-padding-top:0}
  .top{background:rgba(250,248,253,.78);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+ /* Safari fills the strip by the clock with the colour of anything pinned to the very top edge of the screen.
+    Keeping the bar and its flowers 1px below that edge lets Safari show the page itself there, blurred;
+    the shadow paints over the 1px gap so the bar still looks attached to the top. */
+ .top{top:1px;box-shadow:0 -1px 0 rgba(250,248,253,.78)}.hero .top{box-shadow:none}
+ #vine{top:1px}
  #petals{top:56px}
  /* the photo runs on under Safari's glass toolbar; the words stay in the part of the screen above it */
  .land{--under:170px;height:calc(100vh + var(--under));height:calc(100lvh + var(--under))}
