@@ -56,6 +56,7 @@ html.intro.hero,html.intro.hero body{background:var(--ground)}
 .page:not(#home),.orbits,#home>section:not(.land),footer{background:var(--ground)}
 .book .long{display:inline}
 .foot{display:none}
+.fab{display:none}
 
 /* main page: first screen, and the loading animation that opens onto it */
 .land{position:relative;height:100vh;height:100lvh;min-height:380px}
@@ -281,6 +282,13 @@ footer a{display:inline-block;padding:4px 0}
     the shadow paints over the 1px gap so the bar still looks attached to the top. */
  .top{top:1px;box-shadow:0 -1px 0 rgba(250,248,253,.78)}.hero .top{box-shadow:none}
  #vine{top:1px}
+ /* Phone landing: no bar at all, so nothing is pinned to the top edge and Safari shows the photo right up behind the
+    clock. The flowers hang from the top of the photo and scroll with it; only a Book button floats in the corner.
+    Once the photo is scrolled past, the usual pinned bar fades in and the floating button goes. */
+ .hero .top{opacity:0;visibility:hidden}
+ .hero #vine{position:absolute;top:0;overflow-x:clip}
+ .fab{display:inline-flex;position:fixed;right:14px;top:14px;z-index:41;min-height:44px;padding:8px 16px;font-size:14px;background:#fff;border-color:#fff;color:var(--deep);box-shadow:0 8px 20px -8px rgba(20,10,40,.5);transition:opacity .4s,visibility .4s}
+ html:not(.hero) .fab,.intro .fab{opacity:0;visibility:hidden;pointer-events:none}
  #petals{top:56px}
  /* the photo runs on under Safari's glass toolbar; the words stay in the part of the screen above it */
  .land{--under:170px;height:calc(100vh + var(--under));height:calc(100lvh + var(--under))}
