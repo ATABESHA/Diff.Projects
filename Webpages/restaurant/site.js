@@ -97,6 +97,9 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const both=(k,e)=>`<span class="ka">${k}</span><span class="en">${e}</span>`;
 const isKa=()=>document.documentElement.lang==='ka';
 try{const l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('gl-lang');if(l==='en')document.documentElement.lang='en'}catch(e){}
+/* on phones each page starts this far down, so its top band sits behind the status bar (0 elsewhere) */
+const lead=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--lead'))||0;
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement,onHome=()=>(root.dataset.page||'home')==='home';
 
 /* ---- menu ---- */
@@ -210,7 +213,7 @@ const flora=(()=>{
  ready.then(()=>{
   st.z=0;draw();gsap.set([view,arrive],{visibility:'visible'});view.style.setProperty('--veil',0);gsap.set([logo,[...arrive.children].slice(1)],{autoAlpha:0});
   const evs=['wheel','touchstart','keydown','pointerdown'],hurry=e=>{if(e.type==='wheel')e.preventDefault();tl.timeScale(5)};
-  const tl=gsap.timeline({onComplete(){st.z=1;draw();gate.remove();evs.forEach(e=>removeEventListener(e,hurry))}});
+  const tl=gsap.timeline({onComplete(){st.z=1;draw();gate.remove();evs.forEach(e=>removeEventListener(e,hurry));if(scrollY<lead())scrollTo({top:lead(),behavior:'smooth'})}});
   tl.to(st,{show:1,duration:1,ease:'power2.out',onUpdate:draw},0).to(['#vine','#petals'],{opacity:1,duration:1},0)
    .to(st,{z:1,duration:2.3,ease:'power2.inOut',onUpdate:draw},2.5).to(view,{'--veil':1,duration:1.1},3.7)
    .add(()=>root.classList.remove('intro'),4.1)
@@ -374,19 +377,16 @@ if(dlg){dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[d
 /* ---- pages: one document, each part shown by the address after # ---- */
 const pagesEl=$$('.page'),main=$('#main'),land=$('.land');
 const where=h=>{if(!h||h==='home')return['home',null];const el=document.getElementById(h),p=el?.closest('.page');return p?[p.id,el===p?null:el]:['home',null]};
-const phone=matchMedia('(max-width:700px),(max-width:1000px) and (orientation:portrait)');
-const heroState=()=>{const on=!!(root.dataset.page==='home'&&land&&scrollY<land.offsetHeight-$('.top').offsetHeight),was=root.classList.contains('hero');root.classList.toggle('hero',on);
- // the bar was scrolling with the photo; when it pins again it slides in from the top
- if(was&&!on&&phone.matches&&!still&&scrollY>0){root.classList.remove('barin');void root.offsetWidth;root.classList.add('barin');setTimeout(()=>root.classList.remove('barin'),500)}
+const heroState=()=>{const on=!!(root.dataset.page==='home'&&land&&scrollY<land.offsetHeight-$('.top').offsetHeight);root.classList.toggle('hero',on);
  $('meta[name=theme-color]').content=on?'#6f6081':'#faf8fd'};
 const swap=(id,el)=>{pagesEl.forEach(p=>p.hidden=p.id!==id);root.dataset.page=id;
  $$('.links a,.foot a,.logo').forEach(a=>{const t=a.getAttribute('href').slice(1);t===id||(id==='home'&&t==='home')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  const d=$('#'+id).dataset;document.title=isKa()?d.ka:d.en;
  if(id==='contact')loadMap();
- const y=el?el.getBoundingClientRect().top+scrollY-$('.top').offsetHeight-8:0;scrollTo({top:y<innerHeight*.6?0:y,behavior:'instant'});flora.rise();heroState()};
+ const y=el?el.getBoundingClientRect().top+scrollY-(lead()?8:$('.top').offsetHeight+8):0;scrollTo({top:y<innerHeight*.6?lead():y,behavior:'instant'});flora.rise();heroState()};
 let cur=null;
 const show=(h,quiet)=>{const [id,el]=where(h);closeEvent();
- if(id===cur){if(el)el.scrollIntoView({behavior:still?'auto':'smooth'});else scrollTo({top:0,behavior:still?'auto':'smooth'});return}
+ if(id===cur){if(el)el.scrollIntoView({behavior:still?'auto':'smooth'});else scrollTo({top:lead(),behavior:still?'auto':'smooth'});return}
  const first=cur===null;cur=id;
  if(first||still)return swap(id,el);
  // a soft change: the page sinks away, the new one rises in; the bar, the flowers and the petals never move

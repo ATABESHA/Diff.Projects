@@ -38,7 +38,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .langbtn svg{width:18px;height:18px;flex:none}.langbtn .cv{width:16px;height:16px;transition:transform .25s}
 .langbtn[aria-expanded=true] .cv{transform:rotate(180deg)}
 .langmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:50;min-width:170px;margin:0;padding:6px;list-style:none;background:#fff;border-radius:16px;box-shadow:0 18px 40px -12px rgba(43,33,64,.35),0 0 0 1px rgba(43,33,64,.06);transform-origin:top right;animation:pop .18s ease-out}
-@keyframes barin{from{transform:translateY(-100%)}}
 @keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.96)}}
 .langmenu button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:8px 12px;border:0;border-radius:10px;background:none;color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;text-align:left}
 .langmenu button:hover,.langmenu button:focus-visible{background:var(--tint);outline:none}
@@ -66,7 +65,7 @@ html.intro.hero,html.intro.hero body{background:var(--ground)}
 .view img{position:absolute;left:0;top:0;width:960px;height:524.5px;max-width:none;transform-origin:0 0}
 .view::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(30,18,52,.5),rgba(30,18,52,0) 22%),radial-gradient(ellipse 64% 60% at 50% 55%,rgba(34,20,62,.7),rgba(34,20,62,.45) 70%,rgba(34,20,62,.3));opacity:var(--veil,1)}
 .gate{left:0;top:0;max-width:none;transform-origin:0 0;opacity:0}
-.arrive{inset:var(--bar) 0 calc(var(--foot) + var(--under,0px));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.6svh,26px);padding:24px 20px 12px;text-align:center;color:#fff}
+.arrive{inset:calc(var(--lead,0px) + var(--bar)) 0 calc(var(--foot) + var(--under,0px));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.6svh,26px);padding:24px 20px 12px;text-align:center;color:#fff}
 .biglogo{position:relative;width:min(540px,80vw,64svh);aspect-ratio:982/580}
 .biglogo img{position:absolute;inset:0;width:100%;height:100%;filter:brightness(0) invert(1) drop-shadow(0 2px 12px rgba(20,10,50,.5))}
 .arrive h1{font-size:clamp(28px,3.4vw,48px);line-height:1.15;text-shadow:0 1px 16px rgba(20,10,50,.5)}
@@ -140,7 +139,7 @@ html[lang=ka] :is(.t1,.t2){text-transform:none}
 
 /* menu */
 section:not(.orbits,.land){padding-block:clamp(72px,9vw,128px)}
-.page:not(#home)>section:first-child{padding-top:calc(var(--bar) + clamp(88px,9vw,124px))}
+.page:not(#home)>section:first-child{padding-top:calc(var(--lead,0px) + var(--bar) + clamp(88px,9vw,124px))}
 .menuhead{display:flex;justify-content:space-between;align-items:end;gap:24px 48px;flex-wrap:wrap}
 .menuhead p{max-width:40ch}
 .cats{position:sticky;top:var(--bar);z-index:20;background:var(--ground);margin-top:28px;border-block:1px solid var(--line)}
@@ -272,14 +271,19 @@ footer a{display:inline-block;padding:4px 0}
  .isl a:active{transform:scale(.95)}
  /* On the phone's first screen nothing is pinned to the top: Safari then shows the photo right up behind the
     island instead of a flat strip. Once the photo is scrolled past, the bar pins again and slides in. */
- .hero .top,.hero #vine{position:absolute}.hero #vine{overflow-x:clip}
+ /* Phones: nothing is pinned to the top of the screen, so Safari shows the page itself, blurred, behind the clock and
+    the island instead of a flat strip. Each page starts with a band of its own picture (--lead) above the bar,
+    and the page settles a little down so that band sits behind the status bar. The island at the bottom does the navigation. */
+ :root{--lead:64px}
+ html{scroll-padding-top:0}
+ .top,#vine{position:absolute;top:var(--lead)}#vine{overflow-x:clip}
+ #petals{top:56px}
+ .cats{top:0}
  /* the photo runs on under Safari's glass toolbar; the words stay in the part of the screen above it */
  .land{--under:170px;height:calc(100vh + var(--under));height:calc(100lvh + var(--under))}
  .biglogo{width:min(80vw,40svh)}
  .arrive{gap:clamp(10px,2svh,20px)}
  .arrive .go{flex-wrap:nowrap;gap:10px}.arrive .go .btn{padding-inline:14px;font-size:15px;min-height:46px}
- .hero #petals{top:calc(env(safe-area-inset-top,0px) + 56px)}
- .barin .top,.barin #vine{animation:barin .45s cubic-bezier(.2,.8,.2,1)}
  .evrail{grid-auto-columns:78vw;column-gap:14px}
  .evnav{display:none}
  .evdlg{width:100%;max-width:none;max-height:92vh;margin:auto 0 0;border-radius:24px 24px 0 0}
@@ -320,3 +324,8 @@ footer a{display:inline-block;padding:4px 0}
 @media(min-width:701px) and (max-width:1000px) and (orientation:portrait){.doors{grid-template-columns:repeat(3,1fr)}.doors .pic{aspect-ratio:4/5}}
 @media(max-width:380px){form{grid-template-columns:minmax(0,1fr)!important}form>div{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+/* phones: the band of wisteria above the bar on every page except the first, which has its photo there already */
+@media(max-width:700px),(max-width:1000px) and (orientation:portrait){
+ .page{position:relative}
+ .page:not(#home)::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--lead) + 8px);background:#8c7aa8 url(real/band.webp) 50% 100%/cover}
+}
