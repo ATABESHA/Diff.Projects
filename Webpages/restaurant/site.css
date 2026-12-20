@@ -52,19 +52,21 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero .langbtn:hover{background:rgba(255,255,255,.18)}
 .hero .top .btn{background:#fff;border-color:#fff;color:var(--deep)}
 .hero .top :focus-visible{outline-color:#fff}
-html.hero{background:#2a2238}
+html.hero,html.hero body{background:#6f6081}
+html.intro.hero,html.intro.hero body{background:var(--ground)}
+.page:not(#home),.orbits,#home>section:not(.land),footer{background:var(--ground)}
 .book .long{display:inline}
 .foot{display:none}
 
 /* main page: first screen, and the loading animation that opens onto it */
-.land{position:relative;height:100vh;height:100lvh;min-height:380px;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);box-sizing:content-box}
+.land{position:relative;height:100vh;height:100lvh;min-height:380px}
 .scene{position:absolute;inset:0;overflow:hidden}
 .scene>*{position:absolute}
 .view{inset:0;overflow:hidden;background:#3b3150}
 .view img{position:absolute;left:0;top:0;width:960px;height:524.5px;max-width:none;transform-origin:0 0}
 .view::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(30,18,52,.5),rgba(30,18,52,0) 22%),radial-gradient(ellipse 64% 60% at 50% 55%,rgba(34,20,62,.7),rgba(34,20,62,.45) 70%,rgba(34,20,62,.3));opacity:var(--veil,1)}
 .gate{left:0;top:0;max-width:none;transform-origin:0 0;opacity:0}
-.arrive{inset:calc(var(--bar) + env(safe-area-inset-top,0px)) 0 var(--foot);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.6svh,26px);padding:24px 20px 12px;text-align:center;color:#fff}
+.arrive{inset:var(--bar) 0 calc(var(--foot) + var(--under,0px));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.6svh,26px);padding:24px 20px 12px;text-align:center;color:#fff}
 .biglogo{position:relative;width:min(540px,80vw,64svh);aspect-ratio:982/580}
 .biglogo img{position:absolute;inset:0;width:100%;height:100%;filter:brightness(0) invert(1) drop-shadow(0 2px 12px rgba(20,10,50,.5))}
 .arrive h1{font-size:clamp(28px,3.4vw,48px);line-height:1.15;text-shadow:0 1px 16px rgba(20,10,50,.5)}
@@ -270,7 +272,12 @@ footer a{display:inline-block;padding:4px 0}
  .isl a:active{transform:scale(.95)}
  /* On the phone's first screen nothing is pinned to the top: Safari then shows the photo right up behind the
     island instead of a flat strip. Once the photo is scrolled past, the bar pins again and slides in. */
- .hero .top,.hero #vine{position:absolute}
+ .hero .top,.hero #vine{position:absolute}.hero #vine{overflow-x:clip}
+ /* the photo runs on under Safari's glass toolbar; the words stay in the part of the screen above it */
+ .land{--under:170px;height:calc(100vh + var(--under));height:calc(100lvh + var(--under))}
+ .biglogo{width:min(80vw,40svh)}
+ .arrive{gap:clamp(10px,2svh,20px)}
+ .arrive .go{flex-wrap:nowrap;gap:10px}.arrive .go .btn{padding-inline:14px;font-size:15px;min-height:46px}
  .hero #petals{top:calc(env(safe-area-inset-top,0px) + 56px)}
  .barin .top,.barin #vine{animation:barin .45s cubic-bezier(.2,.8,.2,1)}
  .evrail{grid-auto-columns:78vw;column-gap:14px}

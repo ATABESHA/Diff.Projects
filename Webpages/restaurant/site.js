@@ -192,9 +192,9 @@ const flora=(()=>{
  const root=document.documentElement,view=$('.view'),pic=$('.view img'),gate=$('.gate'),arrive=$('.arrive'),logo=[...$('.biglogo').children],PW=960,PH=524.5;
  // the opening, measured on the arch picture as fractions of its width
  const O={l:.228,r:.766,top:.25,mid:.522,bottom:1.03,cx:.497,cy:.64},mix=(a,b,t)=>a+(b-a)*t;
- const st={show:0,z:1};let W,H,gw,max;
- const size=()=>{W=sc.offsetWidth;H=sc.offsetHeight;gw=Math.min(W*.9,H*.8/1.048,620);max=Math.max(W/(gw*(O.r-O.l)),H/(gw*(O.bottom-O.mid)))*1.5;gate.style.width=gw+'px';gate.style.height='auto';draw()};
- const draw=()=>{const z=st.z,s=Math.pow(max,z),w=gw*s*mix(.94,1,st.show),cy=mix((H-gw*1.048)/2+gw*O.cy,H/2,z),x=W/2-O.cx*w,y=cy-O.cy*w;
+ const st={show:0,z:1};let W,H,V,gw,max;
+ const size=()=>{W=sc.offsetWidth;H=sc.offsetHeight;V=H-(parseFloat(getComputedStyle(sc.parentNode).getPropertyValue('--under'))||0);gw=Math.min(W*.9,V*.8/1.048,620);max=Math.max(W/(gw*(O.r-O.l)),H/(gw*(O.bottom-O.mid)))*1.5;gate.style.width=gw+'px';gate.style.height='auto';draw()};
+ const draw=()=>{const z=st.z,s=Math.pow(max,z),w=gw*s*mix(.94,1,st.show),cy=mix((V-gw*1.048)/2+gw*O.cy,V/2,z),x=W/2-O.cx*w,y=cy-O.cy*w;
   const l=x+O.l*w,r=x+O.r*w,t=y+O.top*w,m=y+O.mid*w,b=y+O.bottom*w,open=z>=1;
   // the garden fills the visible part of the opening and grows slower than the arch, so it feels further away
   const L=open?0:Math.max(0,l),Q=open?W:Math.min(W,r),T=open?0:Math.max(0,t),B=open?H:Math.min(H,b),q=Math.max((Q-L)/PW,(B-T)/PH)*1.02,dx=PW*q-(Q-L),dy=PH*q-(B-T);
@@ -378,7 +378,7 @@ const phone=matchMedia('(max-width:700px),(max-width:1000px) and (orientation:po
 const heroState=()=>{const on=!!(root.dataset.page==='home'&&land&&scrollY<land.offsetHeight-$('.top').offsetHeight),was=root.classList.contains('hero');root.classList.toggle('hero',on);
  // the bar was scrolling with the photo; when it pins again it slides in from the top
  if(was&&!on&&phone.matches&&!still&&scrollY>0){root.classList.remove('barin');void root.offsetWidth;root.classList.add('barin');setTimeout(()=>root.classList.remove('barin'),500)}
- $('meta[name=theme-color]').content=on?'#2a2238':'#faf8fd'};
+ $('meta[name=theme-color]').content=on?'#6f6081':'#faf8fd'};
 const swap=(id,el)=>{pagesEl.forEach(p=>p.hidden=p.id!==id);root.dataset.page=id;
  $$('.links a,.foot a,.logo').forEach(a=>{const t=a.getAttribute('href').slice(1);t===id||(id==='home'&&t==='home')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  const d=$('#'+id).dataset;document.title=isKa()?d.ka:d.en;
