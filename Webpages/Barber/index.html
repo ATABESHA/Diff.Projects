@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAVAJA — Barbería de autor, Barcelona</title>
+<meta name="claude:search" content="A dark, brass-accented website (with an optional warm light mode) for an independent barbershop in Barcelona. Visitors browse services and prices, meet the barbers, view the work, and build a booking request sent by WhatsApp. Moody candlelit look with serif headings, in English, Spanish and Catalan. A barber shop landing page and booking site.">
+<meta name="description" content="NAVAJA — independent barbershop in Barcelona. Classic cuts, beard work and hot-towel shaves by appointment.">
+<script>try{if(localStorage.getItem("navaja-mode")==="light")document.documentElement.dataset.mode="light"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700&family=Pinyon+Script&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0A0A0A;--panel:#181512;--panel2:#26201B;--ink:#F4F1EA;--body:rgba(244,241,234,.74);--soft:#7A7267;--line:rgba(181,146,97,.24);--gold:#B59261;--gold2:#C78A4B;--on-gold:#0A0A0A;--alert:#D9483B;--ok:#2E8B57;--info:#3B82F6;--serif:'Cormorant Garamond',Georgia,serif;--sans:Manrope,system-ui,Arial,sans-serif}
+:root[data-mode=light]{color-scheme:light;--bg:#F6F3EE;--panel:#E7DFD3;--panel2:#DDD3C4;--ink:#2B241E;--body:rgba(43,36,30,.8);--soft:#7A7267;--line:rgba(158,107,59,.28);--gold:#9E6B3B;--gold2:#9E6B3B;--on-gold:#F6F3EE}
+.dark{--bg:#0A0A0A;--panel:#181512;--ink:#F4F1EA;--body:rgba(244,241,234,.78);--soft:#9A9184;--line:rgba(181,146,97,.24);--gold:#B59261;--gold2:#C78A4B;--on-gold:#0A0A0A;color:var(--ink)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0}
+h2{font-size:clamp(36px,5vw,54px)}h2 em,h1 em{font-style:italic;color:var(--gold2)}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.kick{color:var(--gold);font-size:14px;font-weight:500;margin-bottom:14px;display:flex;align-items:center;gap:12px}.kick::before{content:"";width:28px;height:1px;background:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;background:var(--gold);color:var(--on-gold);border:1px solid var(--gold);font-weight:700;font-size:14px;cursor:pointer;transition:.25s}.btn:hover{background:var(--gold2);border-color:var(--gold2)}.btn.ghost{background:transparent;color:var(--ink);border-color:color-mix(in srgb,var(--ink) 35%,transparent)}.btn.ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.ph{background:var(--img) center/cover no-repeat,radial-gradient(120% 80% at 30% 20%,#4a3a2a 0,#26201B 45%,#0A0A0A 100%);position:relative;overflow:hidden}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.05),rgba(10,10,10,.55));pointer-events:none}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:12px}.logo b{font:600 26px/1 var(--serif);letter-spacing:.2em}.logo small{display:block;font-size:11px;color:var(--soft);letter-spacing:.08em;margin-top:3px}
+.nav{display:flex;gap:28px;font-size:14px}.nav a{color:var(--soft);transition:.2s}.nav a:hover{color:var(--gold2)}
+.acts{display:flex;align-items:center;gap:10px}
+.lang{display:flex;border:1px solid var(--line)}.lang button{background:none;border:0;min-width:40px;height:40px;font-size:12px;font-weight:700;color:var(--soft);cursor:pointer}.lang button.on{background:var(--gold);color:var(--on-gold)}
+.mode{width:44px;height:42px;display:grid;place-items:center;background:none;border:1px solid var(--line);color:var(--ink);cursor:pointer}.mode:hover{border-color:var(--gold)}
+.menu{display:none;color:var(--ink);background:none;border:1px solid var(--line);width:44px;height:44px;cursor:pointer}
+@media(max-width:480px){.logo svg{display:none}.logo b{font-size:22px}.logo small{display:none}.lang button{min-width:32px}.acts{gap:6px}.mode,.menu{width:40px}}
+@media(max-width:960px){.nav{position:fixed;inset:72px 0 auto;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);display:none;padding:8px 20px 20px}.nav.open{display:flex}.nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px;color:var(--ink)}.menu{display:grid;place-items:center}.acts .btn{display:none}}
+</style>
+<header>
+ <div class="wrap bar">
+  <a class="logo" href="#top" aria-label="NAVAJA home">
+   <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#B59261"/><path d="M11 27 27 11c2 2 2 5 0 7l-9 9z" fill="#B59261"/><path d="M11 27l-2 4 4-2" fill="none" stroke="#B59261" stroke-width="1.5"/></svg>
+   <span><b>NAVAJA</b><small data-i18n="tagline">Barbería de autor · Barcelona</small></span>
+  </a>
+  <nav class="nav" id="nav">
+   <a href="#services" data-i18n="nServices">Services</a><a href="#barbers" data-i18n="nBarbers">Barbers</a><a href="#work" data-i18n="nWork">Work</a><a href="#ritual" data-i18n="nRitual">The ritual</a><a href="#visit" data-i18n="nVisit">Visit</a>
+  </nav>
+  <div class="acts">
+   <div class="lang" role="group" aria-label="Language"><button data-l="en" class="on">EN</button><button data-l="es">ES</button><button data-l="ca">CA</button></div>
+   <button class="mode" id="modeBtn" aria-label="Switch light / dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+   <a class="btn" href="#book" data-i18n="bookBtn">Book a chair</a>
+   <button class="menu" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg width="20" height="14" viewBox="0 0 20 14"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+<style>
+.hero{min-height:min(88vh,820px);display:grid;align-items:end;background-position:70% center;--img:url("img/hero.jpg")}
+.hero::after{background:linear-gradient(90deg,rgba(10,10,10,.94) 0,rgba(10,10,10,.6) 48%,rgba(10,10,10,.15) 100%),linear-gradient(0deg,var(--bg) 0,transparent 30%)}
+.hero .in{position:relative;z-index:2;padding:110px 0 64px}
+.hero h1{font-size:clamp(52px,8.5vw,112px);letter-spacing:-.02em;max-width:820px;margin-bottom:24px}
+.hero p{max-width:470px;color:var(--body);font-size:17px;margin:0 0 34px}
+.hbtns{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:70px;border-top:1px solid var(--line)}
+.facts div{padding:20px 20px 0 0}.facts span{display:block;color:var(--soft);font-size:13px}.facts b{font:500 22px var(--serif)}
+.dust{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 72% 38%,rgba(199,138,75,.28),transparent 32%),radial-gradient(1.5px 1.5px at 78% 30%,#D9B475 50%,transparent 51%),radial-gradient(1px 1px at 70% 44%,#D9B475 50%,transparent 51%),radial-gradient(1.5px 1.5px at 84% 50%,#D9B475 50%,transparent 51%),radial-gradient(1px 1px at 66% 26%,#D9B475 50%,transparent 51%),radial-gradient(1px 1px at 88% 36%,#D9B475 50%,transparent 51%);animation:glow 6s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.45}}
+@media(max-width:640px){.facts{grid-template-columns:1fr}.facts div{padding:14px 0;border-bottom:1px solid var(--line)}.hero .in{padding-top:70px}}
+</style>
+<section class="hero ph dark">
+ <div class="dust"></div>
+ <div class="wrap in">
+  <div class="kick" data-i18n="heroKick">Independent barbershop since 2026</div>
+  <h1 data-i18n="heroTitle">Cut by hand.<br><em>Finished with a blade.</em></h1>
+  <p data-i18n="heroText">Classic and modern cuts, sculpted beards and the hot-towel straight-razor shave — in a quiet studio in the heart of Barcelona.</p>
+  <div class="hbtns"><a class="btn" href="#book" data-i18n="heroBook">Book your appointment</a><a class="btn ghost" href="#services" data-i18n="heroMenu">See services &amp; prices</a></div>
+  <div class="facts">
+   <div><span data-i18n="fWhere">Where</span><b>Barcelona</b></div>
+   <div><span data-i18n="fHours">Hours</span><b data-i18n="fHoursV">Tue – Sat · 10:00 – 20:00</b></div>
+   <div><span data-i18n="fHow">Booking</span><b data-i18n="fHowV">Online or WhatsApp</b></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.about{padding:110px 0}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px;align-items:center}
+.ab .ph{aspect-ratio:4/5;--img:url("img/studio.jpg");border:1px solid var(--line)}
+.ab .frame{position:relative}.ab .frame::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--line);z-index:-1}
+.ab p{color:var(--body);font-size:17px;max-width:520px}
+.sig{display:flex;align-items:center;gap:20px;margin-top:34px}.sig i{font:400 44px/1 'Pinyon Script',cursive;color:var(--gold2);font-style:normal}.sig span{color:var(--soft);font-size:14px;border-left:1px solid var(--line);padding-left:20px}
+@media(max-width:860px){.ab{grid-template-columns:1fr;gap:50px}.about{padding:80px 0}.ab .frame{margin-left:18px}}
+</style>
+<section class="about wrap" id="about">
+ <div class="ab">
+  <div class="frame"><div class="ph" role="img" aria-label="Barbershop interior with leather chairs"></div></div>
+  <div>
+   <div class="kick" data-i18n="abKick">About the studio</div>
+   <h2 data-i18n="abTitle">A place that changes<br><em>how you walk out.</em></h2>
+   <p data-i18n="abText1">NAVAJA is a small studio with three chairs and no rush. Every visit starts with a conversation about your hair, your face and your routine — then we cut for the way you actually live.</p>
+   <p data-i18n="abText2">Coffee or a cold beer while you wait, good music, and barbers who still finish a neckline with a straight razor.</p>
+   <div class="sig"><i>Navaja</i><span data-i18n="abSig">The founders</span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.why{background:var(--panel);padding:110px 0;border-block:1px solid var(--line)}
+.why .head{text-align:center;max-width:640px;margin:0 auto 60px}.why .head .kick{justify-content:center}.why .head .kick::before{display:none}
+.wg{display:grid;grid-template-columns:minmax(0,1fr) 260px minmax(0,1fr);gap:40px;align-items:center}
+.wcol{display:grid;gap:56px}.wcol:first-child{text-align:right}
+.feat h3{font-size:28px;color:var(--gold2);margin-bottom:8px}.feat p{margin:0;color:var(--soft);font-size:15px}
+.brush{justify-self:center;width:100%;max-width:260px}
+@media(max-width:860px){.wg{grid-template-columns:1fr}.wcol:first-child{text-align:left}.brush{max-width:160px;order:-1}.wcol{gap:34px}.why{padding:80px 0}}
+</style>
+<section class="why">
+ <div class="wrap">
+  <div class="head"><div class="kick" data-i18n="whyKick">Why people come back</div><h2 data-i18n="whyTitle">More than <em>a haircut</em></h2></div>
+  <div class="wg">
+   <div class="wcol">
+    <div class="feat"><h3 data-i18n="w1t">Senior barbers</h3><p data-i18n="w1p">Every chair is run by a barber with years behind the clippers — no trainees on your head.</p></div>
+    <div class="feat"><h3 data-i18n="w2t">Time set aside</h3><p data-i18n="w2p">Appointments are spaced so nobody is rushed and nobody waits.</p></div>
+   </div>
+   <svg class="brush" viewBox="0 0 200 320" aria-hidden="true">
+    <defs><radialGradient id="kn" cx=".5" cy=".7" r=".7"><stop offset="0" stop-color="#e9dfcf"/><stop offset=".55" stop-color="#9c8f7c"/><stop offset="1" stop-color="#3a332b"/></radialGradient><linearGradient id="wd" x1="0" x2="1"><stop offset="0" stop-color="#2b1a0f"/><stop offset=".45" stop-color="#7a4a26"/><stop offset=".6" stop-color="#9a5f30"/><stop offset="1" stop-color="#2b1a0f"/></linearGradient><radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#C78A4B" stop-opacity=".35"/><stop offset="1" stop-color="#C78A4B" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="100" cy="150" r="100" fill="url(#gl)"/>
+    <path d="M100 18c52 0 82 44 74 92-4 22-26 36-34 40H60c-8-4-30-18-34-40-8-48 22-92 74-92z" fill="url(#kn)"/>
+    <path d="M60 150h80l-4 18H64z" fill="#B59261"/>
+    <path d="M64 168h72c4 30 0 56-8 76l14 50H58l14-50c-8-20-12-46-8-76z" fill="url(#wd)"/>
+    <ellipse cx="100" cy="296" rx="44" ry="8" fill="#000" opacity=".5"/>
+   </svg>
+   <div class="wcol">
+    <div class="feat"><h3 data-i18n="w3t">Hot towel, real razor</h3><p data-i18n="w3p">Single-use blades, hot towels and proper pre-shave oils on every shave.</p></div>
+    <div class="feat"><h3 data-i18n="w4t">Something to drink</h3><p data-i18n="w4p">Espresso, tea or a cold beer — on the house while you're in the chair.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.svc{padding:110px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:46px}.sh p{color:var(--soft);max-width:380px;margin:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:30px}.tabs button{background:none;border:1px solid var(--line);min-height:44px;padding:0 20px;cursor:pointer;color:var(--soft);font-weight:500}.tabs button.on{border-color:var(--gold);color:var(--on-gold);background:var(--gold)}
+.sg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:50px;align-items:start}
+.list{border-top:1px solid var(--line)}
+.item{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:20px 14px;cursor:pointer;transition:.2s}
+.item:hover{background:var(--panel)}.item.on{background:var(--panel2);box-shadow:inset 3px 0 var(--gold)}
+.item b{font:500 24px/1.2 var(--serif)}.item small{display:block;color:var(--soft);font-size:13px;margin-top:2px}.item .pr{font:500 24px var(--serif);color:var(--gold2)}
+.det{background:var(--panel);border:1px solid var(--line);position:sticky;top:100px}
+.det .ph{aspect-ratio:16/10}.det .tx{padding:28px}.det h3{font-size:34px;margin-bottom:10px}.det p{color:var(--body);margin:0 0 22px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}.meta .pr{font:500 38px var(--serif);color:var(--gold2)}.meta span{color:var(--soft);font-size:14px;display:block}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+@media(max-width:860px){.sg{grid-template-columns:1fr}.det{position:static;order:-1}.svc{padding:80px 0}.item b{font-size:21px}}
+</style>
+<section class="svc wrap" id="services">
+ <div class="sh"><div><div class="kick" data-i18n="svKick">Services &amp; prices</div><h2 data-i18n="svTitle">Done the way <em>you ask</em></h2></div><p data-i18n="svText">Pick a service to see what's included. Every appointment includes a consultation, wash and styling.</p></div>
+ <div class="tabs" id="tabs"></div>
+ <div class="sg">
+  <div class="list" id="list"></div>
+  <div class="det" id="det"></div>
+ </div>
+ <p class="note" data-i18n="svNote">Sample services and prices — replace with the studio's final menu.</p>
+</section>
+
+<style>
+.team{background:var(--panel);padding:110px 0;border-block:1px solid var(--line)}
+.tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:50px}
+.card{background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column}
+.card .ph{aspect-ratio:4/5;display:grid;place-items:center}.card .ph em{position:relative;z-index:1;font:italic 500 96px var(--serif);color:rgba(199,138,75,.24)}
+.card .tx{padding:24px;display:flex;flex-direction:column;gap:6px;flex:1}.card h3{font-size:32px}.card .role{color:var(--gold);font-size:14px}.card p{color:var(--soft);font-size:15px;margin:6px 0 18px;flex:1}
+@media(max-width:860px){.tg{grid-template-columns:1fr}.card{display:grid;grid-template-columns:140px minmax(0,1fr)}.card .ph{aspect-ratio:auto;min-height:100%}.card .ph em{font-size:60px}.team{padding:80px 0}}
+@media(max-width:460px){.card{grid-template-columns:1fr}.card .ph{aspect-ratio:16/10}}
+</style>
+<section class="team" id="barbers">
+ <div class="wrap">
+  <div class="kick" data-i18n="tmKick">The barbers</div>
+  <h2 data-i18n="tmTitle">Choose <em>your barber</em></h2>
+  <div class="tg" id="team"></div>
+  <p class="note" data-i18n="tmNote">Sample team — replace with the real barbers, photos and bios.</p>
+ </div>
+</section>
+
+<style>
+.work{padding:110px 0}
+.gh{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:40px}
+.arrows{display:flex;gap:8px}.arrows button{width:48px;height:48px;background:none;border:1px solid var(--line);cursor:pointer;color:var(--gold2);font-size:18px}.arrows button:hover{border-color:var(--gold)}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.strip .ph{flex:0 0 clamp(240px,30vw,380px);aspect-ratio:3/4;scroll-snap-align:start;border:1px solid var(--line)}
+.strip .ph span{position:absolute;left:18px;bottom:16px;z-index:2;font:italic 500 22px var(--serif)}
+@media(max-width:640px){.work{padding:80px 0}.strip .ph{flex-basis:78vw}}
+</style>
+<section class="work wrap" id="work">
+ <div class="gh"><div><div class="kick" data-i18n="wkKick">Our work</div><h2 data-i18n="wkTitle">The difference is <em>in the details</em></h2></div>
+  <div class="arrows"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div></div>
+ <div class="strip" id="strip" tabindex="0"></div>
+</section>
+
+<style>
+.rit{background:linear-gradient(180deg,var(--panel),var(--bg));padding:110px 0;border-top:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--line)}
+.step{padding:30px 26px 0 0;position:relative}.step::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+.step h3{font-size:28px;margin-bottom:8px}.step p{color:var(--soft);font-size:15px;margin:0}.step span{color:var(--gold);font-size:13px;display:block;margin-bottom:12px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr;row-gap:40px}.rit{padding:80px 0}}
+@media(max-width:520px){.steps{grid-template-columns:1fr;border:0;border-left:1px solid var(--line);margin-left:4px}.step{padding:0 0 34px 26px}.step::before{top:6px;left:-5px}}
+</style>
+<section class="rit" id="ritual">
+ <div class="wrap">
+  <div class="kick" data-i18n="rtKick">The ritual</div>
+  <h2 data-i18n="rtTitle">Forty-five minutes <em>that are yours</em></h2>
+  <div class="steps">
+   <div class="step"><span>5 min</span><h3 data-i18n="r1t">Consultation</h3><p data-i18n="r1p">We look at your hair, face shape and how much time you give it each morning.</p></div>
+   <div class="step"><span>5 min</span><h3 data-i18n="r2t">Wash</h3><p data-i18n="r2p">Shampoo and scalp massage to reset the hair before cutting.</p></div>
+   <div class="step"><span>30 min</span><h3 data-i18n="r3t">The cut</h3><p data-i18n="r3p">Scissors and clippers, then a straight-razor neckline and hot towel.</p></div>
+   <div class="step"><span>5 min</span><h3 data-i18n="r4t">Finish</h3><p data-i18n="r4p">Styling with the right product — and how to recreate it at home.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.book{padding:110px 0;position:relative}
+.bk{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px;align-items:start}
+.bk>div>p{color:var(--body)}
+.chair{width:100%;max-width:300px;margin-top:30px;opacity:.9}
+.fm{background:var(--panel);border:1px solid var(--line);padding:clamp(22px,4vw,40px)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.f label{display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
+.f input,.f select{width:100%;height:50px;background:var(--bg);border:1px solid var(--line);padding:0 14px;font-size:16px;border-radius:0;appearance:none}
+.f select{background-image:linear-gradient(45deg,transparent 50%,#B59261 50%),linear-gradient(135deg,#B59261 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 15px) 22px;background-size:5px 5px;background-repeat:no-repeat}
+.f input:focus,.f select:focus{border-color:var(--gold);outline:none}.f .bad{border-color:var(--alert)}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}.slots button{min-width:72px;height:44px;background:var(--bg);border:1px solid var(--line);cursor:pointer;font-size:14px}.slots button.on{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}.slots em{color:var(--soft);font-size:14px}
+.sum{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.sum p{margin:0;color:var(--soft);font-size:14px;max-width:340px}
+.msg{margin-top:16px;font-size:14px;display:none}.msg.err{color:var(--alert)}.msg.info{color:var(--info)}.msg .okt{color:var(--ok);border-color:var(--ok)}.msg.show{display:block}
+.msg pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);padding:12px;color:var(--ink);font:13px/1.5 var(--sans)}
+@media(max-width:860px){.bk{grid-template-columns:1fr;gap:40px}.chair{display:none}.book{padding:80px 0}}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+</style>
+<section class="book wrap" id="book">
+ <div class="bk">
+  <div>
+   <div class="kick" data-i18n="bkKick">Book</div>
+   <h2 data-i18n="bkTitle">Your chair<br><em>is waiting.</em></h2>
+   <p data-i18n="bkText">Choose a service, a barber and a time. We'll confirm your appointment on WhatsApp within the hour.</p>
+   <svg class="chair" viewBox="0 0 240 280" aria-hidden="true"><g fill="none" stroke="#B59261" stroke-width="2"><path d="M70 30h100a10 10 0 0 1 10 10v80H60V40a10 10 0 0 1 10-10z"/><path d="M80 45h80M80 65h80M80 85h80M80 105h80" opacity=".4"/><path d="M40 120h160v34H40z"/><path d="M30 118v-16a10 10 0 0 1 10-10h14M210 118v-16a10 10 0 0 0-10-10h-14"/><path d="M60 154l-10 40h140l-10-40"/><path d="M120 194v44"/><ellipse cx="120" cy="252" rx="60" ry="12"/><path d="M100 194h40l-8 44h-24z" fill="#B59261" fill-opacity=".15"/></g></svg>
+  </div>
+  <div class="fm" id="fm">
+   <div class="row">
+    <div class="f"><label for="bName" data-i18n="lName">Name</label><input id="bName" autocomplete="name"></div>
+    <div class="f"><label for="bPhone" data-i18n="lPhone">Phone</label><input id="bPhone" type="tel" autocomplete="tel"></div>
+   </div>
+   <div class="row">
+    <div class="f"><label for="bSvc" data-i18n="lSvc">Service</label><select id="bSvc"></select></div>
+    <div class="f"><label for="bBarber" data-i18n="lBarber">Barber</label><select id="bBarber"></select></div>
+   </div>
+   <div class="row"><div class="f"><label for="bDate" data-i18n="lDate">Date</label><input id="bDate" type="date"></div><div></div></div>
+   <div class="f"><label data-i18n="lTime">Time</label></div>
+   <div class="slots" id="slots"></div>
+   <div class="sum"><p id="sumTx"></p><button class="btn" id="send" data-i18n="send">Send via WhatsApp</button></div>
+   <div class="msg" id="msg"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.visit{background:var(--panel);border-top:1px solid var(--line);padding:110px 0}
+.vg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px}
+.hrs{margin-top:30px;border-top:1px solid var(--line)}.hrs div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}.hrs div span:last-child{color:var(--gold2)}.hrs .off span:last-child{color:var(--soft)}
+.map{min-height:380px;border:1px solid var(--line);background:linear-gradient(rgba(181,146,97,.09) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(181,146,97,.09) 1px,transparent 1px) 0 0/40px 40px,var(--bg);display:grid;place-items:center;text-align:center;padding:30px;position:relative}
+.map svg{margin-bottom:14px}.map p{color:var(--soft);max-width:300px;margin:0 auto 18px}
+@media(max-width:860px){.vg{grid-template-columns:1fr;gap:40px}.visit{padding:80px 0}.map{min-height:280px}}
+</style>
+<section class="visit" id="visit">
+ <div class="wrap vg">
+  <div>
+   <div class="kick" data-i18n="vsKick">Visit</div>
+   <h2 data-i18n="vsTitle">Come by. <em>Stay a while.</em></h2>
+   <div class="hrs" id="hrs"></div>
+  </div>
+  <div class="map">
+   <div>
+    <svg width="44" height="56" viewBox="0 0 44 56" aria-hidden="true"><path d="M22 2C11 2 2 11 2 22c0 15 20 32 20 32s20-17 20-32C42 11 33 2 22 2z" fill="none" stroke="#B59261" stroke-width="2"/><circle cx="22" cy="22" r="7" fill="#B59261"/></svg>
+    <h3 style="font-size:30px;margin-bottom:8px">Barcelona</h3>
+    <p data-i18n="vsText">Street address, nearest metro and map go here once the location is confirmed.</p>
+    <a class="btn ghost" href="https://www.google.com/maps/search/barberia+barcelona" target="_blank" rel="noopener" data-i18n="vsMap">Open in Google Maps</a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<style>
+footer{background:#181512;border-top:1px solid var(--line);padding:56px 0 30px;color:var(--body);font-size:14px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}.fg h4{color:var(--ink);font:500 18px var(--serif);margin:0 0 12px}.fg a{display:block;padding:3px 0}.fg a:hover{color:var(--gold2)}
+.copy{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px}
+@media(max-width:760px){.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}}
+</style>
+<footer class="dark">
+ <div class="wrap">
+  <div class="fg">
+   <div><a class="logo" href="#top"><span><b>NAVAJA</b><small data-i18n="tagline">Barbería de autor · Barcelona</small></span></a></div>
+   <div><h4 data-i18n="ftNav">Navigation</h4><a href="#services" data-i18n="nServices">Services</a><a href="#barbers" data-i18n="nBarbers">Barbers</a><a href="#work" data-i18n="nWork">Work</a><a href="#book" data-i18n="bookBtn">Book a chair</a></div>
+   <div><h4 data-i18n="ftContact">Contact</h4><span data-i18n="ftAddr">Address to be confirmed</span><br><span>WhatsApp · +34 —</span></div>
+   <div><h4 data-i18n="ftFollow">Follow</h4><a href="#" >Instagram</a><a href="#">TikTok</a><a href="#">Google</a></div>
+  </div>
+  <div class="copy"><span>© 2026 NAVAJA Barbería</span><span data-i18n="ftLangs">ES · CA · EN</span></div>
+ </div>
+</footer>
+
+<script>
+{
+/* ===== SETTINGS: fill these in before publishing ===== */
+const WHATSAPP = "";            // e.g. "34600000000" (country code, no + or spaces)
+const IMG = id => `url("img/${id}.jpg")`;
+
+const T = {
+en:{tagline:"Barbería de autor · Barcelona",nServices:"Services",nBarbers:"Barbers",nWork:"Work",nRitual:"The ritual",nVisit:"Visit",bookBtn:"Book a chair",
+heroKick:"Independent barbershop since 2026",heroTitle:"Cut by hand.<br><em>Finished with a blade.</em>",heroText:"Classic and modern cuts, sculpted beards and the hot-towel straight-razor shave — in a quiet studio in the heart of Barcelona.",heroBook:"Book your appointment",heroMenu:"See services &amp; prices",fWhere:"Where",fHours:"Hours",fHoursV:"Tue – Sat · 10:00 – 20:00",fHow:"Booking",fHowV:"Online or WhatsApp",
+abKick:"About the studio",abTitle:"A place that changes<br><em>how you walk out.</em>",abText1:"NAVAJA is a small studio with three chairs and no rush. Every visit starts with a conversation about your hair, your face and your routine — then we cut for the way you actually live.",abText2:"Coffee or a cold beer while you wait, good music, and barbers who still finish a neckline with a straight razor.",abSig:"The founders",
+whyKick:"Why people come back",whyTitle:"More than <em>a haircut</em>",w1t:"Senior barbers",w1p:"Every chair is run by a barber with years behind the clippers — no trainees on your head.",w2t:"Time set aside",w2p:"Appointments are spaced so nobody is rushed and nobody waits.",w3t:"Hot towel, real razor",w3p:"Single-use blades, hot towels and proper pre-shave oils on every shave.",w4t:"Something to drink",w4p:"Espresso, tea or a cold beer — on the house while you're in the chair.",
+svKick:"Services & prices",svTitle:"Done the way <em>you ask</em>",svText:"Pick a service to see what's included. Every appointment includes a consultation, wash and styling.",svNote:"Sample services and prices — replace with the studio's final menu.",
+tmKick:"The barbers",tmTitle:"Choose <em>your barber</em>",tmNote:"Sample team — replace with the real barbers, photos and bios.",
+wkKick:"Our work",wkTitle:"The difference is <em>in the details</em>",rtKick:"The ritual",rtTitle:"Forty-five minutes <em>that are yours</em>",r1t:"Consultation",r1p:"We look at your hair, face shape and how much time you give it each morning.",r2t:"Wash",r2p:"Shampoo and scalp massage to reset the hair before cutting.",r3t:"The cut",r3p:"Scissors and clippers, then a straight-razor neckline and hot towel.",r4t:"Finish",r4p:"Styling with the right product — and how to recreate it at home.",
+bkKick:"Book",bkTitle:"Your chair<br><em>is waiting.</em>",bkText:"Choose a service, a barber and a time. We'll confirm your appointment on WhatsApp within the hour.",lName:"Name",lPhone:"Phone",lSvc:"Service",lBarber:"Barber",lDate:"Date",lTime:"Time",send:"Send via WhatsApp",
+vsKick:"Visit",vsTitle:"Come by. <em>Stay a while.</em>",vsText:"Street address, nearest metro and map go here once the location is confirmed.",vsMap:"Open in Google Maps",ftNav:"Navigation",ftContact:"Contact",ftAddr:"Address to be confirmed",ftFollow:"Follow",ftLangs:"ES · CA · EN",
+any:"Any barber",book:"Book this",bookWith:"Book with",min:"min",closed:"Closed on Sundays and Mondays — please pick another day.",pickDate:"Pick a date to see times.",
+sumEmpty:"Choose a service, date and time.",need:"Please add your name, phone, date and time.",noWa:"WhatsApp number not set yet (WHATSAPP in the page script). Here is the message that would be sent:",copy:"Copy message",copied:"Copied",
+days:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],off:"Closed",
+waHi:"Hello NAVAJA, I'd like to book:",waS:"Service",waB:"Barber",waD:"Date",waT:"Time",waN:"Name",waP:"Phone"},
+es:{tagline:"Barbería de autor · Barcelona",nServices:"Servicios",nBarbers:"Barberos",nWork:"Trabajos",nRitual:"El ritual",nVisit:"Visítanos",bookBtn:"Reservar",
+heroKick:"Barbería independiente desde 2026",heroTitle:"Cortado a mano.<br><em>Acabado a navaja.</em>",heroText:"Cortes clásicos y modernos, barbas esculpidas y el afeitado a navaja con toalla caliente — en un estudio tranquilo en el corazón de Barcelona.",heroBook:"Reserva tu cita",heroMenu:"Ver servicios y precios",fWhere:"Dónde",fHours:"Horario",fHoursV:"Mar – Sáb · 10:00 – 20:00",fHow:"Reservas",fHowV:"Online o WhatsApp",
+abKick:"El estudio",abTitle:"Un lugar que cambia<br><em>cómo sales a la calle.</em>",abText1:"NAVAJA es un estudio pequeño, con tres sillones y sin prisas. Cada visita empieza con una conversación sobre tu pelo, tu cara y tu rutina — y cortamos para tu vida real.",abText2:"Café o una cerveza fría mientras esperas, buena música y barberos que todavía rematan la nuca a navaja.",abSig:"Los fundadores",
+whyKick:"Por qué vuelven",whyTitle:"Más que <em>un corte</em>",w1t:"Barberos sénior",w1p:"Cada sillón lo lleva un barbero con años de oficio — sin aprendices en tu cabeza.",w2t:"Tiempo reservado",w2p:"Espaciamos las citas para que nadie vaya con prisa ni espere.",w3t:"Toalla caliente, navaja de verdad",w3p:"Cuchillas de un solo uso, toallas calientes y aceites pre-afeitado en cada servicio.",w4t:"Algo de beber",w4p:"Espresso, té o una cerveza fría — invita la casa mientras estás en el sillón.",
+svKick:"Servicios y precios",svTitle:"Como <em>tú lo pides</em>",svText:"Elige un servicio para ver qué incluye. Todas las citas incluyen asesoramiento, lavado y peinado.",svNote:"Servicios y precios de ejemplo — sustitúyelos por la carta definitiva.",
+tmKick:"Los barberos",tmTitle:"Elige <em>a tu barbero</em>",tmNote:"Equipo de ejemplo — sustitúyelo por los barberos reales, fotos y biografías.",
+wkKick:"Trabajos",wkTitle:"La diferencia está <em>en los detalles</em>",rtKick:"El ritual",rtTitle:"Cuarenta y cinco minutos <em>solo para ti</em>",r1t:"Asesoramiento",r1p:"Miramos tu pelo, la forma de tu cara y el tiempo que le dedicas cada mañana.",r2t:"Lavado",r2p:"Champú y masaje capilar para preparar el pelo antes del corte.",r3t:"El corte",r3p:"Tijera y máquina, después nuca a navaja y toalla caliente.",r4t:"Acabado",r4p:"Peinado con el producto adecuado — y cómo repetirlo en casa.",
+bkKick:"Reservas",bkTitle:"Tu sillón<br><em>te espera.</em>",bkText:"Elige servicio, barbero y hora. Te confirmamos la cita por WhatsApp en menos de una hora.",lName:"Nombre",lPhone:"Teléfono",lSvc:"Servicio",lBarber:"Barbero",lDate:"Fecha",lTime:"Hora",send:"Enviar por WhatsApp",
+vsKick:"Visítanos",vsTitle:"Ven. <em>Estás en tu casa.</em>",vsText:"Aquí irán la dirección, el metro más cercano y el mapa cuando la ubicación esté confirmada.",vsMap:"Abrir en Google Maps",ftNav:"Navegación",ftContact:"Contacto",ftAddr:"Dirección por confirmar",ftFollow:"Síguenos",ftLangs:"ES · CA · EN",
+any:"Cualquier barbero",book:"Reservar",bookWith:"Reservar con",min:"min",closed:"Cerramos domingos y lunes — elige otro día.",pickDate:"Elige una fecha para ver las horas.",
+sumEmpty:"Elige servicio, fecha y hora.",need:"Añade tu nombre, teléfono, fecha y hora.",noWa:"Falta el número de WhatsApp (WHATSAPP en el script). Este es el mensaje que se enviaría:",copy:"Copiar mensaje",copied:"Copiado",
+days:["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"],off:"Cerrado",
+waHi:"Hola NAVAJA, me gustaría reservar:",waS:"Servicio",waB:"Barbero",waD:"Fecha",waT:"Hora",waN:"Nombre",waP:"Teléfono"},
+ca:{tagline:"Barberia d'autor · Barcelona",nServices:"Serveis",nBarbers:"Barbers",nWork:"Feines",nRitual:"El ritual",nVisit:"Visita'ns",bookBtn:"Reserva",
+heroKick:"Barberia independent des del 2026",heroTitle:"Tallat a mà.<br><em>Acabat a navalla.</em>",heroText:"Talls clàssics i moderns, barbes esculpides i l'afaitat a navalla amb tovallola calenta — en un estudi tranquil al cor de Barcelona.",heroBook:"Reserva la teva cita",heroMenu:"Veure serveis i preus",fWhere:"On",fHours:"Horari",fHoursV:"Dt – Ds · 10:00 – 20:00",fHow:"Reserves",fHowV:"En línia o WhatsApp",
+abKick:"L'estudi",abTitle:"Un lloc que canvia<br><em>com surts al carrer.</em>",abText1:"NAVAJA és un estudi petit, amb tres cadires i sense presses. Cada visita comença amb una conversa sobre el teu cabell, la teva cara i la teva rutina — i tallem per a la teva vida real.",abText2:"Cafè o una cervesa freda mentre esperes, bona música i barbers que encara acaben el clatell a navalla.",abSig:"Els fundadors",
+whyKick:"Per què tornen",whyTitle:"Més que <em>un tall</em>",w1t:"Barbers sènior",w1p:"Cada cadira la porta un barber amb anys d'ofici — sense aprenents al teu cap.",w2t:"Temps reservat",w2p:"Espaiem les cites perquè ningú vagi amb presses ni esperi.",w3t:"Tovallola calenta, navalla de veritat",w3p:"Fulles d'un sol ús, tovalloles calentes i olis pre-afaitat a cada servei.",w4t:"Alguna cosa per beure",w4p:"Espresso, te o una cervesa freda — convida la casa mentre ets a la cadira.",
+svKick:"Serveis i preus",svTitle:"Com <em>tu ho demanes</em>",svText:"Tria un servei per veure què inclou. Totes les cites inclouen assessorament, rentat i pentinat.",svNote:"Serveis i preus d'exemple — substitueix-los per la carta definitiva.",
+tmKick:"Els barbers",tmTitle:"Tria <em>el teu barber</em>",tmNote:"Equip d'exemple — substitueix-lo pels barbers reals, fotos i biografies.",
+wkKick:"Feines",wkTitle:"La diferència és <em>en els detalls</em>",rtKick:"El ritual",rtTitle:"Quaranta-cinc minuts <em>només per a tu</em>",r1t:"Assessorament",r1p:"Mirem el teu cabell, la forma de la cara i el temps que hi dediques cada matí.",r2t:"Rentat",r2p:"Xampú i massatge capil·lar per preparar el cabell abans del tall.",r3t:"El tall",r3p:"Tisora i màquina, després clatell a navalla i tovallola calenta.",r4t:"Acabat",r4p:"Pentinat amb el producte adequat — i com repetir-lo a casa.",
+bkKick:"Reserves",bkTitle:"La teva cadira<br><em>t'espera.</em>",bkText:"Tria servei, barber i hora. Et confirmem la cita per WhatsApp en menys d'una hora.",lName:"Nom",lPhone:"Telèfon",lSvc:"Servei",lBarber:"Barber",lDate:"Data",lTime:"Hora",send:"Envia per WhatsApp",
+vsKick:"Visita'ns",vsTitle:"Vine. <em>Ets a casa.</em>",vsText:"Aquí hi aniran l'adreça, el metro més proper i el mapa quan la ubicació estigui confirmada.",vsMap:"Obre a Google Maps",ftNav:"Navegació",ftContact:"Contacte",ftAddr:"Adreça per confirmar",ftFollow:"Segueix-nos",ftLangs:"ES · CA · EN",
+any:"Qualsevol barber",book:"Reserva",bookWith:"Reserva amb",min:"min",closed:"Tanquem diumenges i dilluns — tria un altre dia.",pickDate:"Tria una data per veure les hores.",
+sumEmpty:"Tria servei, data i hora.",need:"Afegeix el teu nom, telèfon, data i hora.",noWa:"Falta el número de WhatsApp (WHATSAPP a l'script). Aquest és el missatge que s'enviaria:",copy:"Copia el missatge",copied:"Copiat",
+days:["Dilluns","Dimarts","Dimecres","Dijous","Divendres","Dissabte","Diumenge"],off:"Tancat",
+waHi:"Hola NAVAJA, voldria reservar:",waS:"Servei",waB:"Barber",waD:"Data",waT:"Hora",waN:"Nom",waP:"Telèfon"}
+};
+
+const CATS = [
+ {id:"hair",n:{en:"Haircuts",es:"Cortes",ca:"Talls"}},
+ {id:"beard",n:{en:"Beard",es:"Barba",ca:"Barba"}},
+ {id:"shave",n:{en:"Shave",es:"Afeitado",ca:"Afaitat"}},
+ {id:"pack",n:{en:"Packages",es:"Packs",ca:"Packs"}}
+];
+const SVC = [
+ {id:"cut",c:"hair",p:25,m:45,img:"svc-haircut",n:{en:"Signature haircut",es:"Corte signature",ca:"Tall signature"},d:{en:"Consultation, wash, scissor and clipper cut, straight-razor neckline and styling.",es:"Asesoramiento, lavado, corte a tijera y máquina, nuca a navaja y peinado.",ca:"Assessorament, rentat, tall a tisora i màquina, clatell a navalla i pentinat."}},
+ {id:"fade",c:"hair",p:22,m:40,img:"svc-fade",n:{en:"Skin fade",es:"Degradado a piel",ca:"Degradat a pell"},d:{en:"A clean fade blended to the skin, detailed with a foil shaver and razor.",es:"Degradado limpio hasta la piel, perfilado con máquina de lámina y navaja.",ca:"Degradat net fins a la pell, perfilat amb màquina de làmina i navalla."}},
+ {id:"buzz",c:"hair",p:15,m:20,img:"svc-fade",n:{en:"Buzz cut",es:"Rapado",ca:"Rapat"},d:{en:"One length all over with clean lines around the ears and neck.",es:"Una sola medida con líneas limpias en orejas y nuca.",ca:"Una sola mida amb línies netes a les orelles i el clatell."}},
+ {id:"kids",c:"hair",p:16,m:30,img:"svc-kids",n:{en:"Kids' cut (under 12)",es:"Corte infantil (hasta 12)",ca:"Tall infantil (fins a 12)"},d:{en:"A patient, proper cut for the young ones.",es:"Un corte con paciencia y bien hecho para los pequeños.",ca:"Un tall amb paciència i ben fet per als petits."}},
+ {id:"beardt",c:"beard",p:15,m:25,img:"svc-beard",n:{en:"Beard trim & shape",es:"Arreglo de barba",ca:"Arranjament de barba"},d:{en:"Shape, length and line-up with razor-sharp cheek and neck lines.",es:"Forma, largo y perfilado con líneas de mejilla y cuello a navaja.",ca:"Forma, llargada i perfilat amb línies de galta i coll a navalla."}},
+ {id:"beardr",c:"beard",p:22,m:35,img:"svc-towel",n:{en:"Beard ritual",es:"Ritual de barba",ca:"Ritual de barba"},d:{en:"Hot towel, trim and shape, razor lines, beard oil and balm.",es:"Toalla caliente, arreglo, líneas a navaja, aceite y bálsamo.",ca:"Tovallola calenta, arranjament, línies a navalla, oli i bàlsam."}},
+ {id:"shavet",c:"shave",p:25,m:40,img:"svc-shave",n:{en:"Hot-towel razor shave",es:"Afeitado clásico a navaja",ca:"Afaitat clàssic a navalla"},d:{en:"Two hot towels, pre-shave oil, a close straight-razor shave and a cold-towel finish.",es:"Dos toallas calientes, aceite pre-afeitado, afeitado apurado a navaja y toalla fría.",ca:"Dues tovalloles calentes, oli pre-afaitat, afaitat a navalla i tovallola freda."}},
+ {id:"headsh",c:"shave",p:22,m:30,img:"svc-towel",n:{en:"Head shave",es:"Afeitado de cabeza",ca:"Afaitat de cap"},d:{en:"Smooth razor head shave with hot towel and soothing balm.",es:"Afeitado de cabeza a navaja con toalla caliente y bálsamo.",ca:"Afaitat de cap a navalla amb tovallola calenta i bàlsam."}},
+ {id:"full",c:"pack",p:38,m:70,img:"svc-beard",n:{en:"Cut & beard ritual",es:"Corte y ritual de barba",ca:"Tall i ritual de barba"},d:{en:"The signature haircut with the full beard ritual — the complete reset.",es:"El corte signature con el ritual de barba completo — una renovación total.",ca:"El tall signature amb el ritual de barba complet — una renovació total."}},
+ {id:"groom",c:"pack",p:45,m:80,img:"svc-shave",n:{en:"The Navaja experience",es:"Experiencia Navaja",ca:"Experiència Navaja"},d:{en:"Haircut, razor shave, face mask and a drink. Book it before the big day.",es:"Corte, afeitado a navaja, mascarilla y bebida. Ideal antes de un gran día.",ca:"Tall, afaitat a navalla, mascareta i beguda. Ideal abans d'un gran dia."}}
+];
+const TEAM = [
+ {id:"marc",n:"Marc",img:"barber-1",r:{en:"Founder · classic cuts",es:"Fundador · cortes clásicos",ca:"Fundador · talls clàssics"},b:{en:"Scissor work and long, natural shapes. Quiet, precise, unhurried.",es:"Trabajo a tijera y formas largas y naturales. Tranquilo y preciso.",ca:"Feina a tisora i formes llargues i naturals. Tranquil i precís."}},
+ {id:"dani",n:"Dani",img:"barber-2",r:{en:"Fades & modern cuts",es:"Degradados y cortes modernos",ca:"Degradats i talls moderns"},b:{en:"Sharp fades, textured crops and anything that needs a steady hand.",es:"Degradados nítidos, crops texturizados y todo lo que pide buen pulso.",ca:"Degradats nets, crops texturitzats i tot el que demana bon pols."}},
+ {id:"pau",n:"Pau",img:"barber-3",r:{en:"Beards & razor shaves",es:"Barbas y afeitado a navaja",ca:"Barbes i afaitat a navalla"},b:{en:"Hot towels and straight razors. The beard specialist of the house.",es:"Toallas calientes y navaja. El especialista en barbas de la casa.",ca:"Tovalloles calentes i navalla. L'especialista en barbes de la casa."}}
+];
+const WORK = [["work-1","Skin fade"],["work-2","Beard"],["work-3","Razor shave"],["work-4","Scissor cut"],["work-5","The studio"]];
+const OPEN = [null,[10,20],[10,20],[10,20],[10,21],[9,19],null]; // Mon..Sun
+
+let L = "en", cat = "hair", sel = "cut", slot = "";
+const $ = id => document.getElementById(id);
+const t = k => T[L][k] ?? T.en[k];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const svc = id => SVC.find(s => s.id === id);
+
+function applyText(){
+ document.documentElement.lang = L;
+ document.querySelectorAll("[data-i18n]").forEach(el => { const v = T[L][el.dataset.i18n]; if (v) el.innerHTML = v; });
+ document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.l === L));
+}
+function drawTabs(){
+ $("tabs").innerHTML = CATS.map(c => `<button data-c="${c.id}" class="${c.id===cat?"on":""}">${c.n[L]}</button>`).join("");
+ $("list").innerHTML = SVC.filter(s => s.c === cat).map(s => `<button class="item ${s.id===sel?"on":""}" data-s="${s.id}"><span><b>${s.n[L]}</b><small>${s.m} ${t("min")}</small></span><span class="pr">€${s.p}</span></button>`).join("");
+ const s = svc(sel);
+ $("det").innerHTML = `<div class="ph" style='--img:${IMG(s.img)}'></div><div class="tx"><h3>${s.n[L]}</h3><p>${s.d[L]}</p><div class="meta"><div><span>${s.m} ${t("min")}</span><div class="pr">€${s.p}</div></div><button class="btn" data-pick="${s.id}">${t("book")}</button></div></div>`;
+}
+function drawTeam(){
+ $("team").innerHTML = TEAM.map(b => `<div class="card"><div class="ph" style='--img:${IMG(b.img)}'><em>${b.n[0]}</em></div><div class="tx"><h3>${b.n}</h3><div class="role">${b.r[L]}</div><p>${b.b[L]}</p><a class="btn ghost" href="#book" data-barber="${b.id}">${t("bookWith")} ${b.n}</a></div></div>`).join("");
+}
+function drawWork(){
+ $("strip").innerHTML = WORK.map(([id,cap]) => `<div class="ph" style='--img:${IMG(id)}' role="img" aria-label="${cap}"><span>${cap}</span></div>`).join("");
+}
+function drawHours(){
+ $("hrs").innerHTML = T[L].days.map((d,i) => `<div class="${OPEN[i]?"":"off"}"><span>${d}</span><span>${OPEN[i]?`${OPEN[i][0]}:00 – ${OPEN[i][1]}:00`:t("off")}</span></div>`).join("");
+}
+function drawForm(){
+ const sv = $("bSvc").value || sel, bb = $("bBarber").value;
+ $("bSvc").innerHTML = CATS.map(c => `<optgroup label="${c.n[L]}">${SVC.filter(s=>s.c===c.id).map(s=>`<option value="${s.id}">${s.n[L]} · €${s.p}</option>`).join("")}</optgroup>`).join("");
+ $("bSvc").value = sv;
+ $("bBarber").innerHTML = `<option value="">${t("any")}</option>` + TEAM.map(b => `<option value="${b.id}">${b.n}</option>`).join("");
+ $("bBarber").value = bb;
+ drawSlots();
+}
+function localDate(s){ const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); }
+function drawSlots(){
+ const v = $("bDate").value, box = $("slots");
+ if (!v){ box.innerHTML = `<em>${t("pickDate")}</em>`; slot=""; return sum(); }
+ const dow = (localDate(v).getDay() + 6) % 7, o = OPEN[dow];
+ if (!o){ box.innerHTML = `<em>${t("closed")}</em>`; slot=""; return sum(); }
+ const out = [];
+ for (let h = o[0]; h < o[1]; h++) for (const mm of ["00","30"]) out.push(`${String(h).padStart(2,"0")}:${mm}`);
+ if (!out.includes(slot)) slot = "";
+ box.innerHTML = out.map(x => `<button data-t="${x}" class="${x===slot?"on":""}">${x}</button>`).join("");
+ sum();
+}
+function sum(){
+ const s = svc($("bSvc").value), v = $("bDate").value;
+ $("sumTx").textContent = s && v && slot ? `${s.n[L]} · €${s.p} · ${localDate(v).toLocaleDateString(L,{weekday:"long",day:"numeric",month:"long"})} · ${slot}` : t("sumEmpty");
+}
+function render(){ applyText(); drawTabs(); drawTeam(); drawWork(); drawHours(); drawForm(); }
+
+/* today's local date as min */
+const n = new Date(); $("bDate").min = `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`;
+
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => { L = b.dataset.l; try{localStorage.setItem("navaja-lang",L)}catch(e){} render(); }));
+$("menuBtn").addEventListener("click", () => { const o = $("nav").classList.toggle("open"); $("menuBtn").setAttribute("aria-expanded", o); });
+$("nav").addEventListener("click", e => { if (e.target.closest("a")) $("nav").classList.remove("open"); });
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cat = b.dataset.c; sel = SVC.find(s => s.c === cat).id; drawTabs(); });
+$("list").addEventListener("click", e => { const b = e.target.closest(".item"); if (!b) return; sel = b.dataset.s; drawTabs(); });
+$("det").addEventListener("click", e => { const b = e.target.closest("[data-pick]"); if (!b) return; $("bSvc").value = b.dataset.pick; sum(); $("book").scrollIntoView({behavior:"smooth"}); });
+$("team").addEventListener("click", e => { const a = e.target.closest("[data-barber]"); if (a) $("bBarber").value = a.dataset.barber; });
+$("prev").addEventListener("click", () => $("strip").scrollBy({left:-$("strip").clientWidth*.8, behavior:"smooth"}));
+$("next").addEventListener("click", () => $("strip").scrollBy({left:$("strip").clientWidth*.8, behavior:"smooth"}));
+$("strip").addEventListener("keydown", e => { if (e.key==="ArrowRight") $("next").click(); if (e.key==="ArrowLeft") $("prev").click(); });
+$("bDate").addEventListener("change", drawSlots);
+["bName","bPhone","bDate"].forEach(i => $(i).addEventListener("input", () => $(i).classList.remove("bad")));
+$("modeBtn").addEventListener("click", () => { const d = document.documentElement; const light = d.dataset.mode !== "light"; if (light) d.dataset.mode = "light"; else delete d.dataset.mode; try{localStorage.setItem("navaja-mode", light ? "light" : "dark")}catch(e){} });
+$("bSvc").addEventListener("change", sum);
+$("slots").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; slot = b.dataset.t; drawSlots(); });
+$("send").addEventListener("click", () => {
+ const nm = $("bName").value.trim(), ph = $("bPhone").value.trim(), v = $("bDate").value, msg = $("msg");
+ [["bName",nm],["bPhone",ph],["bDate",v]].forEach(([i,x]) => $(i).classList.toggle("bad", !x));
+ if (!nm || !ph || !v || !slot){ msg.textContent = t("need"); msg.className = "msg err show"; return; }
+ const s = svc($("bSvc").value), b = TEAM.find(x => x.id === $("bBarber").value);
+ const text = `${t("waHi")}\n${t("waS")}: ${s.n[L]}\n${t("waB")}: ${b ? b.n : t("any")}\n${t("waD")}: ${localDate(v).toLocaleDateString(L)}\n${t("waT")}: ${slot}\n${t("waN")}: ${nm}\n${t("waP")}: ${ph}`;
+ if (WHATSAPP){ location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`; return; }
+ msg.innerHTML = `${esc(t("noWa"))}<pre>${esc(text)}</pre><button class="btn ghost" id="cp">${esc(t("copy"))}</button>`;
+ msg.className = "msg info show";
+ $("cp").addEventListener("click", async () => { try{ await navigator.clipboard.writeText(text); $("cp").textContent = t("copied"); $("cp").classList.add("okt"); }catch(e){} });
+});
+
+try{ const s = localStorage.getItem("navaja-lang"); if (T[s]) L = s; }catch(e){}
+render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
