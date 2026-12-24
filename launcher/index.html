@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Pages</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Pages">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#eef1ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101513" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<style>
+:root{--bg:#eef1ef;--card:#fff;--ink:#15201b;--dim:#5d6a64;--line:#dde3df;--acc:#0b6b4c;--on:#fff;--red:#b3261e;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#101513;--card:#1b221f;--ink:#eaf1ed;--dim:#9aa8a1;--line:#2b3530;--acc:#6fd3ab;--on:#08261b;--red:#ff9a92}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 -apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:620px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 32px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+h1{font-size:32px;letter-spacing:-.02em;margin:0}
+h2{font-size:17px;margin:24px 4px 8px}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer}
+.txt{color:var(--acc);font-weight:600;min-height:44px;padding:0 8px}
+.main{background:var(--acc);color:var(--on);font-weight:600;border-radius:12px;min-height:48px;padding:0 18px;width:100%}
+input,select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px;font-size:17px;appearance:none;-webkit-appearance:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.list{background:var(--card);border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;min-height:72px;padding:10px 14px;color:inherit;text-decoration:none;width:100%;text-align:left}
+.row+.row{border-top:1px solid var(--line)}
+a.row:active,.row button:active{opacity:.55}
+.ic{width:50px;height:50px;border-radius:12px;flex:none;object-fit:cover;display:grid;place-items:center;color:#fff;font-weight:700;font-size:22px}
+.t{flex:1;min-width:0;text-align:left}
+.t b,.t span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t b{font-weight:600}.t span{color:var(--dim);font-size:14px}
+.go{color:var(--dim);flex:none}
+.sq{width:44px;height:44px;flex:none;display:grid;place-items:center;color:var(--acc)}
+.sq:disabled{opacity:.25}
+.msg{color:var(--dim);padding:18px 4px;margin:0}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:620px;max-height:88dvh;border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.in{padding:10px 16px calc(env(safe-area-inset-bottom) + 20px)}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.bar b{font-size:18px}
+label{display:block;font-size:14px;color:var(--dim);margin:0 0 14px}
+label input,label select{margin-top:5px;color:var(--ink)}
+.red{color:var(--red);font-weight:600;min-height:48px;width:100%;margin-top:6px}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>My Pages</h1><div><button class="txt" id="edit">Edit</button><button class="txt" id="add">Add</button></div></header>
+  <input id="q" type="search" placeholder="Search" aria-label="Search pages" autocomplete="off">
+  <div id="out"></div>
+</main>
+
+<dialog id="form" aria-labelledby="ft"><div class="in">
+  <div class="bar"><button class="txt" data-close>Cancel</button><b id="ft">Add page</b><button class="txt" id="save">Save</button></div>
+  <div id="scanBox"><button class="main" id="scan">Find my pages on GitHub</button><p class="msg">Or add one by its link:</p></div>
+  <label>Link<input id="fu" type="url" inputmode="url" autocapitalize="off" autocorrect="off" placeholder="https://atabesha.github.io/…"></label>
+  <label>Name<input id="fn" placeholder="Filled in from the page if empty"></label>
+  <label>Note<input id="fd" placeholder="Optional"></label>
+  <label>Section<select id="fg"><option>Apps</option><option>Websites</option></select></label>
+  <p class="msg" id="fm" role="alert" hidden></p>
+  <button class="red" id="del">Remove from list</button>
+</div></dialog>
+
+<dialog id="found" aria-labelledby="gt"><div class="in">
+  <div class="bar"><span></span><b id="gt">Pages on GitHub</b><button class="txt" data-close>Done</button></div>
+  <div id="fo" aria-live="polite"></div>
+</div></dialog>
+
+<script>
+const USER='ATABESHA', BASE='https://atabesha.github.io/', KEY='mypages.v1';
+const START=[
+ ['Garage','My BMW: info, oil, wishlist','Diff.Projects/garage/','Diff.Projects/garage/icon-192.png','Apps'],
+ ['Workouts','Workout log and charts','Diff.Projects/workouts/','Diff.Projects/workouts/icons/icon-192.png','Apps'],
+ ['Family Wallet','IDs, cards and documents','family-wallet/','family-wallet/icon-192.png','Apps'],
+ ['My Finances','Recurring payments','family-wallet/finances.html','','Apps'],
+ ['Car Fines','Fines tracker','GePol_FineChecker/car-fines.html','GePol_FineChecker/IMG_4264.png','Apps'],
+ ['Glicinia','Family café','Diff.Projects/Webpages/restaurant/Glicinia.html','Diff.Projects/Webpages/restaurant/badge.jpg','Websites'],
+ ['Maison Élan','Hair salon','Diff.Projects/Webpages/Salon/','','Websites']
+].map(([name,note,u,i,group])=>({name,note,url:BASE+u,icon:i&&BASE+i,group}));
+const $=id=>document.getElementById(id);
+let items=START, editing=false, cur=-1;
+try{const s=JSON.parse(localStorage.getItem(KEY)); if(Array.isArray(s)) items=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){} draw()};
+function el(tag,cls,text){const e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e}
+const same=u=>{try{const x=new URL(u);return (x.origin+x.pathname).replace(/index\.html$/,'').replace(/\/$/,'').toLowerCase()}catch(e){return u}};
+
+function icon(it){
+  const letter=()=>{const d=el('div','ic',[...it.name][0]||'?'); d.setAttribute('aria-hidden','true');
+    let h=0; for(const c of it.name) h=(h*31+c.codePointAt(0))%360; d.style.background=`hsl(${h} 45% 36%)`; return d};
+  if(!it.icon) return letter();
+  const i=el('img','ic'); i.alt=''; i.src=it.icon; i.onerror=()=>i.replaceWith(letter()); return i;
+}
+function text(a,b){const t=el('div','t'); t.append(el('b','',a)); if(b)t.append(el('span','',b)); return t}
+
+function draw(){
+  const q=$('q').value.trim().toLowerCase(), out=$('out'); out.replaceChildren();
+  $('edit').textContent=editing?'Done':'Edit';
+  for(const g of ['Apps','Websites']){
+    const all=items.filter(i=>i.group===g), show=all.filter(i=>!q||(i.name+' '+(i.note||'')).toLowerCase().includes(q));
+    if(!show.length) continue;
+    out.append(el('h2','',g)); const list=el('div','list'); out.append(list);
+    for(const it of show){
+      if(!editing){const a=el('a','row'); a.href=it.url; a.append(icon(it),text(it.name,it.note),el('span','go','›')); a.lastChild.setAttribute('aria-hidden','true'); list.append(a); continue}
+      const r=el('div','row'), k=all.indexOf(it);
+      const b=el('button','t'); b.append(...text(it.name,'Tap to change').childNodes); b.onclick=()=>openForm(items.indexOf(it));
+      r.append(icon(it),b);
+      for(const [d,s,n] of [[-1,'↑','up'],[1,'↓','down']]){
+        const m=el('button','sq',s); m.setAttribute('aria-label',`Move ${it.name} ${n}`); m.disabled=!!q||!all[k+d];
+        m.onclick=()=>{const x=items.indexOf(it),y=items.indexOf(all[k+d]); [items[x],items[y]]=[items[y],items[x]]; save()}; r.append(m)}
+      list.append(r);
+    }
+  }
+  if(!out.children.length) out.append(el('p','msg',q?'No page matches that search.':'No pages yet. Tap Add to find yours on GitHub.'));
+}
+
+function openForm(i){
+  cur=i; const it=items[i]||{group:'Apps'};
+  $('ft').textContent=i<0?'Add page':'Change page'; $('scanBox').hidden=i>=0; $('del').hidden=i<0; $('fm').hidden=true;
+  $('fu').value=it.url||''; $('fn').value=it.name||''; $('fd').value=it.note||''; $('fg').value=it.group; $('form').showModal();
+}
+// Reads a page's own title and icon. Works for pages on the same github.io address.
+async function info(url){
+  try{
+    const r=await fetch(url); if(!r.ok) return {};
+    const d=new DOMParser().parseFromString(await r.text(),'text/html');
+    const l=d.querySelector('link[rel="apple-touch-icon"]')||d.querySelector('link[rel~="icon"]'), h=l&&l.getAttribute('href');
+    return {name:d.title.trim(),icon:h&&!h.startsWith('data:')?new URL(h,r.url).href:''};
+  }catch(e){return {}}
+}
+$('save').onclick=async()=>{
+  const fail=m=>{$('fm').textContent=m;$('fm').hidden=false};
+  let u=$('fu').value.trim(); if(u&&!/^[a-z]+:/i.test(u)) u='https://'+u;
+  try{const x=new URL(u); if(!/^https?:$/.test(x.protocol)) throw 0; u=x.href}catch(e){return fail('Enter the full link of the page.')}
+  if(items.some((x,i)=>i!==cur&&same(x.url)===same(u))) return fail('This page is already in your list.');
+  $('save').disabled=true;
+  const old=items[cur], moved=!old||old.url!==u, m=moved?await info(u):{};
+  const it={name:$('fn').value.trim()||m.name||new URL(u).pathname.split('/').filter(Boolean).pop()||new URL(u).host,note:$('fd').value.trim(),url:u,icon:moved?m.icon||'':old.icon,group:$('fg').value};
+  $('save').disabled=false;
+  if(old) items[cur]=it; else items.push(it);
+  save(); $('form').close();
+};
+$('del').onclick=()=>{ if(confirm(`Remove ${items[cur].name} from this list? The page stays on GitHub.`)){items.splice(cur,1);save();$('form').close()} };
+
+async function api(p){const r=await fetch('https://api.github.com/'+p); if(!r.ok) throw r.status; return r.json()}
+$('scan').onclick=async()=>{
+  $('form').close(); const o=$('fo'); o.replaceChildren(el('p','msg','Looking through your repositories…')); $('found').showModal();
+  try{
+    const repos=(await api(`users/${USER}/repos?per_page=100&sort=pushed`)).filter(r=>r.has_pages);
+    const res=await Promise.allSettled(repos.map(async r=>{
+      const t=await api(`repos/${r.full_name}/git/trees/${encodeURIComponent(r.default_branch)}?recursive=1`);
+      const root=r.name.toLowerCase()===USER.toLowerCase()+'.github.io'?BASE:BASE+r.name+'/';
+      return t.tree.filter(f=>f.type==='blob'&&/\.html$/i.test(f.path)&&!/(^|\/)(node_modules|launcher)\//.test(f.path))
+        .map(f=>({path:r.name+'/'+f.path,url:root+f.path.split('/').map(encodeURIComponent).join('/').replace(/(^|\/)index\.html$/,'$1')}));
+    }));
+    const bad=res.filter(x=>x.status==='rejected').length;
+    const list=res.flatMap(x=>x.value||[]).filter(f=>!items.some(i=>same(i.url)===same(f.url)));
+    o.replaceChildren();
+    if(bad) o.append(el('p','msg',`${bad} of ${repos.length} repositories could not be read. Try again later.`));
+    if(!list.length){ if(!bad) o.append(el('p','msg','Everything on GitHub is already in your list.')); return }
+    const box=el('div','list'); o.append(box);
+    for(const f of list){
+      const parts=f.path.split('/'), file=parts.pop();
+      const r=el('div','row'), b=el('button','txt','Add'); r.append(text(file==='index.html'?parts.at(-1):file,f.path),b); box.append(r);
+      b.onclick=async()=>{b.disabled=true; const m=await info(f.url);
+        items.push({name:m.name||(file==='index.html'?parts.at(-1):file.replace(/\.html$/i,'')),note:'',url:f.url,icon:m.icon||'',group:/webpages\//i.test(f.path)?'Websites':'Apps'}); save(); b.textContent='Added'};
+    }
+  }catch(e){ o.replaceChildren(el('p','msg',e===403||e===429?'GitHub allows a limited number of searches per hour. Try again later.':'Could not reach GitHub. Check your connection and try again.')) }
+};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('add').onclick=()=>openForm(-1); $('edit').onclick=()=>{editing=!editing;draw()}; $('q').oninput=draw;
+draw();
+if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
