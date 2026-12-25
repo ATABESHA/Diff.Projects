@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bar La Patata</title>
+<link rel="apple-touch-icon" href="icon-180.png" />
+<meta name="theme-color" content="#f4efe4" />
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Cormorant+Garamond:ital,wght@1,600&family=Oswald:wght@700&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #f4efe4; color: #1b1b1b; font: 400 16px/1.6 'Work Sans', sans-serif; padding: 48px 20px; }
+  h1 { margin: 0 0 6px; font: 400 clamp(2rem, 5vw, 3rem)/1.1 'Alfa Slab One', serif; color: #c0262d; text-align: center; }
+  p.sub { text-align: center; margin: 0 0 40px; color: #555; }
+  .grid { display: grid; gap: 22px; max-width: 1100px; margin: 0 auto; }
+  @media (min-width: 860px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  a.card { display: flex; flex-direction: column; justify-content: flex-end; min-height: 300px; padding: 26px; border-radius: 18px; text-decoration: none; transition: transform .25s, box-shadow .25s; }
+  a.card:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -18px rgba(0,0,0,.5); }
+  .card small { letter-spacing: .2em; text-transform: uppercase; font-size: 11px; font-weight: 600; opacity: .8; }
+  .c1 { background: radial-gradient(80% 80% at 80% 20%, rgba(240,122,50,.5), transparent 60%), #141210; color: #efe9dc; }
+  .c1 b { font: 700 40px/1 Oswald, sans-serif; text-transform: uppercase; color: #f07a32; }
+  .c2 { background: radial-gradient(70% 70% at 70% 30%, #2e4d3d, #1e3329); color: #f4f0e6; border-radius: 120px 120px 18px 18px; }
+  .c2 b { font: italic 600 44px/1 'Cormorant Garamond', serif; color: #b9c6ab; }
+  .c3 { background: #c0262d; color: #fff4df; border: 4px solid #1b1b1b; box-shadow: 8px 8px 0 #1b1b1b; }
+  .c3 b { font: 400 40px/1 'Alfa Slab One', serif; color: #f5c431; }
+  .card span { margin-top: 10px; }
+</style>
+</head>
+<body>
+  <h1>Bar La Patata</h1>
+  <p class="sub">Tres propuestas de diseño · Elige una para verla</p>
+  <div class="grid">
+    <a class="card c1" href="1-pizarra.html"><small>Diseño 1</small><b>Pizarra</b><span>Oscuro y cálido: brasas, letra de tiza y la carta en una pizarra de madera.</span></a>
+    <a class="card c2" href="2-huerta.html"><small>Diseño 2</small><b>Huerta</b><span>Verde, sereno y elegante: arcos, curvas suaves y tipografía clásica.</span></a>
+    <a class="card c3" href="3-rotulo.html"><small>Diseño 3</small><b>Rótulo</b><span>Retro y atrevido: el rótulo rojo del bar, letras en 3D y papel rasgado.</span></a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bar La Patata | Bar de tapas en Cornellà desde 1955</title>
+<link rel="apple-touch-icon" href="icon-180.png" />
+<meta name="description" content="Un bar de tapas familiar de toda la vida en Cornellà. Tres generaciones, nuestras famosas patatas al horno con salsa especial y mucho sabor a barrio." />
+<meta name="theme-color" content="#1E3329" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231E3329'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='26' fill='%23F4F0E6'%3ELP%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shared/base.css" />
+<style>
+  :root {
+    --forest: #1e3329; --forest2: #274234; --deep: #15241d; --sage: #b9c6ab; --mist: #e6ebdf; --cream: #f4f0e6;
+    --clay: #c47a55; --ink: #1d2721; --muted: rgba(29,39,33,.68);
+  }
+  body { background: var(--cream); color: var(--ink); font: 300 17px/1.75 Jost, system-ui, sans-serif; }
+  .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .wrap { padding: 0 44px; } }
+  h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; line-height: 1; margin: 0; letter-spacing: -.01em; }
+  em, .it { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500; }
+  .num { display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; font-weight: 500; color: var(--clay); }
+  .num b { font: italic 600 22px 'Cormorant Garamond'; letter-spacing: 0; color: inherit; }
+  .num::after { content: ''; width: 40px; height: 1px; background: currentColor; opacity: .6; }
+  .pill { display: inline-flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 26px; border-radius: 999px; border: 1px solid currentColor; font: 400 13px Jost; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; cursor: pointer; background: transparent; transition: background .3s, color .3s, transform .3s; }
+  .pill .arr { display: grid; place-items: center; width: 30px; height: 30px; margin-right: -14px; border-radius: 50%; background: currentColor; transition: transform .3s; }
+  .pill .arr svg { stroke: var(--cream); }
+  .pill:hover .arr { transform: translateX(4px); }
+  .pill-solid { background: var(--forest); border-color: var(--forest); color: var(--cream); }
+  .pill-solid .arr { background: var(--cream); } .pill-solid .arr svg { stroke: var(--forest); }
+  .pill-solid:hover { background: var(--deep); }
+  .pill-cream { background: var(--cream); border-color: var(--cream); color: var(--forest); }
+  .pill-cream .arr { background: var(--forest); }
+  .pill-ghost-light { color: var(--cream); border-color: rgba(244,240,230,.45); }
+  .pill-ghost-light:hover { background: var(--cream); color: var(--forest); }
+  .sec { padding: 100px 0; position: relative; }
+  @media (min-width: 1024px) { .sec { padding: 150px 0; } }
+
+  /* Header */
+  .hdr { position: fixed; inset: 0 0 auto; z-index: 100; padding: 20px 0; color: var(--cream); transition: background .4s, padding .4s; }
+  .is-scrolled .hdr, .nav-open .hdr { background: rgba(30,51,41,.97); padding: 10px 0; }
+  .hdr .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .logo { text-decoration: none; display: flex; flex-direction: column; line-height: 1; }
+  .logo b { font: italic 600 30px 'Cormorant Garamond'; }
+  .logo small { margin-top: 4px; font-size: 9px; letter-spacing: .34em; text-transform: uppercase; opacity: .75; }
+  .nav { display: none; gap: 34px; }
+  .nav a { text-decoration: none; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; opacity: .8; transition: opacity .2s; }
+  .nav a:hover { opacity: 1; }
+  .hdr-right { display: flex; align-items: center; gap: 10px; }
+  .hdr-cta { display: none; min-height: 44px; color: var(--cream); border-color: rgba(244,240,230,.5); }
+  .hdr-cta:hover { background: var(--cream); color: var(--forest); }
+  .burger { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(244,240,230,.4); background: none; color: inherit; cursor: pointer; }
+  @media (min-width: 1080px) { .nav { display: flex; } .hdr-cta { display: inline-flex; } .burger { display: none; } }
+  .lang-btn { color: var(--cream); border: 1px solid rgba(244,240,230,.4); border-radius: 999px; padding: 0 14px; }
+  .lang-list { background: var(--cream); color: var(--ink); border-radius: 18px; box-shadow: 0 24px 50px rgba(21,36,29,.25); }
+  .lang-opt { border-radius: 12px; }
+  .lang-opt:hover, .lang-opt:focus { background: var(--mist); }
+  .lang-opt[aria-selected="true"] { color: var(--forest); font-weight: 500; }
+  .mnav { position: fixed; inset: 64px 0 0; z-index: 99; background: var(--forest); color: var(--cream); padding: 30px 24px 40px; display: flex; flex-direction: column; opacity: 0; visibility: hidden; transition: opacity .4s, visibility .4s; overflow-y: auto; }
+  .nav-open .mnav { opacity: 1; visibility: visible; } .nav-open { overflow: hidden; }
+  .mnav a.ml { padding: 14px 0; border-bottom: 1px solid rgba(244,240,230,.14); text-decoration: none; font: italic 500 40px/1.1 'Cormorant Garamond'; display: flex; justify-content: space-between; align-items: baseline; }
+  .mnav a.ml small { font: 400 12px Jost; letter-spacing: .2em; color: var(--sage); }
+  .mlangs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 30px 0 18px; }
+  .mlangs button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border-radius: 999px; background: none; border: 1px solid rgba(244,240,230,.3); color: var(--cream); font: 400 14px Jost; cursor: pointer; }
+  .mlangs button[aria-pressed="true"] { background: var(--cream); color: var(--forest); }
+  @media (min-width: 1080px) { .mnav { display: none; } }
+
+  /* Hero */
+  .hero { background: radial-gradient(60% 70% at 70% 45%, #2e4d3d 0%, var(--forest) 55%, var(--deep) 100%); color: var(--cream); padding: 140px 0 0; overflow: hidden; }
+  .hero-grid { display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 960px) { .hero-grid { grid-template-columns: 1fr 1fr; gap: 30px; min-height: calc(100svh - 240px); } }
+  .hero .num { color: var(--sage); }
+  .hero h1 { font-size: clamp(3.4rem, 7.6vw, 7rem); margin: 26px 0 0; }
+  .hero h1 em { display: block; color: var(--sage); }
+  .hero .lead { max-width: 28rem; margin: 28px 0 36px; color: rgba(244,240,230,.78); font-size: 18px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .plate-wrap { position: relative; width: min(100%, 600px); aspect-ratio: 1; margin: 0 auto; }
+  .plate { position: absolute; inset: 8%; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 16px #f6f2ea, 0 0 0 17px rgba(0,0,0,.06), 0 60px 90px -20px rgba(0,0,0,.6); }
+  .plate img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }
+  .ring { position: absolute; inset: 0; animation: spin 50s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .leaf { position: absolute; color: #7f9a6c; }
+  .hero-note { position: absolute; left: -4%; bottom: 10%; font: italic 500 26px 'Cormorant Garamond'; color: var(--cream); background: rgba(21,36,29,.7); padding: 8px 18px; border-radius: 999px; backdrop-filter: blur(4px); }
+  .chips { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 70px; border-top: 1px solid rgba(244,240,230,.15); }
+  .chip { padding: 26px 10px 30px 0; display: flex; gap: 14px; align-items: center; }
+  .chip + .chip { padding-left: 22px; border-left: 1px solid rgba(244,240,230,.15); }
+  .chip b { font: italic 600 40px/1 'Cormorant Garamond'; color: var(--sage); }
+  .chip span { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: rgba(244,240,230,.7); line-height: 1.4; }
+  @media (max-width: 700px) { .chips { grid-template-columns: 1fr; } .chip + .chip { padding-left: 0; border-left: 0; border-top: 1px solid rgba(244,240,230,.15); } .chip { padding: 16px 0; } .hero-note { left: 0; font-size: 21px; } }
+  .wave { display: block; width: 100%; height: 90px; margin-top: -1px; }
+
+  /* Signature */
+  .sig-grid { display: grid; gap: 60px; align-items: center; }
+  @media (min-width: 960px) { .sig-grid { grid-template-columns: 1fr 1fr; gap: 100px; } }
+  .blob { position: relative; padding: 34px; border-radius: 46% 54% 42% 58% / 52% 40% 60% 48%; background: var(--sage); }
+  .arch { position: relative; aspect-ratio: 4/5; border-radius: 999px 999px 26px 26px; overflow: hidden; }
+  .arch img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s; }
+  .arch:hover img { transform: scale(1.05); }
+  .price-tag { position: absolute; right: -8px; top: 18%; width: 132px; height: 132px; border-radius: 50%; background: var(--forest); color: var(--cream); display: grid; place-items: center; text-align: center; box-shadow: 0 20px 40px rgba(21,36,29,.35); }
+  .price-tag b { display: block; font: italic 600 38px/1 'Cormorant Garamond'; }
+  .price-tag span { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--sage); }
+  .sig h2 { font-size: clamp(2.8rem, 5.4vw, 4.8rem); margin: 22px 0 28px; }
+  .sig h2 em { display: block; color: var(--clay); }
+  .sig p { color: var(--muted); max-width: 32rem; }
+  .sig blockquote { margin: 28px 0 34px; padding-left: 22px; border-left: 2px solid var(--clay); font: italic 500 26px/1.3 'Cormorant Garamond'; color: var(--forest); }
+  .seal { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 34px; padding: 10px 20px 10px 10px; border-radius: 999px; background: var(--mist); }
+  .seal i { width: 42px; height: 42px; border-radius: 50%; background: var(--clay); display: grid; place-items: center; color: var(--cream); font-style: normal; }
+  .seal b { display: block; font: italic 600 20px/1 'Cormorant Garamond'; color: var(--forest); }
+  .seal small { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+
+  /* Story */
+  .story { background: var(--mist); border-radius: 60px 60px 0 0; }
+  @media (min-width: 768px) { .story { border-radius: 120px 120px 0 0; } }
+  .story-head { display: grid; gap: 30px; align-items: end; margin-bottom: 70px; }
+  @media (min-width: 960px) { .story-head { grid-template-columns: 1fr 1fr; gap: 80px; } }
+  .story h2 { font-size: clamp(2.8rem, 6vw, 5.4rem); margin-top: 22px; }
+  .story h2 em { color: var(--clay); }
+  .story-body { display: grid; gap: 50px; }
+  @media (min-width: 960px) { .story-body { grid-template-columns: 1.1fr 1fr; gap: 90px; align-items: start; } }
+  .arches { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; align-items: end; }
+  .arches .arch img { filter: sepia(.5) saturate(.75) contrast(1.02); }
+  .arches .arch:nth-child(2) { aspect-ratio: 3/4; margin-bottom: 40px; }
+  .arches figcaption { margin-top: 10px; font: italic 500 18px 'Cormorant Garamond'; color: var(--muted); text-align: center; }
+  .story p { color: var(--muted); }
+  .story p.first::first-letter { float: left; font: italic 600 5.2rem/.8 'Cormorant Garamond'; color: var(--forest); margin: 6px 12px 0 0; }
+  .tl { display: grid; gap: 0; margin-top: 50px; border-top: 1px solid rgba(29,39,33,.15); }
+  @media (min-width: 640px) { .tl { grid-template-columns: repeat(3, 1fr); } }
+  .tl div { padding: 24px 18px 0 0; }
+  .tl i { display: block; font: italic 600 18px 'Cormorant Garamond'; color: var(--clay); }
+  .tl b { display: block; font: 500 30px/1.1 'Cormorant Garamond'; color: var(--forest); margin: 6px 0; }
+  .tl span { font-size: 15px; color: var(--muted); }
+
+  /* Barrio */
+  .barrio { background: var(--mist); padding-top: 0; }
+  .panel { position: relative; min-height: 640px; border-radius: 40px; overflow: hidden; display: flex; align-items: flex-end; }
+  .panel > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .panel::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(21,36,29,.75), rgba(21,36,29,.1) 70%); }
+  .panel-card { position: relative; max-width: 560px; margin: 24px; padding: 40px 34px; border-radius: 30px; background: rgba(244,240,230,.94); }
+  @media (min-width: 768px) { .panel-card { margin: 60px; padding: 50px 48px; } }
+  .panel-card h2 { font-size: clamp(2.4rem, 4.6vw, 3.8rem); margin: 18px 0 20px; }
+  .panel-card h2 em { display: block; color: var(--clay); }
+  .panel-card p { color: var(--muted); margin: 0 0 12px; }
+  .panel-note { position: absolute; right: 40px; top: 40px; font: italic 600 36px 'Cormorant Garamond'; color: var(--cream); transform: rotate(-6deg); }
+  .mini { position: absolute; right: 40px; bottom: 40px; width: 200px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 8px solid var(--cream); display: none; }
+  .mini img { width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 1000px) { .mini { display: block; } }
+
+  /* Menu */
+  .menu { background: var(--forest); color: var(--cream); overflow: hidden; }
+  .menu-head { display: grid; gap: 30px; margin-bottom: 50px; align-items: end; }
+  @media (min-width: 960px) { .menu-head { grid-template-columns: 1.2fr 1fr; } }
+  .menu .num { color: var(--sage); }
+  .menu h2 { font-size: clamp(2.6rem, 5vw, 4.4rem); margin-top: 22px; }
+  .menu-head p { color: rgba(244,240,230,.75); }
+  .tabs { display: inline-flex; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(244,240,230,.08); margin-bottom: 36px; }
+  .tab { min-height: 44px; padding: 0 24px; border-radius: 999px; border: 0; background: transparent; color: rgba(244,240,230,.75); font: 400 13px Jost; letter-spacing: .18em; text-transform: uppercase; cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--cream); color: var(--forest); }
+  .menu-card { display: grid; gap: 30px; background: var(--cream); color: var(--ink); border-radius: 36px; padding: 34px 22px; }
+  @media (min-width: 900px) { .menu-card { grid-template-columns: 340px 1fr; padding: 50px; gap: 60px; } }
+  .feat { border-radius: 26px; overflow: hidden; background: var(--mist); }
+  .feat .arch { border-radius: 26px 26px 0 0; aspect-ratio: 5/4; }
+  .feat div { padding: 24px 26px 30px; }
+  .feat small { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--clay); }
+  .feat h3 { font: italic 600 34px/1.05 'Cormorant Garamond'; margin: 8px 0; color: var(--forest); }
+  .feat p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+  .feat .pr { font: italic 600 30px 'Cormorant Garamond'; color: var(--clay); }
+  .list-head { display: flex; align-items: baseline; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid rgba(29,39,33,.2); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+  .list-head h3 { flex: 1; font: italic 600 30px 'Cormorant Garamond'; letter-spacing: 0; text-transform: none; color: var(--forest); }
+  .list-head span { width: 4.4em; text-align: right; }
+  .menu-card ul { list-style: none; margin: 0; padding: 0; }
+  .menu-card .mi { padding: 11px 0; border-bottom: 1px solid rgba(29,39,33,.08); font-size: 16px; }
+  .menu-card .mi-d { opacity: .18; }
+  .menu-card .mi-p, .menu-card .mi-p2 { width: 4.4em; font: 600 19px 'Cormorant Garamond'; }
+  .menu-card .mi-p2 { color: var(--muted); }
+  .menu-card .mi.is-star .mi-n { font-weight: 500; color: var(--clay); }
+
+  .menu-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 28px; }
+  .menu-foot small { color: var(--muted); font-size: 14px; }
+  .drink-cols { display: grid; gap: 34px; }
+  @media (min-width: 900px) { .drink-cols { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
+  .drink-cols h3 { font: italic 600 26px 'Cormorant Garamond'; color: var(--forest); padding-bottom: 10px; border-bottom: 1px solid rgba(29,39,33,.2); }
+  .drink-cols .mi-p { width: auto; }
+  [role="tabpanel"][hidden] { display: none; }
+
+  /* Gallery */
+  .gal-head { text-align: center; max-width: 700px; margin: 0 auto 60px; }
+  .gal-head .num { justify-content: center; }
+  .gal-head h2 { font-size: clamp(2.6rem, 5vw, 4.4rem); margin-top: 22px; }
+  .gal-head h2 em { color: var(--clay); }
+  .gal { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .gal figure { margin: 0; }
+  .gal .ph { overflow: hidden; border-radius: 24px; height: 220px; }
+  .gal img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+  .gal figure:hover img { transform: scale(1.07); }
+  .gal figcaption { margin-top: 10px; font: italic 500 19px 'Cormorant Garamond'; color: var(--muted); }
+  .gal .w { grid-column: span 2; } .gal .w .ph { height: 260px; }
+  .gal .r .ph { border-radius: 999px 999px 24px 24px; }
+  .gal .c .ph { border-radius: 50%; aspect-ratio: 1; height: auto; }
+  @media (min-width: 900px) {
+    .gal { grid-template-columns: repeat(4, 1fr); gap: 24px; align-items: start; }
+    .gal .ph { height: 320px; } .gal .w .ph { height: 420px; }
+    .gal figure:nth-child(2) { margin-top: 80px; } .gal figure:nth-child(4) { margin-top: 40px; }
+    .gal figure:nth-child(6) { margin-top: -60px; }
+  }
+
+  /* Hours */
+  .hours { background: var(--mist); }
+  .hours-grid { display: grid; gap: 50px; align-items: center; }
+  @media (min-width: 960px) { .hours-grid { grid-template-columns: 1fr 1fr; gap: 90px; } }
+  .hours h2 { font-size: clamp(2.6rem, 5.2vw, 4.6rem); margin-top: 22px; }
+  .hours h2 em { display: block; color: var(--clay); }
+  .hours p { color: var(--muted); }
+  .hcard { background: var(--cream); border-radius: 260px 260px 30px 30px; padding: 90px 26px 34px; box-shadow: 0 30px 60px -30px rgba(21,36,29,.35); text-align: center; }
+  @media (min-width: 640px) { .hcard { padding: 110px 54px 44px; } }
+  .hcard .t { font: italic 600 34px 'Cormorant Garamond'; color: var(--forest); }
+  .hcard .orn { color: var(--clay); letter-spacing: .4em; margin: 6px 0 22px; }
+  .hcard ul { list-style: none; margin: 0; padding: 0; text-align: left; }
+  .hr { padding: 12px 0; border-bottom: 1px solid rgba(29,39,33,.08); }
+  .hr-d { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; font-weight: 500; }
+  .hr-dots { opacity: .18; }
+  .hr-t { font: 600 19px/1.3 'Cormorant Garamond'; }
+  .hr.is-closed .hr-t { color: var(--clay); font-style: italic; }
+  .hr.is-today { background: var(--mist); margin: 0 -14px; padding-left: 14px; padding-right: 14px; border-radius: 12px; }
+  .hr-today { background: var(--forest); color: var(--cream); border-radius: 999px; }
+  .hcard .ex { margin-top: 18px; font: italic 500 18px 'Cormorant Garamond'; color: var(--muted); }
+
+  /* Contact */
+  .contact-grid { display: grid; gap: 50px; align-items: center; }
+  @media (min-width: 960px) { .contact-grid { grid-template-columns: 1fr 1.15fr; gap: 80px; } }
+  .contact h2 { font-size: clamp(2.6rem, 5vw, 4.4rem); margin: 22px 0 20px; }
+  .contact h2 em { display: block; color: var(--clay); }
+  .contact p { color: var(--muted); }
+  .info { list-style: none; padding: 0; margin: 30px 0 34px; display: grid; gap: 14px; }
+  .info li { display: flex; gap: 16px; align-items: center; padding: 16px 20px; border-radius: 20px; background: var(--mist); }
+  .info i { width: 44px; height: 44px; border-radius: 50%; background: var(--forest); display: grid; place-items: center; color: var(--cream); flex-shrink: 0; font-style: normal; }
+  .info small { display: block; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  .info a, .info span { text-decoration: none; font-size: 17px; }
+  .mapblob { position: relative; aspect-ratio: 1; max-height: 620px; width: 100%; border-radius: 48% 52% 44% 56% / 50% 46% 54% 50%; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(21,36,29,.45); }
+  .mapblob iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: saturate(.55) sepia(.15) hue-rotate(40deg); }
+  .book { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 80px; padding: 18px 18px 18px 34px; border-radius: 999px; background: var(--forest); color: var(--cream); }
+  .contact .book p { margin: 0; font: italic 500 24px 'Cormorant Garamond'; color: var(--cream); }
+  @media (max-width: 640px) { .book { border-radius: 30px; padding: 24px; } }
+
+  /* Footer */
+  .ftr { background: var(--deep); color: var(--cream); padding: 90px 0 30px; border-radius: 60px 60px 0 0; }
+  .ftr-big { font: 500 clamp(2.4rem, 5vw, 4.4rem)/1.05 'Cormorant Garamond'; margin: 0; }
+  .ftr-big em { display: block; color: var(--sage); }
+  .ftr-grid { display: grid; gap: 40px; margin-top: 60px; padding-top: 40px; border-top: 1px solid rgba(244,240,230,.12); }
+  @media (min-width: 860px) { .ftr-grid { grid-template-columns: 1.4fr 1fr 1.2fr; } }
+  .ftr h4 { margin: 0 0 14px; font: 400 11px Jost; letter-spacing: .26em; text-transform: uppercase; color: var(--sage); }
+  .ftr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; color: rgba(244,240,230,.8); }
+  .ftr a { text-decoration: none; } .ftr a:hover { color: var(--sage); }
+  .ftr-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 50px; font-size: 13px; color: rgba(244,240,230,.55); }
+  .ftr .lang-btn { color: var(--cream); }
+  .logo small { white-space: nowrap; }
+  @media (max-width: 959px) { .plate-wrap { order: -1; width: 86%; } .hero { padding-top: 110px; } }
+  @media (max-width: 600px) {
+    .logo b { font-size: 26px; } .logo small { font-size: 8px; letter-spacing: .26em; }
+    .menu-card .mi { font-size: 15px; }
+    .menu-card .mi-p, .menu-card .mi-p2, .list-head span { width: 3.5em; font-size: 17px; }
+    .list-head span { font-size: 10px; }
+  }
+  .skip { background: var(--cream); color: var(--forest); border-radius: 999px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
+
+<header class="hdr">
+  <div class="wrap">
+    <a href="#inicio" class="logo"><b>La Patata</b><small data-i18n="tag">Bar · Tapas · Desde 1955</small></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#historia" data-i18n="nav.story">Nuestra historia</a>
+      <a href="#carta" data-i18n="nav.menu">La carta</a>
+      <a href="#galeria" data-i18n="nav.gallery">Galería</a>
+      <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+    </nav>
+    <div class="hdr-right">
+      <div data-lang-select></div>
+      <a href="#contacto" class="pill hdr-cta" data-i18n="nav.cta">Ven a visitarnos</a>
+      <button class="burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="mnav" aria-label="Abrir menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="mnav" id="mnav">
+  <a class="ml" href="#inicio" data-nav-close><span data-i18n="nav.home">Inicio</span><small>01</small></a>
+  <a class="ml" href="#historia" data-nav-close><span data-i18n="nav.story">Nuestra historia</span><small>02</small></a>
+  <a class="ml" href="#carta" data-nav-close><span data-i18n="nav.menu">La carta</span><small>03</small></a>
+  <a class="ml" href="#galeria" data-nav-close><span data-i18n="nav.gallery">Galería</span><small>04</small></a>
+  <a class="ml" href="#contacto" data-nav-close><span data-i18n="nav.contact">Contacto</span><small>05</small></a>
+  <div class="mlangs">
+    <button type="button" data-lang-btn="es"><span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg></span>Español</button>
+    <button type="button" data-lang-btn="ca"><span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#FCDD09"/><rect y="2.22" width="30" height="2.22" fill="#DA121A"/><rect y="6.67" width="30" height="2.22" fill="#DA121A"/><rect y="11.11" width="30" height="2.22" fill="#DA121A"/><rect y="15.56" width="30" height="2.22" fill="#DA121A"/></svg></span>Català</button>
+    <button type="button" data-lang-btn="en"><span class="flag"><svg viewBox="0 0 60 30" preserveAspectRatio="none"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></span>English</button>
+  </div>
+  <a href="#contacto" class="pill pill-cream" data-nav-close><span data-i18n="nav.cta">Ven a visitarnos</span><span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+</div>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div data-reveal>
+          <p class="num"><b>✦</b><span data-i18n="hero.kicker">Bar de barrio en Cornellà</span></p>
+          <h1><span data-i18n="hero.t1">De toda la vida.</span><em data-i18n="hero.t2">Y para toda la vida.</em></h1>
+          <p class="lead" data-i18n="hero.text"></p>
+          <div class="ctas">
+            <a href="#especialidad" class="pill pill-cream"><span data-i18n="hero.primary">Descubre nuestras patatas</span><span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            <a href="#contacto" class="pill pill-ghost-light" data-i18n="hero.secondary">Ven a conocernos</a>
+          </div>
+        </div>
+        <div class="plate-wrap" data-reveal style="--d:150ms">
+          <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="rp" d="M100,100 m-94,0 a94,94 0 1,1 188,0 a94,94 0 1,1 -188,0"/></defs><text fill="#b9c6ab" font-family="Jost" font-size="7.4" letter-spacing="4.6"><textPath href="#rp">BAR LA PATATA · CORNELLÀ · DESDE 1955 · TRES GENERACIONES · DE TODA LA VIDA ·</textPath></text></svg>
+          <div class="plate"><img src="https://images.unsplash.com/photo-1633959639799-6d3f66e05710?w=1200&q=75&auto=format&fit=crop" alt="Plato de patatas al horno" fetchpriority="high" /></div>
+          <svg class="leaf" style="left:2%;top:12%;width:70px;transform:rotate(-30deg)" viewBox="0 0 60 30" aria-hidden="true"><path d="M2 15C14 2 40 0 58 15 40 30 14 28 2 15z" fill="currentColor"/><path d="M4 15h50" stroke="#1e3329" stroke-width=".8"/></svg>
+          <svg class="leaf" style="right:0;bottom:16%;width:56px;transform:rotate(40deg)" viewBox="0 0 60 30" aria-hidden="true"><path d="M2 15C14 2 40 0 58 15 40 30 14 28 2 15z" fill="currentColor"/><path d="M4 15h50" stroke="#1e3329" stroke-width=".8"/></svg>
+          <p class="hero-note" data-i18n="hero.note">¡recién salidas del horno!</p>
+        </div>
+      </div>
+      <div class="chips">
+        <div class="chip"><b>1955</b><span data-i18n="stats.years">Abriendo puertas</span></div>
+        <div class="chip"><b>III</b><span data-i18n="stats.gens">Generaciones</span></div>
+        <div class="chip"><b>4,5★</b><span data-i18n="stats.reviews">Más de 5.700 reseñas</span></div>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c240 50 480 50 720 20S1200 0 1440 40v50H0z" fill="#f4f0e6"/></svg>
+  </section>
+
+  <!-- 01 SIGNATURE -->
+  <section class="sig sec" id="especialidad">
+    <div class="wrap sig-grid">
+      <div class="blob" data-reveal>
+        <figure class="arch" style="margin:0"><img loading="lazy" src="https://images.unsplash.com/photo-1645673197548-9adfa2ea55dc?w=1000&q=72&auto=format&fit=crop" alt="Patatas al horno de la casa" /></figure>
+        <div class="price-tag"><div><b data-bar="potatoPrice">1,30€</b><span data-i18n="sig.unit">la unidad</span></div></div>
+      </div>
+      <div data-reveal style="--d:120ms">
+        <p class="num"><b>01</b><span data-i18n="sig.label">La especialidad de la casa</span></p>
+        <h2><span data-i18n="sig.t1">Hay patatas.</span><em data-i18n="sig.t2">Y luego están nuestras patatas.</em></h2>
+        <p data-i18n="sig.p1"></p>
+        <blockquote data-i18n="sig.p2"></blockquote>
+        <div class="seal"><i>✦</i><div><b data-i18n="sig.seal">La salsa de siempre</b><small data-i18n="sig.sealSub">Receta de la casa</small></div></div><br />
+        <a href="#contacto" class="pill pill-solid"><span data-i18n="sig.cta">Ven a probarlas</span><span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 STORY -->
+  <section class="story sec" id="historia">
+    <div class="wrap">
+      <div class="story-head" data-reveal>
+        <div><p class="num"><b>02</b><span data-i18n="story.label">Nuestra historia</span></p><h2><span data-i18n="story.t1">Desde 1955,</span> <em data-i18n="story.t2">la misma esencia.</em></h2></div>
+        <p class="first" data-i18n="story.p1"></p>
+      </div>
+      <div class="story-body">
+        <div class="arches" data-reveal>
+          <figure style="margin:0"><div class="arch"><img loading="lazy" src="https://images.unsplash.com/photo-1788032008128-23291ef60c78?w=800&q=70&auto=format&fit=crop" alt="" /></div><figcaption data-i18n="story.archive">Foto de archivo</figcaption></figure>
+          <figure style="margin:0"><div class="arch"><img loading="lazy" src="https://images.unsplash.com/photo-1794240280381-b18e2ba517cc?w=700&q=70&auto=format&fit=crop" alt="" /></div><figcaption>c. 1955</figcaption></figure>
+        </div>
+        <div data-reveal style="--d:120ms">
+          <p data-i18n="story.p2"></p><p data-i18n="story.p3"></p>
+          <div class="tl">
+            <div><i>I</i><b data-i18n="story.y1">1955</b><span data-i18n="story.y1t"></span></div>
+            <div><i>II</i><b data-i18n="story.y2"></b><span data-i18n="story.y2t"></span></div>
+            <div><i>III</i><b data-i18n="story.y3"></b><span data-i18n="story.y3t"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 BARRIO -->
+  <section class="barrio sec">
+    <div class="wrap">
+      <div class="panel" data-reveal>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1788660601189-861106e99899?w=1800&q=70&auto=format&fit=crop" alt="Amigos compartiendo tapas" />
+        <p class="panel-note" data-i18n="barrio.note">…¡y una más!</p>
+        <div class="mini"><img loading="lazy" src="https://images.unsplash.com/photo-1603048004570-6a82fc507364?w=500&q=70&auto=format&fit=crop" alt="Vermut" /></div>
+        <div class="panel-card">
+          <p class="num"><b>03</b><span data-i18n="barrio.label">El bar, el barrio y su gente</span></p>
+          <h2><span data-i18n="barrio.t1">Más que un bar.</span><em data-i18n="barrio.t2">Un punto de encuentro.</em></h2>
+          <p data-i18n="barrio.p1"></p><p data-i18n="barrio.p2"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 MENU -->
+  <section class="menu sec" id="carta">
+    <div class="wrap">
+      <div class="menu-head" data-reveal>
+        <div><p class="num"><b>04</b><span data-i18n="menu.label">Para compartir, como siempre</span></p><h2 data-i18n="menu.title">Sabores que no necesitan presentación.</h2></div>
+        <p data-i18n="menu.text"></p>
+      </div>
+      <div class="tabs" role="tablist" data-reveal>
+        <button class="tab" role="tab" id="tab-tapas" aria-controls="panel-tapas" aria-selected="true" data-i18n="menu.tapas">Tapas</button>
+        <button class="tab" role="tab" id="tab-drinks" aria-controls="panel-drinks" aria-selected="false" tabindex="-1" data-i18n="menu.drinks">Bebidas</button>
+      </div>
+      <div class="menu-card" data-reveal>
+        <aside class="feat">
+          <div class="arch"><img loading="lazy" src="https://images.unsplash.com/photo-1569603375125-66663722b0c5?w=700&q=70&auto=format&fit=crop" alt="" /></div>
+          <div><small data-i18n="menu.specialty">Nuestra especialidad</small><h3 data-i18n="menu.featured">Patatas al horno</h3><p data-i18n="menu.featuredDesc"></p><span class="pr"><span data-bar="potatoPrice"></span> · <span data-i18n="sig.unit"></span></span></div>
+        </aside>
+        <div>
+          <div role="tabpanel" id="panel-tapas" aria-labelledby="tab-tapas">
+            <div class="list-head"><h3 data-i18n="menu.tapas">Tapas</h3><span data-i18n="menu.big">Ración</span><span data-i18n="menu.small">Media</span></div>
+            <ul class="tap-cols" data-menu="tapas" data-limit="14" id="tapas-list"></ul>
+            <div class="menu-foot">
+              <button class="pill pill-solid" type="button" data-menu-more="tapas-list"><span data-more-label>Ver la carta completa</span><span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span></button>
+              <small><span data-i18n="menu.note"></span> <span data-i18n="menu.allergens"></span></small>
+            </div>
+          </div>
+          <div role="tabpanel" id="panel-drinks" aria-labelledby="tab-drinks" hidden>
+            <div class="drink-cols">
+              <div><h3 data-i18n="menu.beer">Cervezas</h3><ul data-menu="beer"></ul></div>
+              <div><h3 data-i18n="menu.soft">Refrescos y agua</h3><ul data-menu="soft"></ul></div>
+              <div><h3 data-i18n="menu.wine">Vermut, vino y sangría</h3><ul data-menu="wine"></ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 GALLERY -->
+  <section class="sec" id="galeria">
+    <div class="wrap">
+      <div class="gal-head" data-reveal><p class="num"><b>05</b><span data-i18n="gallery.label">Un poquito de lo nuestro</span></p><h2><em data-i18n="gallery.title">Mejor cuando se comparte.</em></h2></div>
+      <div class="gal">
+        <figure class="r" data-reveal><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1569603375125-66663722b0c5?w=700&q=70&auto=format&fit=crop" alt="" /></div><figcaption data-i18n="gallery.g1"></figcaption></figure>
+        <figure data-reveal style="--d:100ms"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1603048004570-6a82fc507364?w=700&q=70&auto=format&fit=crop" alt="" /></div><figcaption data-i18n="gallery.g2"></figcaption></figure>
+        <figure class="c" data-reveal style="--d:200ms"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1619941862585-cd4fa9a4c2cb?w=700&q=70&auto=format&fit=crop" alt="" /></div><figcaption data-i18n="gallery.g7"></figcaption></figure>
+        <figure class="r" data-reveal style="--d:300ms"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1633102304702-2933f6a733ed?w=700&q=70&auto=format&fit=crop" alt="" /></div><figcaption data-i18n="gallery.g4"></figcaption></figure>
+        <figure class="w" data-reveal><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1656423521731-9665583f100c?w=1200&q=70&auto=format&fit=crop" alt="" /></div><figcaption data-i18n="gallery.g3"></figcaption></figure>
+        <figure class="w" data-reveal style="--d:120ms"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1764174861943-a7914825311f?w=1200&q=70&auto=format&fit=crop" alt="" /></div><figcaption data-i18n="gallery.g5"></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 HOURS -->
+  <section class="hours sec" id="horario">
+    <div class="wrap hours-grid">
+      <div data-reveal>
+        <p class="num"><b>06</b><span data-i18n="hours.label">Horario</span></p>
+        <h2><span data-i18n="hours.t1">Cuando quieras,</span><em data-i18n="hours.t2">aquí estamos.</em></h2>
+        <p data-i18n="hours.book"></p>
+      </div>
+      <div class="hcard" data-reveal style="--d:120ms">
+        <p class="t" style="margin:0" data-i18n="hours.open">Abierto</p>
+        <p class="orn" aria-hidden="true">✦ ✦ ✦</p>
+        <ul data-hours></ul>
+        <p class="ex" data-i18n="hours.exception"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 CONTACT -->
+  <section class="contact sec" id="contacto">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div data-reveal>
+          <p class="num"><b>07</b><span data-i18n="contact.label">Dónde estamos</span></p>
+          <h2><span data-i18n="contact.t1">Estamos en el barrio.</span><em data-i18n="contact.t2">Como siempre.</em></h2>
+          <p data-i18n="contact.text"></p>
+          <ul class="info">
+            <li><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></i><div><small data-i18n="contact.address">Dirección</small><a data-href="directionsUrl" target="_blank" rel="noopener" data-bar="address"></a></div></li>
+            <li><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i><div><small data-i18n="contact.phone">Teléfono</small><a data-href="phoneHref" data-bar="phone"></a></div></li>
+          </ul>
+          <div class="ctas">
+            <a class="pill pill-solid" data-href="directionsUrl" target="_blank" rel="noopener"><span data-i18n="contact.directions">Cómo llegar</span><span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            <a class="pill" data-href="mapsUrl" target="_blank" rel="noopener" data-i18n="contact.maps">Ver en Google Maps</a>
+          </div>
+        </div>
+        <div class="mapblob" data-reveal style="--d:120ms"><iframe data-map loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-i18n-attr="title:contact.mapTitle" title="Mapa"></iframe></div>
+      </div>
+      <div class="book" data-reveal>
+        <p data-i18n="hours.book">Se llena: mejor llama para reservar.</p>
+        <a class="pill pill-cream" data-href="phoneHref"><span data-bar="phone"></span><span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <p class="ftr-big"><span data-i18n="footer.s1">Más de 70 años compartiendo mesa.</span><em data-i18n="footer.s2">Y que sean muchos más.</em></p>
+    <div class="ftr-grid">
+      <div>
+        <a href="#inicio" class="logo"><b>La Patata</b><small data-i18n="tag"></small></a>
+        <p class="it" style="font-size:22px;color:var(--sage);margin:16px 0 18px" data-i18n="footer.since"></p>
+        <div data-lang-select class="lang--left lang--up"></div>
+      </div>
+      <div><h4 data-i18n="nav.home">Inicio</h4><ul><li><a href="#historia" data-i18n="nav.story"></a></li><li><a href="#carta" data-i18n="nav.menu"></a></li><li><a href="#galeria" data-i18n="nav.gallery"></a></li><li><a href="#contacto" data-i18n="nav.contact"></a></li></ul></div>
+      <div><h4 data-i18n="contact.label">Dónde estamos</h4><ul><li data-bar="address"></li><li><a data-href="phoneHref" data-bar="phone"></a></li><li><a data-href="mapsUrl" target="_blank" rel="noopener" data-i18n="contact.maps"></a></li></ul></div>
+    </div>
+    <div class="ftr-bottom"><span>© <span data-year></span> Bar La Patata · <span data-i18n="footer.rights"></span> <span data-i18n="footer.photos"></span></span><a href="#inicio" data-i18n="footer.top">Volver arriba</a></div>
+  </div>
+</footer>
+
+<script src="shared/bar.js"></script>
+<script>
+  // Menu tabs (Tapas / Bebidas)
+  (function () {
+    var tabs = document.querySelectorAll('.tab');
+    function select(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var n = tabs[(i + 1) % tabs.length]; select(n); n.focus(); }
+      });
+    });
+  })();
+</script>
+</body>
+</html>

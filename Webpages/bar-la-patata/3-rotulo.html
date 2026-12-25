@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bar La Patata | Bar de tapas en Cornellà desde 1955</title>
+<link rel="apple-touch-icon" href="icon-180.png" />
+<meta name="description" content="Un bar de tapas familiar de toda la vida en Cornellà. Tres generaciones, nuestras famosas patatas al horno con salsa especial y mucho sabor a barrio." />
+<meta name="theme-color" content="#C0262D" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231F4FA3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial Black' font-size='22' fill='%23F5C431'%3EBar%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Kalam:wght@400;700&family=Work+Sans:wght@400;500;600;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shared/base.css" />
+<style>
+  :root { --red: #c0262d; --red2: #8e1b20; --yellow: #f5c431; --blue: #1f4fa3; --cream: #fff4df; --paper: #fbead0; --ink: #1b1b1b; --muted: rgba(27,27,27,.7); }
+  body { background: var(--cream); color: var(--ink); font: 400 17px/1.65 'Work Sans', system-ui, sans-serif; }
+  .wrap { width: 100%; max-width: 1260px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .wrap { padding: 0 40px; } }
+  h1, h2, h3, .slab { font-family: 'Alfa Slab One', Georgia, serif; font-weight: 400; line-height: 1; margin: 0; letter-spacing: .005em; }
+  .hand { font-family: Kalam, cursive; }
+  .tag { display: inline-block; padding: 7px 14px; background: var(--ink); color: var(--yellow); font: 800 12px 'Work Sans'; letter-spacing: .22em; text-transform: uppercase; transform: rotate(-2deg); }
+  .tag.red { background: var(--red); color: var(--cream); }
+  .tag.blue { background: var(--blue); color: var(--yellow); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border: 3px solid var(--ink); font: 800 14px 'Work Sans'; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; cursor: pointer; box-shadow: 5px 5px 0 var(--ink); transition: transform .15s, box-shadow .15s; border-radius: 10px; }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+  .btn-red { background: var(--red); color: var(--cream); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); }
+  .btn-cream { background: var(--cream); color: var(--ink); }
+  .btn-blue { background: var(--blue); color: var(--yellow); }
+  .sec { padding: 90px 0; position: relative; }
+  @media (min-width: 1024px) { .sec { padding: 130px 0; } }
+  .torn { display: block; width: 100%; height: 34px; }
+  .h-big { font-size: clamp(2.6rem, 6vw, 5rem); }
+  .h-big .r { color: var(--red); } .h-big .b { color: var(--blue); }
+  /* 3D sign letters */
+  .sign3d { color: #f6dfb6; text-shadow: 1px 1px 0 #d9b98a, 2px 2px 0 #d9b98a, 3px 3px 0 #c9a473, 4px 4px 0 #c9a473, 5px 5px 0 #b48d5c, 6px 6px 0 #9c7546, 7px 7px 0 #7a5530, 8px 8px 14px rgba(0,0,0,.45); }
+
+  /* Ticker */
+  .ticker { background: var(--yellow); border-bottom: 3px solid var(--ink); overflow: hidden; white-space: nowrap; font: 800 13px 'Work Sans'; letter-spacing: .18em; text-transform: uppercase; }
+  .ticker-track { display: inline-flex; gap: 40px; padding: 9px 0; animation: tick 40s linear infinite; }
+  .ticker span::after { content: '★'; margin-left: 40px; color: var(--red); }
+  @keyframes tick { to { transform: translateX(-50%); } }
+
+  /* Header */
+  .hdr { position: sticky; top: 0; z-index: 100; background: var(--cream); border-bottom: 3px solid var(--ink); transition: box-shadow .3s; }
+  .is-scrolled .hdr { box-shadow: 0 6px 0 rgba(27,27,27,.08); }
+  .hdr .wrap { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 76px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo .bar { background: var(--blue); color: var(--yellow); font: 22px/1 'Alfa Slab One'; padding: 6px 9px 8px; border-radius: 6px; box-shadow: inset 0 0 0 2px var(--yellow); }
+  .logo .name { font: 26px/1 'Alfa Slab One'; color: var(--red); letter-spacing: .02em; }
+  .nav { display: none; gap: 28px; }
+  .nav a { text-decoration: none; font: 600 15px 'Work Sans'; position: relative; padding: 6px 0; }
+  .nav a::after { content: ''; position: absolute; left: -4px; right: -4px; bottom: 4px; height: 8px; background: var(--yellow); z-index: -1; transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+  .nav a:hover::after { transform: scaleX(1); }
+  .hdr-right { display: flex; align-items: center; gap: 10px; }
+  .hdr-cta { display: none; min-height: 44px; padding: 0 18px; box-shadow: 3px 3px 0 var(--ink); }
+  .burger { width: 46px; height: 46px; display: grid; place-items: center; border: 3px solid var(--ink); border-radius: 10px; background: var(--yellow); cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+  @media (min-width: 1080px) { .nav { display: flex; } .hdr-cta { display: inline-flex; } .burger { display: none; } }
+  .lang-btn { border: 3px solid var(--ink); border-radius: 10px; background: var(--cream); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); min-height: 46px; }
+  .lang-list { background: var(--cream); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 6px 6px 0 var(--ink); }
+  .lang-opt { border-radius: 8px; font-weight: 500; }
+  .lang-opt:hover, .lang-opt:focus { background: var(--yellow); }
+  .lang-opt[aria-selected="true"] { color: var(--red); font-weight: 800; }
+  .mnav { position: fixed; inset: 0; top: var(--hdr-h, 112px); z-index: 99; background: var(--red); color: var(--cream); padding: 26px 20px 40px; display: flex; flex-direction: column; overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+  .nav-open .mnav { opacity: 1; visibility: visible; } .nav-open { overflow: hidden; }
+  .mnav a.ml { padding: 12px 0; border-bottom: 2px dashed rgba(255,244,223,.3); font: 34px/1.15 'Alfa Slab One'; text-decoration: none; display: flex; justify-content: space-between; align-items: center; }
+  .mnav a.ml small { font: 400 20px Kalam; color: var(--yellow); }
+  .mlangs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 26px 0 18px; }
+  .mlangs button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border: 3px solid var(--ink); border-radius: 10px; background: var(--cream); color: var(--ink); font: 600 14px 'Work Sans'; cursor: pointer; }
+  .mlangs button[aria-pressed="true"] { background: var(--yellow); }
+  @media (min-width: 1080px) { .mnav { display: none; } }
+
+  /* Hero: the sign */
+  .hero { padding: 34px 0 0; }
+  .signboard { position: relative; background: linear-gradient(180deg, #cf2f35, var(--red) 60%, #a91f26); border: 4px solid var(--ink); border-radius: 18px; box-shadow: 10px 10px 0 var(--ink); padding: 40px 20px 34px; overflow: hidden; }
+  .signboard::before { content: ''; position: absolute; inset: 10px; border: 2px dashed rgba(255,244,223,.35); border-radius: 12px; pointer-events: none; }
+  .signboard::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255,255,255,.04) 0 18px, transparent 18px 40px); pointer-events: none; }
+  .sign-row { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; justify-items: center; gap: 18px; }
+  @media (min-width: 900px) { .sign-row { grid-template-columns: 220px 1fr 220px; align-items: center; } }
+  .sign-plate { width: 160px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 8px solid #f3eadc; box-shadow: 0 0 0 3px var(--ink), 6px 8px 0 3px rgba(0,0,0,.35); }
+  .sign-plate img { width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 900px) { .sign-plate { width: 210px; } }
+  .sign-plate.l { display: none; } @media (min-width: 900px) { .sign-plate.l { display: block; } }
+  .sign-title { text-align: center; }
+  .sign-title .bar { display: inline-block; margin-bottom: 8px; background: var(--blue); color: var(--yellow); font: clamp(2rem, 5vw, 3.6rem)/1 'Alfa Slab One'; padding: 8px 18px 14px; border-radius: 10px; box-shadow: inset 0 0 0 4px var(--yellow), 4px 4px 0 var(--ink); transform: rotate(-3deg); }
+  .sign-title h1 { font-size: clamp(2.5rem, 8vw, 6.2rem); letter-spacing: .02em; white-space: nowrap; }
+  .sign-sub { position: relative; z-index: 1; margin-top: 22px; text-align: center; font: clamp(1.4rem, 3.6vw, 2.8rem)/1 'Alfa Slab One'; color: var(--yellow); letter-spacing: .14em; text-shadow: 3px 3px 0 var(--red2); }
+  .bulbs { position: absolute; left: 22px; right: 22px; display: flex; justify-content: space-between; z-index: 2; }
+  .bulbs i { width: 9px; height: 9px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 8px 2px rgba(255,214,90,.8); animation: blink 2.4s infinite; }
+  .bulbs i:nth-child(even) { animation-delay: 1.2s; }
+  .bulbs.top { top: 20px; } .bulbs.bot { bottom: 20px; }
+  @keyframes blink { 50% { opacity: .35; box-shadow: none; } }
+  .hero-copy { display: grid; gap: 34px; align-items: center; padding: 60px 0 70px; }
+  @media (min-width: 960px) { .hero-copy { grid-template-columns: 1.3fr 1fr; gap: 60px; } }
+  .hero-copy h2 { font-size: clamp(2.5rem, 5.4vw, 4.6rem); }
+  .hero-copy h2 span { display: block; } .hero-copy h2 .r { color: var(--red); }
+  .hero-copy p { font-size: 19px; color: var(--muted); margin: 0 0 26px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 16px; }
+  .stamp { width: 150px; height: 150px; border-radius: 50%; border: 4px solid var(--red); color: var(--red); display: grid; place-items: center; text-align: center; transform: rotate(-12deg); font: 800 11px 'Work Sans'; letter-spacing: .2em; text-transform: uppercase; box-shadow: inset 0 0 0 6px var(--cream), inset 0 0 0 8px var(--red); }
+  .stamp b { display: block; font: 40px/1 'Alfa Slab One'; letter-spacing: 0; }
+  .scroll-hint { margin-top: 18px; font: 700 20px Kalam; color: var(--blue); text-decoration: none; display: inline-block; }
+
+  /* Signature */
+  .sig { background: var(--yellow); }
+  .sig-grid { display: grid; gap: 60px; align-items: center; }
+  @media (min-width: 960px) { .sig-grid { grid-template-columns: 1fr 1fr; gap: 70px; } }
+  .sig-photo { position: relative; max-width: 560px; margin: 0 auto; width: 100%; }
+  .sig-photo .circ { aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 4px solid var(--ink); box-shadow: 12px 12px 0 var(--red); }
+  .sig-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s; }
+  .sig-photo:hover img { transform: scale(1.06) rotate(2deg); }
+  .burst { position: absolute; right: -10px; top: -10px; width: 170px; height: 170px; display: grid; place-items: center; text-align: center; color: var(--yellow); transform: rotate(12deg); }
+  .burst svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .burst div { position: relative; }
+  .burst b { display: block; font: 40px/1 'Alfa Slab One'; }
+  .burst span { font: 800 11px 'Work Sans'; letter-spacing: .14em; text-transform: uppercase; color: var(--cream); }
+  .sauce { position: absolute; left: -10px; bottom: 30px; background: var(--blue); color: var(--yellow); padding: 14px 18px; border: 3px solid var(--ink); border-radius: 12px; transform: rotate(-6deg); box-shadow: 5px 5px 0 var(--ink); }
+  .sauce b { display: block; font: 20px/1.1 'Alfa Slab One'; }
+  .sauce small { font: 400 16px Kalam; color: var(--cream); }
+  .sig h2 { margin: 22px 0 24px; }
+  .sig p { font-size: 18px; color: rgba(27,27,27,.8); }
+  .sig .hand.big { font-size: 28px; line-height: 1.25; color: var(--red2); margin: 18px 0 30px; }
+  @media (max-width: 600px) { .burst { width: 130px; height: 130px; right: 0; } .burst b { font-size: 30px; } }
+
+  /* Story */
+  .story-grid { display: grid; gap: 60px; }
+  @media (min-width: 960px) { .story-grid { grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: center; } }
+  .story h2 { margin: 22px 0 26px; }
+  .story p { color: var(--muted); }
+  .story p.lead { font-size: 20px; color: var(--ink); font-weight: 500; }
+  .snaps { position: relative; min-height: 480px; }
+  .snap { position: absolute; background: #fff; padding: 12px 12px 48px; border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+  .snap img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.55) contrast(1.08) saturate(.8); }
+  .snap figcaption { position: absolute; left: 14px; right: 14px; bottom: 8px; font: 700 20px Kalam; color: var(--blue); display: flex; justify-content: space-between; }
+  .snap.a { left: 0; top: 0; width: 64%; height: 360px; transform: rotate(-4deg); }
+  .snap.b { right: 0; top: 160px; width: 54%; height: 300px; transform: rotate(5deg); }
+  .snap .pin { position: absolute; top: -12px; left: 50%; width: 22px; height: 22px; border-radius: 50%; background: var(--red); border: 3px solid var(--ink); transform: translateX(-50%); }
+  .gens { display: grid; gap: 14px; margin-top: 40px; }
+  @media (min-width: 640px) { .gens { grid-template-columns: repeat(3, 1fr); } }
+  .gen { padding: 20px; border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 5px 0 var(--ink); background: #fff; }
+  .gen b { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font: 20px 'Alfa Slab One'; margin-bottom: 10px; }
+  .gen:nth-child(1) b { background: var(--red); color: var(--cream); } .gen:nth-child(2) b { background: var(--blue); color: var(--yellow); } .gen:nth-child(3) b { background: var(--yellow); color: var(--ink); }
+  .gen strong { display: block; font: 20px/1.1 'Alfa Slab One'; }
+  .gen span { font: 400 18px Kalam; color: var(--muted); }
+
+  /* Barrio */
+  .barrio { background: var(--red); color: var(--cream); overflow: hidden; }
+  .barrio-grid { display: grid; gap: 50px; align-items: center; }
+  @media (min-width: 960px) { .barrio-grid { grid-template-columns: 1fr 1.15fr; gap: 70px; } }
+  .barrio h2 { margin: 22px 0 24px; } .barrio h2 .y { color: var(--yellow); display: block; }
+  .barrio p { color: rgba(255,244,223,.86); font-size: 18px; }
+  .barrio .hand { font-size: 34px; color: var(--yellow); transform: rotate(-3deg); display: inline-block; margin-top: 10px; }
+  .collage { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .collage figure { margin: 0; border: 4px solid var(--ink); border-radius: 14px; overflow: hidden; box-shadow: 8px 8px 0 var(--ink); background: var(--ink); }
+  .collage img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s; }
+  .collage figure:hover img { transform: scale(1.06); }
+  .collage .c1 { grid-column: span 2; height: 300px; transform: rotate(-1.5deg); }
+  .collage .c2 { height: 230px; transform: rotate(2deg); } .collage .c3 { height: 230px; transform: rotate(-2deg); }
+
+  /* Carta */
+  .carta-head { text-align: center; max-width: 760px; margin: 0 auto 50px; }
+  .carta-head p { color: var(--muted); }
+  .carta-head h2 { margin: 22px 0 16px; }
+  .menuboard { border: 4px solid var(--ink); border-radius: 18px; overflow: hidden; box-shadow: 10px 10px 0 var(--ink); background: #fffaf0; }
+  .mb-top { background: var(--red); color: var(--cream); padding: 22px 20px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; border-bottom: 4px solid var(--ink); }
+  .mb-top .slab { font-size: clamp(1.6rem, 4vw, 2.6rem); color: var(--yellow); text-shadow: 3px 3px 0 var(--red2); letter-spacing: .06em; }
+  .star-item { display: flex; align-items: center; gap: 14px; background: var(--yellow); color: var(--ink); padding: 10px 18px 10px 10px; border: 3px solid var(--ink); border-radius: 999px; }
+  .star-item img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--ink); }
+  .star-item b { font: 18px/1 'Alfa Slab One'; } .star-item span { font: 800 18px 'Work Sans'; color: var(--red); }
+  .mb-body { padding: 26px 20px 30px; }
+  @media (min-width: 768px) { .mb-body { padding: 36px 44px 40px; } }
+  .mb-cols-head { display: grid; gap: 0 56px; }
+  @media (min-width: 900px) { .mb-cols-head { grid-template-columns: 1fr 1fr; } }
+  .mb-h { display: flex; gap: 10px; align-items: baseline; padding-bottom: 8px; border-bottom: 3px solid var(--ink); font: 800 12px 'Work Sans'; letter-spacing: .16em; text-transform: uppercase; }
+  .mb-h span { width: 5.6em; text-align: right; }
+  .mb-h span:first-child { flex: 1; width: auto; text-align: left; font: 22px 'Alfa Slab One'; letter-spacing: .02em; color: var(--red); }
+  .mb-h.second { display: none; } @media (min-width: 900px) { .mb-h.second { display: flex; } }
+  .mb-body ul { list-style: none; margin: 0; padding: 0; }
+  .tapas-cols { margin-top: 6px; }
+  @media (min-width: 900px) { .tapas-cols { column-count: 2; column-gap: 56px; } }
+  .mb-body .mi { padding: 9px 0; border-bottom: 1px dashed rgba(27,27,27,.18); font-size: 16px; break-inside: avoid; }
+  .mb-body .mi-n { font-weight: 500; }
+  .mb-body .mi-p, .mb-body .mi-p2 { width: 5.6em; font-weight: 800; }
+  .mb-body .mi-p2 { color: var(--muted); font-weight: 600; }
+  .mb-body .mi.is-star { background: rgba(245,196,49,.35); margin: 0 -8px; padding-left: 8px; padding-right: 8px; border-radius: 6px; }
+  .mb-body .mi.is-star .mi-n { font-weight: 800; color: var(--red); }
+  .drinks { display: grid; gap: 22px; margin-top: 40px; }
+  @media (min-width: 900px) { .drinks { grid-template-columns: repeat(3, 1fr); } }
+  .dbox { border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; background: #fff; }
+  .dbox h3 { padding: 12px 16px; font-size: 19px; border-bottom: 3px solid var(--ink); }
+  .dbox:nth-child(1) h3 { background: var(--blue); color: var(--yellow); } .dbox:nth-child(2) h3 { background: var(--yellow); } .dbox:nth-child(3) h3 { background: var(--red); color: var(--cream); }
+  .dbox ul { padding: 8px 16px 14px; }
+  .dbox .mi-p { width: auto; }
+  .mb-foot { margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font: 400 18px Kalam; color: var(--blue); }
+
+  /* Gallery */
+  .gal-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 50px; }
+  .gal-head h2 { margin-top: 20px; }
+  .gal { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  @media (min-width: 900px) { .gal { grid-template-columns: repeat(4, 1fr); gap: 26px; } }
+  .pola { margin: 0; background: #fff; padding: 10px 10px 0; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); transition: transform .3s, box-shadow .3s; }
+  .pola:nth-child(odd) { transform: rotate(-2deg); } .pola:nth-child(even) { transform: rotate(2deg); }
+  .pola:hover { transform: rotate(0) scale(1.03); box-shadow: 10px 10px 0 var(--red); z-index: 2; }
+  .pola .ph { aspect-ratio: 1; overflow: hidden; }
+  .pola img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s; }
+  .pola:hover img { transform: scale(1.08); }
+  .pola figcaption { padding: 10px 2px 12px; font: 700 19px/1.2 Kalam; color: var(--blue); }
+  .pola.wide { grid-column: span 2; } .pola.wide .ph { aspect-ratio: 2 / 1; }
+
+  /* Hours: enamel street-sign */
+  .hours { background: var(--paper); }
+  .hours-grid { display: grid; gap: 50px; align-items: center; }
+  @media (min-width: 960px) { .hours-grid { grid-template-columns: 1fr 1.1fr; gap: 80px; } }
+  .hours h2 { margin: 22px 0 22px; }
+  .hours p { color: var(--muted); }
+  .enamel { background: var(--blue); color: #fff; border-radius: 20px; padding: 10px; border: 4px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); }
+  .enamel-in { border: 3px solid #fff; border-radius: 14px; padding: 26px 20px; }
+  @media (min-width: 640px) { .enamel-in { padding: 34px 40px; } }
+  .enamel .slab { text-align: center; font-size: 34px; color: var(--yellow); letter-spacing: .08em; }
+  .enamel ul { list-style: none; margin: 18px 0 0; padding: 0; }
+  .hr { padding: 11px 0; border-bottom: 1px dashed rgba(255,255,255,.3); }
+  .hr:last-child { border-bottom: 0; }
+  .hr-d { font: 800 14px 'Work Sans'; letter-spacing: .14em; text-transform: uppercase; }
+  .hr-t { font-weight: 600; }
+  .hr.is-closed .hr-t span { background: var(--red); padding: 2px 10px; border-radius: 6px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; font-size: 13px; }
+  .hr.is-today .hr-d { color: var(--yellow); }
+  .hr-today { background: var(--yellow); color: var(--ink); border-radius: 4px; }
+  .enamel .ex { margin: 16px 0 0; text-align: center; font: 400 19px Kalam; color: var(--yellow); }
+
+  /* Contact */
+  .contact-grid { display: grid; gap: 50px; }
+  @media (min-width: 960px) { .contact-grid { grid-template-columns: 1fr 1.2fr; gap: 70px; } }
+  .contact h2 { margin: 22px 0 20px; }
+  .contact p { color: var(--muted); }
+  .cards { display: grid; gap: 14px; margin: 26px 0 30px; }
+  .ccard { display: flex; gap: 16px; align-items: center; padding: 16px 18px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; box-shadow: 5px 5px 0 var(--ink); text-decoration: none; }
+  .ccard i { width: 46px; height: 46px; flex-shrink: 0; border-radius: 12px; display: grid; place-items: center; background: var(--yellow); border: 2px solid var(--ink); font-style: normal; }
+  .ccard small { display: block; font: 800 11px 'Work Sans'; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  .ccard span { font-weight: 600; }
+  .mapbox { position: relative; min-height: 440px; border: 4px solid var(--ink); border-radius: 18px; overflow: hidden; box-shadow: 10px 10px 0 var(--blue); }
+  .mapbox iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  /* Footer */
+  .ftr { background: var(--red); color: var(--cream); padding: 70px 0 30px; border-top: 4px solid var(--ink); }
+  .ftr-sign { text-align: center; }
+  .ftr-sign .bar { display: inline-block; background: var(--blue); color: var(--yellow); font: 30px/1 'Alfa Slab One'; padding: 8px 14px 12px; border-radius: 8px; box-shadow: inset 0 0 0 3px var(--yellow), 4px 4px 0 var(--ink); transform: rotate(-3deg); }
+  .ftr-sign .slab { font-size: clamp(3rem, 10vw, 7rem); margin-top: 8px; }
+  .ftr-quote { text-align: center; font: 700 clamp(1.4rem, 3vw, 2.2rem)/1.25 Kalam; color: var(--yellow); margin: 26px 0 0; }
+  .ftr-grid { display: grid; gap: 34px; margin-top: 56px; padding-top: 36px; border-top: 2px dashed rgba(255,244,223,.35); }
+  @media (min-width: 860px) { .ftr-grid { grid-template-columns: 1fr 1fr 1fr; } }
+  .ftr h4 { margin: 0 0 12px; font: 800 12px 'Work Sans'; letter-spacing: .22em; text-transform: uppercase; color: var(--yellow); }
+  .ftr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .ftr a { text-decoration: none; } .ftr a:hover { text-decoration: underline; text-decoration-color: var(--yellow); }
+  .ftr-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 46px; font-size: 13px; opacity: .8; }
+  .logo .name { white-space: nowrap; }
+  @media (max-width: 600px) {
+    .logo .name { font-size: 20px; } .logo .bar { font-size: 18px; }
+    .mb-body .mi { font-size: 15px; gap: 6px; }
+    .mb-body .mi-p, .mb-body .mi-p2, .mb-h span { width: 4.1em; font-size: 14px; }
+    .mb-h span:first-child { font-size: 20px; }
+  }
+  .skip { background: var(--yellow); color: var(--ink); border: 3px solid var(--ink); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Patatas al horno · 1,30€</span><span>Vermut casero</span><span>Tapas variadas</span><span>Desde 1955</span><span>Cornellà de Llobregat</span><span>Tres generaciones</span>
+    <span>Patatas al horno · 1,30€</span><span>Vermut casero</span><span>Tapas variadas</span><span>Desde 1955</span><span>Cornellà de Llobregat</span><span>Tres generaciones</span>
+  </div>
+</div>
+
+<header class="hdr">
+  <div class="wrap">
+    <a href="#inicio" class="logo" aria-label="Bar La Patata"><span class="bar">Bar</span><span class="name">LA PATATA</span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#historia" data-i18n="nav.story">Nuestra historia</a>
+      <a href="#carta" data-i18n="nav.menu">La carta</a>
+      <a href="#galeria" data-i18n="nav.gallery">Galería</a>
+      <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+    </nav>
+    <div class="hdr-right">
+      <div data-lang-select></div>
+      <a href="#contacto" class="btn btn-red hdr-cta" data-i18n="nav.cta">Ven a visitarnos</a>
+      <button class="burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="mnav" aria-label="Abrir menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="mnav" id="mnav">
+  <a class="ml" href="#inicio" data-nav-close><span data-i18n="nav.home">Inicio</span><small>★</small></a>
+  <a class="ml" href="#historia" data-nav-close><span data-i18n="nav.story">Nuestra historia</span><small>★</small></a>
+  <a class="ml" href="#carta" data-nav-close><span data-i18n="nav.menu">La carta</span><small>★</small></a>
+  <a class="ml" href="#galeria" data-nav-close><span data-i18n="nav.gallery">Galería</span><small>★</small></a>
+  <a class="ml" href="#contacto" data-nav-close><span data-i18n="nav.contact">Contacto</span><small>★</small></a>
+  <div class="mlangs">
+    <button type="button" data-lang-btn="es"><span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg></span>ES</button>
+    <button type="button" data-lang-btn="ca"><span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#FCDD09"/><rect y="2.22" width="30" height="2.22" fill="#DA121A"/><rect y="6.67" width="30" height="2.22" fill="#DA121A"/><rect y="11.11" width="30" height="2.22" fill="#DA121A"/><rect y="15.56" width="30" height="2.22" fill="#DA121A"/></svg></span>CA</button>
+    <button type="button" data-lang-btn="en"><span class="flag"><svg viewBox="0 0 60 30" preserveAspectRatio="none"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></span>EN</button>
+  </div>
+  <a href="#contacto" class="btn btn-yellow" data-nav-close data-i18n="nav.cta">Ven a visitarnos</a>
+</div>
+
+<main id="main">
+  <!-- HERO: the sign -->
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <div class="signboard">
+        <div class="bulbs top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="sign-row">
+          <div class="sign-plate l"><img src="https://images.unsplash.com/photo-1633959639799-6d3f66e05710?w=500&q=72&auto=format&fit=crop" alt="" /></div>
+          <div class="sign-title">
+            <span class="bar">Bar</span>
+            <h1 class="sign3d">LA PATATA</h1>
+          </div>
+          <div class="sign-plate"><img src="https://images.unsplash.com/photo-1569603375125-66663722b0c5?w=500&q=72&auto=format&fit=crop" alt="Patatas al horno" fetchpriority="high" /></div>
+        </div>
+        <p class="sign-sub">TAPAS VARIADAS</p>
+        <div class="bulbs bot" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="hero-copy">
+        <div data-reveal>
+          <span class="tag red" data-i18n="hero.badge">Desde 1955</span>
+          <h2 style="margin-top:22px"><span data-i18n="hero.t1">De toda la vida.</span><span class="r" data-i18n="hero.t2">Y para toda la vida.</span></h2>
+        </div>
+        <div data-reveal style="--d:120ms">
+          <p data-i18n="hero.text"></p>
+          <div class="ctas">
+            <a href="#especialidad" class="btn btn-red" data-i18n="hero.primary">Descubre nuestras patatas</a>
+            <a href="#contacto" class="btn btn-cream" data-i18n="hero.secondary">Ven a conocernos</a>
+          </div>
+          <a href="#especialidad" class="scroll-hint hand">↓ <span data-i18n="hero.scroll">Baja, que hay mucho que contar</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <svg class="torn" viewBox="0 0 1440 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34V18l40-8 30 10 46-14 38 12 52-10 34 9 60-13 30 12 48-8 40 10 44-14 36 13 58-11 32 9 50-12 40 11 46-9 34 12 54-13 30 10 48-9 42 12 36-10 50 11 40-12 46 10 38-8 52 12 34-10 44 9 32-12V34z" fill="#f5c431"/></svg>
+
+  <!-- SIGNATURE -->
+  <section class="sig sec" id="especialidad" style="padding-top:60px">
+    <div class="wrap sig-grid">
+      <div class="sig-photo" data-reveal>
+        <div class="circ"><img loading="lazy" src="https://images.unsplash.com/photo-1645673197548-9adfa2ea55dc?w=1000&q=72&auto=format&fit=crop" alt="Patatas al horno de la casa" /></div>
+        <div class="burst"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon fill="#c0262d" stroke="#1b1b1b" stroke-width="2.5" points="50,2 58,16 74,8 76,25 93,24 87,40 99,50 87,60 93,76 76,75 74,92 58,84 50,98 42,84 26,92 24,75 7,76 13,60 1,50 13,40 7,24 24,25 26,8 42,16"/></svg><div><b data-bar="potatoPrice">1,30€</b><span data-i18n="sig.unit">la unidad</span></div></div>
+        <div class="sauce"><b data-i18n="sig.seal">La salsa de siempre</b><small data-i18n="sig.secret"></small></div>
+      </div>
+      <div data-reveal style="--d:120ms">
+        <span class="tag" data-i18n="sig.label">La especialidad de la casa</span>
+        <h2 class="h-big"><span data-i18n="sig.t1">Hay patatas.</span> <span class="r" data-i18n="sig.t2">Y luego están nuestras patatas.</span></h2>
+        <p data-i18n="sig.p1"></p>
+        <p class="hand big" data-i18n="sig.p2"></p>
+        <a href="#contacto" class="btn btn-red" data-i18n="sig.cta">Ven a probarlas</a>
+      </div>
+    </div>
+  </section>
+
+  <svg class="torn" viewBox="0 0 1440 34" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1);background:var(--cream)"><path d="M0 34V18l40-8 30 10 46-14 38 12 52-10 34 9 60-13 30 12 48-8 40 10 44-14 36 13 58-11 32 9 50-12 40 11 46-9 34 12 54-13 30 10 48-9 42 12 36-10 50 11 40-12 46 10 38-8 52 12 34-10 44 9 32-12V34z" fill="#f5c431"/></svg>
+
+  <!-- STORY -->
+  <section class="story sec" id="historia">
+    <div class="wrap story-grid">
+      <div data-reveal>
+        <span class="tag blue" data-i18n="story.label">Nuestra historia</span>
+        <h2 class="h-big"><span data-i18n="story.t1">Desde 1955,</span> <span class="b" data-i18n="story.t2">la misma esencia.</span></h2>
+        <p class="lead" data-i18n="story.p1"></p><p data-i18n="story.p2"></p><p data-i18n="story.p3"></p>
+        <div class="gens">
+          <div class="gen"><b>1</b><strong data-i18n="story.y1">1955</strong><span data-i18n="story.y1t"></span></div>
+          <div class="gen"><b>2</b><strong data-i18n="story.y2"></strong><span data-i18n="story.y2t"></span></div>
+          <div class="gen"><b>3</b><strong data-i18n="story.y3"></strong><span data-i18n="story.y3t"></span></div>
+        </div>
+      </div>
+      <div class="snaps" data-reveal style="--d:120ms">
+        <figure class="snap a"><span class="pin"></span><img loading="lazy" src="https://images.unsplash.com/photo-1788032008128-23291ef60c78?w=800&q=70&auto=format&fit=crop" alt="" /><figcaption><span data-i18n="story.archive">Foto de archivo</span><span>1955</span></figcaption></figure>
+        <figure class="snap b"><span class="pin"></span><img loading="lazy" src="https://images.unsplash.com/photo-1794240280381-b18e2ba517cc?w=700&q=70&auto=format&fit=crop" alt="" /><figcaption><span>La Patata</span><span>★</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- BARRIO -->
+  <section class="barrio sec">
+    <div class="wrap barrio-grid">
+      <div data-reveal>
+        <span class="tag" data-i18n="barrio.label">El bar, el barrio y su gente</span>
+        <h2 class="h-big"><span data-i18n="barrio.t1">Más que un bar.</span> <span class="y" data-i18n="barrio.t2">Un punto de encuentro.</span></h2>
+        <p data-i18n="barrio.p1"></p><p data-i18n="barrio.p2"></p>
+        <p class="hand" data-i18n="barrio.note">…¡y una más!</p>
+      </div>
+      <div class="collage" data-reveal style="--d:120ms">
+        <figure class="c1"><img loading="lazy" src="https://images.unsplash.com/photo-1788660601189-861106e99899?w=1100&q=70&auto=format&fit=crop" alt="Amigos compartiendo tapas" /></figure>
+        <figure class="c2"><img loading="lazy" src="https://images.unsplash.com/photo-1603048004570-6a82fc507364?w=600&q=70&auto=format&fit=crop" alt="Vermut" /></figure>
+        <figure class="c3"><img loading="lazy" src="https://images.unsplash.com/photo-1789758489753-ad8055d141d8?w=600&q=70&auto=format&fit=crop" alt="Mesa compartida" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARTA -->
+  <section class="sec" id="carta">
+    <div class="wrap">
+      <div class="carta-head" data-reveal>
+        <span class="tag red" data-i18n="menu.label">Para compartir, como siempre</span>
+        <h2 class="h-big" data-i18n="menu.title">Sabores que no necesitan presentación.</h2>
+        <p data-i18n="menu.text"></p>
+      </div>
+      <div class="menuboard" data-reveal>
+        <div class="mb-top">
+          <span class="slab">TAPAS VARIADAS</span>
+          <div class="star-item"><img loading="lazy" src="https://images.unsplash.com/photo-1569603375125-66663722b0c5?w=200&q=70&auto=format&fit=crop" alt="" /><div><b data-i18n="menu.featured">Patatas al horno</b><br /><span data-bar="potatoPrice"></span></div></div>
+        </div>
+        <div class="mb-body">
+          <div class="mb-cols-head">
+            <div class="mb-h"><span data-i18n="menu.tapas">Tapas</span><span data-i18n="menu.big">Ración</span><span data-i18n="menu.small">Media</span></div>
+            <div class="mb-h second" aria-hidden="true"><span data-i18n="menu.tapas">Tapas</span><span data-i18n="menu.big">Ración</span><span data-i18n="menu.small">Media</span></div>
+          </div>
+          <ul class="tapas-cols" data-menu="tapas"></ul>
+          <div class="drinks">
+            <div class="dbox"><h3 data-i18n="menu.beer">Cervezas</h3><ul data-menu="beer"></ul></div>
+            <div class="dbox"><h3 data-i18n="menu.soft">Refrescos y agua</h3><ul data-menu="soft"></ul></div>
+            <div class="dbox"><h3 data-i18n="menu.wine">Vermut, vino y sangría</h3><ul data-menu="wine"></ul></div>
+          </div>
+          <div class="mb-foot"><span data-i18n="menu.note"></span><span data-i18n="menu.allergens"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="sec" id="galeria" style="padding-top:0">
+    <div class="wrap">
+      <div class="gal-head" data-reveal>
+        <div><span class="tag blue" data-i18n="gallery.label">Un poquito de lo nuestro</span><h2 class="h-big" data-i18n="gallery.title">Mejor cuando se comparte.</h2></div>
+        <span class="hand" style="font-size:26px;color:var(--red)" data-i18n="footer.since"></span>
+      </div>
+      <div class="gal">
+        <figure class="pola wide" data-reveal><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1656423521731-9665583f100c?w=1100&q=70&auto=format&fit=crop" alt="" /></div><figcaption data-i18n="gallery.g3"></figcaption></figure>
+        <figure class="pola" data-reveal style="--d:100ms"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1633959639799-6d3f66e05710?w=600&q=70&auto=format&fit=crop" alt="" /></div><figcaption data-i18n="gallery.g1"></figcaption></figure>
+        <figure class="pola" data-reveal style="--d:200ms"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1603048004570-6a82fc507364?w=600&q=70&auto=format&fit=crop" alt="" /></div><figcaption data-i18n="gallery.g2"></figcaption></figure>
+        <figure class="pola" data-reveal><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1633102304702-2933f6a733ed?w=600&q=70&auto=format&fit=crop" alt="" /></div><figcaption data-i18n="gallery.g4"></figcaption></figure>
+        <figure class="pola" data-reveal style="--d:100ms"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1709740198353-df155e1acf36?w=600&q=70&auto=format&fit=crop" alt="" /></div><figcaption data-i18n="gallery.g6"></figcaption></figure>
+        <figure class="pola wide" data-reveal style="--d:200ms"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1764174861943-a7914825311f?w=1100&q=70&auto=format&fit=crop" alt="" /></div><figcaption data-i18n="gallery.g5"></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOURS -->
+  <section class="hours sec" id="horario">
+    <div class="wrap hours-grid">
+      <div data-reveal>
+        <span class="tag red" data-i18n="hours.label">Horario</span>
+        <h2 class="h-big"><span data-i18n="hours.t1">Cuando quieras,</span> <span class="b" data-i18n="hours.t2">aquí estamos.</span></h2>
+        <p class="hand" style="font-size:24px;color:var(--red2)" data-i18n="hours.book"></p>
+        <a class="btn btn-blue" data-href="phoneHref">☎ <span data-bar="phone"></span></a>
+      </div>
+      <div class="enamel" data-reveal style="--d:120ms">
+        <div class="enamel-in">
+          <p class="slab" style="margin:0" data-i18n="hours.open">Abierto</p>
+          <ul data-hours></ul>
+          <p class="ex" data-i18n="hours.exception"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact sec" id="contacto">
+    <div class="wrap contact-grid">
+      <div data-reveal>
+        <span class="tag blue" data-i18n="contact.label">Dónde estamos</span>
+        <h2 class="h-big"><span data-i18n="contact.t1">Estamos en el barrio.</span> <span class="r" data-i18n="contact.t2">Como siempre.</span></h2>
+        <p data-i18n="contact.text"></p>
+        <div class="cards">
+          <a class="ccard" data-href="directionsUrl" target="_blank" rel="noopener"><i>📍</i><div><small data-i18n="contact.address">Dirección</small><span data-bar="address"></span></div></a>
+          <a class="ccard" data-href="phoneHref"><i>☎</i><div><small data-i18n="contact.phone">Teléfono</small><span data-bar="phone"></span></div></a>
+        </div>
+        <div class="ctas">
+          <a class="btn btn-red" data-href="directionsUrl" target="_blank" rel="noopener" data-i18n="contact.directions">Cómo llegar</a>
+          <a class="btn btn-yellow" data-href="phoneHref" data-i18n="contact.call">Llámanos</a>
+        </div>
+      </div>
+      <div class="mapbox" data-reveal style="--d:120ms"><iframe data-map loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-i18n-attr="title:contact.mapTitle" title="Mapa"></iframe></div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-sign"><span class="bar">Bar</span><p class="slab sign3d" style="margin:8px 0 0">LA PATATA</p></div>
+    <p class="ftr-quote"><span data-i18n="footer.s1">Más de 70 años compartiendo mesa.</span><br /><span data-i18n="footer.s2">Y que sean muchos más.</span></p>
+    <div class="ftr-grid">
+      <div><h4 data-i18n="footer.since">Desde 1955.</h4><div data-lang-select class="lang--left lang--up"></div></div>
+      <div><h4 data-i18n="nav.home">Inicio</h4><ul><li><a href="#historia" data-i18n="nav.story"></a></li><li><a href="#carta" data-i18n="nav.menu"></a></li><li><a href="#galeria" data-i18n="nav.gallery"></a></li><li><a href="#contacto" data-i18n="nav.contact"></a></li></ul></div>
+      <div><h4 data-i18n="contact.label">Dónde estamos</h4><ul><li data-bar="address"></li><li><a data-href="phoneHref" data-bar="phone"></a></li><li><a data-href="mapsUrl" target="_blank" rel="noopener" data-i18n="contact.maps"></a></li></ul></div>
+    </div>
+    <div class="ftr-bottom"><span>© <span data-year></span> Bar La Patata · <span data-i18n="footer.rights"></span> <span data-i18n="footer.photos"></span></span><a href="#inicio" data-i18n="footer.top">Volver arriba</a></div>
+  </div>
+</footer>
+
+<script src="shared/bar.js"></script>
+<script>
+  // Mobile menu sits below the sticky header + ticker
+  (function () {
+    function set() {
+      var h = document.querySelector('.hdr').getBoundingClientRect().bottom;
+      document.documentElement.style.setProperty('--hdr-h', Math.max(0, h) + 'px');
+    }
+    set(); window.addEventListener('resize', set); window.addEventListener('scroll', set, { passive: true });
+  })();
+</script>
+</body>
+</html>
