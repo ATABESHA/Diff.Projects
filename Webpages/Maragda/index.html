@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maragda</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<meta name="claude:search" content="Website for Maragda, a sample boutique specialty café in Barcelona. Visitors browse an interactive menu with euro prices, signature dishes, a photo gallery of the space, opening hours, map and Instagram. Deep emerald and cream, large café photography, high-contrast serif headings. Also: coffee shop landing page, cafeteria site, brunch restaurant website.">
+<meta name="description" content="Maragda is a specialty coffee café in Barcelona: slow breakfasts, matcha, brunch and pastries baked every morning.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123D32">
+<link rel="preload" href="fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Gloock;src:url(fonts/gloock.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Sacramento;src:url(fonts/sacramento.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--em:#064E3B;--fo:#123D32;--cr:#F5F1E8;--iv:#FAF8F2;--sg:#A8B5A0;--be:#DCCBA8;--ink:#16302A;--soft:#4B5F56;--g:max(5vw,20px);--ease:cubic-bezier(.2,.7,.2,1);
+--tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='44' fill='none' stroke='%23DCCBA8' stroke-width='1.3'%3E%3Cpath d='M11 2h22l9 9v22l-9 9H11l-9-9V11zM55 2h22l9 9v22l-9 9H55l-9-9V11z'/%3E%3Cpath d='M10 34C10 18 18 10 34 10C34 26 26 34 10 34zM10 34L28 16M78 34C78 18 70 10 54 10C54 26 62 34 78 34zM78 34L60 16'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--iv);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gloock,"Playfair Display",Georgia,serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5.2vw,68px);letter-spacing:-.012em}
+p{margin:0;text-wrap:pretty}img{display:block;max-width:100%}a{color:inherit}ul{list-style:none;margin:0;padding:0}
+.sc{font:400 clamp(36px,3.8vw,50px)/1 Sacramento,cursive;color:#7d6a3f;display:block;margin-bottom:10px}
+.band{padding:clamp(76px,10vw,150px) var(--g)}.in{max-width:1280px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:99px;border:1px solid var(--cr);background:var(--cr);color:var(--fo);font-weight:600;text-decoration:none;transition:background .35s,color .35s,border-color .35s}
+.btn:hover{background:var(--be);border-color:var(--be)}.btn.o{background:none;color:var(--cr)}.btn.o:hover{background:var(--cr);color:var(--fo);border-color:var(--cr)}
+.btn.d{background:var(--em);border-color:var(--em);color:var(--cr)}.btn.d:hover{background:var(--fo)}
+.ph{overflow:hidden;display:block}.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}.ph:hover img{transform:scale(1.045)}
+:focus-visible{outline:2px solid var(--be);outline-offset:4px;border-radius:4px}main :focus-visible{outline-color:#8a7440}
+.tile{height:44px;background:var(--fo) var(--tile) center/88px 44px repeat-x}
+.rv{opacity:0;translate:0 26px;transition:opacity 1s var(--ease),translate 1.1s var(--ease)}.rv.in-v{opacity:1;translate:0 0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;translate:none}}
+</style>
+</head>
+<body>
+<style>
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:20px var(--g);color:var(--cr);transition:background .5s,color .5s,padding .5s}
+header.s{background:var(--iv);color:var(--fo);padding-block:10px;box-shadow:0 1px 0 #123d3218}
+.logo{display:inline-flex;align-items:center;gap:12px;font:400 27px/1 Gloock,Georgia,serif;text-decoration:none;min-height:44px}.logo svg{width:36px;height:36px;flex:none}
+header nav{display:flex;gap:clamp(20px,2.6vw,40px)}header nav a{text-decoration:none;font-weight:500;font-size:16px;padding:11px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 1px no-repeat;transition:background-size .4s var(--ease)}
+header nav a:hover,header nav a.at{background-size:100% 1px}
+#burger{display:none;width:48px;height:48px;margin-right:-12px;border:0;background:none;color:inherit;position:relative;cursor:pointer}
+#burger i{position:absolute;left:12px;right:12px;height:1.5px;background:currentColor;top:20px;transition:transform .4s var(--ease),top .4s var(--ease)}#burger i+i{top:28px}
+@media(max-width:860px){#burger{display:block;z-index:2}header .logo{z-index:2}
+header nav{position:fixed;inset:0;height:100dvh;background:var(--em);color:var(--cr);flex-direction:column;justify-content:center;gap:4px;padding:90px var(--g) 40px;visibility:hidden;opacity:0;transition:opacity .4s,visibility .4s}
+header nav a{font:400 38px/1.1 Gloock,Georgia,serif;padding:12px 0;align-self:flex-start}
+header.open{color:var(--cr);background:none;box-shadow:none}header.open nav{visibility:visible;opacity:1}
+header.open #burger i{top:24px;transform:rotate(45deg)}header.open #burger i+i{transform:rotate(-45deg)}}
+
+#home{position:relative;background:var(--iv)}
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;border-bottom-right-radius:clamp(110px,24vw,340px);background:var(--fo);color:var(--cr);display:flex;align-items:flex-end;isolation:isolate}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.hero picture img{animation:drift 14s var(--ease) both;transform-origin:60% 40%}
+@keyframes drift{from{transform:scale(1.09)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(75deg,#0a2f26f2 4%,#0a2f26b8 38%,#0a2f2630 72%),linear-gradient(#0a2f2699,#0a2f2600 24%)}
+.hero>div{padding:0 var(--g) clamp(48px,8vh,96px);max-width:900px}
+.hero h1{font-size:clamp(50px,8.2vw,116px);line-height:.98;letter-spacing:-.018em}.hero p{font-size:clamp(17px,1.5vw,20px);max-width:35ch;margin:24px 0 34px}
+.hero .bs{display:flex;flex-wrap:wrap;gap:12px}
+.hero>div>*{animation:up 1.1s var(--ease) both}.hero p{animation-delay:.15s!important}.hero .bs{animation-delay:.3s!important}@keyframes up{from{opacity:0;translate:0 30px}}
+@media(max-width:860px){.hero::after{background:linear-gradient(#0a2f2699,#0a2f2614 24%,#0a2f2633 42%,#0a2f26e6 78%)}}
+@media(max-width:420px){.hero .btn{padding:0 22px}}
+</style>
+<header id="top"><a class="logo" href="#home" aria-label="Maragda, home"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2h20l10 10v20L32 42H12L2 32V12z"/><path d="M11 33C11 18 18 11 33 11C33 26 26 33 11 33zM8 36C15 29 15 25 21 22S28 18 33 11"/></svg>Maragda</a>
+<nav id="nav" aria-label="Main"><a href="#about">Our story</a><a href="#menu">Menu</a><a href="#signature">Signatures</a><a href="#space">The space</a><a href="#visit">Visit</a></nav>
+<button id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button></header>
+<main>
+<section id="home"><div class="hero"><picture><source media="(max-width:860px) and (orientation:portrait)" srcset="img/hero-tall.jpg"><img src="img/hero.jpg" alt="Long café room under a glass roof, with greenery hanging from the walls and lamps along the bar" fetchpriority="high"></picture>
+<div><h1>Your everyday coffee ritual.</h1><p>Specialty coffee, slow breakfasts and pastries baked each morning, under a ceiling of green in the heart of Barcelona.</p><div class="bs"><a class="btn" href="#menu">Explore our menu</a><a class="btn o" href="#visit">Find us</a></div></div></div></section>
+
+<style>
+#about .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,8vw,130px);align-items:center}
+.col{position:relative;padding:0 0 clamp(60px,9vw,130px) 0}.col .a{width:82%;aspect-ratio:11/15;border-radius:999px 999px 0 0}.col .b{position:absolute;right:0;bottom:0;width:44%;aspect-ratio:4/5;border:10px solid var(--iv);border-radius:0 0 90px 0}
+#about h2{margin-bottom:30px}#about p+p{margin-top:18px}#about .big{font-size:clamp(19px,1.7vw,23px);line-height:1.5}
+#about dl{margin:38px 0 0;border-top:1px solid #123d3230}#about dl div{display:grid;grid-template-columns:8.5em 1fr;gap:16px;padding:15px 0;border-bottom:1px solid #123d3230}#about dt{font-family:Gloock,Georgia,serif;font-size:19px;line-height:1.35}#about dd{margin:0;color:var(--soft)}
+@media(max-width:860px){#about .in{grid-template-columns:minmax(0,1fr)}#about .tx{order:-1}}
+</style>
+<section id="about" class="band"><div class="in">
+<div class="col rv"><div class="ph a"><img src="img/terrace.jpg" alt="Two folding chairs and a small table outside a green café doorway" loading="lazy"></div><div class="ph b"><img src="img/pour.jpg" alt="Barista pouring a leaf pattern into a cup" loading="lazy"></div></div>
+<div class="tx rv"><span class="sc" lang="ca">Bon dia</span><h2>The table is set every morning</h2>
+<p class="big">Maragda is Catalan for emerald: the colour of our door, our tiles, and the plants that have slowly taken over the ceiling.</p>
+<p>We opened it for the part of the day Barcelona does best, the unhurried one. A tallat at the bar before work. A second coffee because the light moved. Brunch that quietly becomes lunch. People come with a newspaper, a laptop, a grandmother or a dog, and there is room for all of them.</p>
+<dl><div><dt>The coffee</dt><dd>Small lots, freshly roasted, weighed and tasted before we open.</dd></div><div><dt>The kitchen</dt><dd>Market vegetables, good bread, olive oil on nearly everything.</dd></div><div><dt>The pace</dt><dd>Yours. Nobody will bring the bill until you ask.</dd></div></dl></div>
+</div></section>
+
+<style>
+#menu{background:var(--fo);color:var(--cr);padding-top:clamp(70px,8vw,120px)}#menu .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:34px}#menu .hd p{max-width:36ch;color:#d5ddd0}
+.tabs{display:flex;gap:clamp(22px,3.2vw,46px);overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #f5f1e833;margin:0 calc(var(--g)*-1);padding:0 var(--g)}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:none;color:#c3cfbf;font:400 clamp(21px,2vw,27px)/1 Gloock,Georgia,serif;padding:18px 0 20px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .3s,border-color .3s}.tabs button:hover{color:var(--cr)}.tabs [aria-selected=true]{color:var(--cr);border-color:var(--be)}.tabs :focus-visible{outline-offset:-3px;outline-color:var(--be)}
+.mb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);padding-top:clamp(30px,4vw,56px);align-items:start}
+.mp{position:relative;aspect-ratio:5/6;border-radius:0 clamp(90px,14vw,200px) 0 0;overflow:hidden}.mp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.07);transition:opacity .9s,transform 1.6s var(--ease)}.mp img.on{opacity:1;transform:none}
+#menu .note{color:var(--be);margin-bottom:12px;font-size:18px}#menu li{display:grid;grid-template-columns:1fr auto;gap:2px 24px;padding:17px 0;border-bottom:1px solid #f5f1e826}#menu li h3{font-size:clamp(20px,1.8vw,24px);line-height:1.25}#menu li span{font-size:18px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.6}#menu li p{color:#c3cfbf;font-size:16px;line-height:1.45}#menu li i{font:600 13px/1 Figtree,sans-serif;color:var(--be);margin-left:4px}
+[role=tabpanel]:not([hidden]){animation:up .7s var(--ease)}
+.key{margin-top:26px;font-size:15px;color:#c3cfbf}
+@media(max-width:860px){.mb{grid-template-columns:minmax(0,1fr)}.mp{aspect-ratio:4/3}}
+</style>
+<div class="tile" role="presentation"></div>
+<section id="menu" class="band"><div class="in">
+<div class="hd rv"><h2>The menu</h2><p>Short on purpose, and it changes when the market does.</p></div>
+<div class="tabs" role="tablist" aria-label="Menu categories"><button role="tab" id="tab-coffee" aria-controls="panel-coffee" aria-selected="true">Coffee</button><button role="tab" id="tab-tea" aria-controls="panel-tea" aria-selected="false" tabindex=-1>Matcha &amp; Tea</button><button role="tab" id="tab-breakfast" aria-controls="panel-breakfast" aria-selected="false" tabindex=-1>Breakfast</button><button role="tab" id="tab-brunch" aria-controls="panel-brunch" aria-selected="false" tabindex=-1>Brunch</button><button role="tab" id="tab-pastries" aria-controls="panel-pastries" aria-selected="false" tabindex=-1>Pastries</button><button role="tab" id="tab-drinks" aria-controls="panel-drinks" aria-selected="false" tabindex=-1>Drinks</button></div>
+<div class="mb"><div class="mp"><img src="img/menu-coffee.jpg" alt="Two flat whites with leaf-patterned foam on a wooden table beside succulents" width="1000" height="1200" data-for="coffee" class=on loading="lazy"><img src="img/menu-tea.jpg" alt="A hand pouring hot tea into a row of small ceramic cups, steam rising" width="1000" height="1200" data-for="tea" loading="lazy"><img src="img/menu-breakfast.jpg" alt="A cappuccino with a croissant on green stoneware plates" width="1000" height="1200" data-for="breakfast" loading="lazy"><img src="img/menu-brunch.jpg" alt="A poached egg with greens, crisp ham, avocado and dark rye bread on a white plate" width="1000" height="1200" data-for="brunch" loading="lazy"><img src="img/menu-pastries.jpg" alt="Golden croissants in a basket and on a wooden board" width="1000" height="1200" data-for="pastries" loading="lazy"><img src="img/menu-drinks.jpg" alt="Two glasses of ginger and lemon cooler with ice and mint" width="1000" height="1200" data-for="drinks" loading="lazy"></div><div><div role="tabpanel" id="panel-coffee" aria-labelledby="tab-coffee"><p class="note">Two espressos on the bar, one for milk and one for black. Oat milk at no extra charge.</p><ul><li><h3>Espresso</h3><span>€2.00</span><p>Short, sweet, a little cocoa</p></li><li><h3>Tallat</h3><span>€2.20</span><p>Espresso cut with warm milk, the Barcelona way</p></li><li><h3>Cortado</h3><span>€2.40</span><p>Equal parts espresso and silky milk</p></li><li><h3>Flat white</h3><span>€3.20</span><p>Double shot, fine foam</p></li><li><h3>Cappuccino</h3><span>€3.20</span><p>Dusted with dark cacao</p></li><li><h3>Filter of the day</h3><span>€3.80</span><p>Hand-poured, ask what is on</p></li><li><h3>Cold brew</h3><span>€4.20</span><p>Steeped overnight, served over clear ice</p></li></ul></div><div role="tabpanel" id="panel-tea" aria-labelledby="tab-tea" hidden><p class="note">Stone-ground matcha, whisked to order in a clay bowl.</p><ul><li><h3>Matcha latte</h3><span>€4.50</span><p>Whisked matcha, steamed milk, no sugar added</p></li><li><h3>Iced matcha & orange blossom</h3><span>€5.00</span><p>Mediterranean and very green</p></li><li><h3>Usucha</h3><span>€4.00</span><p>Matcha and water, nothing else</p></li><li><h3>Hojicha latte</h3><span>€4.50</span><p>Roasted green tea, nutty and low in caffeine</p></li><li><h3>Fresh mint & lemon verbena</h3><span>€3.20</span><p>A pot for one, leaves from the market</p></li><li><h3>Loose-leaf black or green tea</h3><span>€3.20</span><p>Ask for the current selection</p></li></ul></div><div role="tabpanel" id="panel-breakfast" aria-labelledby="tab-breakfast" hidden><p class="note">Served from opening until 12:30.</p><ul><li><h3>Pa amb tomàquet</h3><span>€3.50</span><p>Toasted country bread, ripe tomato, olive oil <i>vg</i></p></li><li><h3>…with Iberian ham or aged Mahón</h3><span>€6.50</span><p>Two slices, generous</p></li><li><h3>Yoghurt, honey & seasonal fruit</h3><span>€6.20</span><p>Toasted hazelnuts from Reus <i>v</i></p></li><li><h3>Overnight oats</h3><span>€5.80</span><p>Almond milk, pear, cinnamon <i>vg</i></p></li><li><h3>The classic</h3><span>€7.50</span><p>Croissant, orange juice and any coffee <i>v</i></p></li></ul></div><div role="tabpanel" id="panel-brunch" aria-labelledby="tab-brunch" hidden><p class="note">Every day, 10:00 to 16:00.</p><ul><li><h3>Avocado toast & fried egg</h3><span>€10.50</span><p>Sourdough, chilli flakes, sea salt <i>v</i></p></li><li><h3>The green plate</h3><span>€12.50</span><p>Poached egg, broccolini, avocado, crisp ham, dark rye</p></li><li><h3>Salmon & soft egg on toast</h3><span>€12.00</span><p>Smoked salmon, dill, garden leaves</p></li><li><h3>Ricotta pancakes</h3><span>€11.00</span><p>Red berries, maple, lemon zest <i>v</i></p></li><li><h3>Escalivada & romesco</h3><span>€9.80</span><p>Roast pepper and aubergine on coca bread <i>vg</i></p></li></ul></div><div role="tabpanel" id="panel-pastries" aria-labelledby="tab-pastries" hidden><p class="note">Baked here each morning. When the tray is empty, that was today.</p><ul><li><h3>Butter croissant</h3><span>€2.40</span><p>Three days in the making <i>v</i></p></li><li><h3>Pain au chocolat</h3><span>€2.90</span><p>Two bars of dark chocolate <i>v</i></p></li><li><h3>Pistachio & olive-oil cake</h3><span>€4.50</span><p>Our most emerald slice <i>v</i></p></li><li><h3>Almond tart from Mallorca</h3><span>€4.20</span><p>No flour, just almonds and lemon <i>v</i></p></li><li><h3>Burnt cheesecake</h3><span>€5.50</span><p>Barely set in the middle <i>v</i></p></li><li><h3>Seeded banana bread</h3><span>€3.80</span><p>Toasted, with salted butter <i>v</i></p></li></ul></div><div role="tabpanel" id="panel-drinks" aria-labelledby="tab-drinks" hidden><p class="note">Cold, bright and made for the terrace.</p><ul><li><h3>Ginger, lemon & mint cooler</h3><span>€4.50</span><p>Pressed each morning</p></li><li><h3>Fresh orange juice</h3><span>€3.80</span><p>Valencia oranges, nothing added</p></li><li><h3>Lemon & rosemary soda</h3><span>€4.00</span><p>House syrup, lots of ice</p></li><li><h3>Kombucha</h3><span>€4.80</span><p>On tap, changes with the season</p></li><li><h3>Vermut & olives</h3><span>€5.50</span><p>From midday, with an orange slice</p></li><li><h3>Still or sparkling water</h3><span>€1.80</span><p>Filtered here, in glass</p></li></ul></div><p class="key"><b>v</b> vegetarian, <b>vg</b> vegan. Allergies? Ask us and we will show you the full list. Prices include IVA.</p></div></div>
+</div></section>
+
+<style>
+#signature{background:var(--cr)}#signature .hd{max-width:760px;margin-bottom:clamp(40px,6vw,90px)}
+.sg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(18px,2.4vw,36px);row-gap:clamp(56px,8vw,120px)}
+.sg article h3{font-size:clamp(28px,3vw,42px);margin:22px 0 8px}.sg article p{color:var(--soft);max-width:44ch}.sg article a{display:inline-block;margin-top:8px;font-weight:600;color:var(--em);padding:10px 0;text-decoration-thickness:1px;text-underline-offset:6px}.sg article a:hover{text-decoration-thickness:2px}
+.s1{grid-column:1/8}.s1 .ph{aspect-ratio:5/6;border-radius:0 0 0 clamp(90px,16vw,240px)}
+.s2{grid-column:8/13;align-self:end}.s2 .ph{aspect-ratio:1;border-radius:50%}
+.s3{grid-column:2/7;align-self:center}.s3 .ph{aspect-ratio:1}
+.s4{grid-column:7/13;background:var(--be);border-radius:clamp(90px,16vw,240px) 0 0 0;overflow:hidden}.s4 .ph{aspect-ratio:16/11}.s4>div:last-child{padding:4px clamp(22px,3vw,44px) 36px}.s4 p{color:#3d4a3c!important}
+@media(max-width:700px){.sg article{grid-column:1/-1}.s2{width:88%;justify-self:end}.s3{width:88%}}
+</style>
+<section id="signature" class="band"><div class="in">
+<div class="hd rv"><span class="sc">What we are known for</span><h2>Four good reasons to be late for work</h2></div>
+<div class="sg">
+<article class="s1 rv"><div class="ph"><img src="img/sig-coffee.jpg" alt="Cappuccino with cacao and leaf foam on a worn wooden table, plant behind" loading="lazy"></div><h3>The house cappuccino</h3><p>Dense, glossy foam and a dusting of dark cacao. We serve it at drinking temperature, with a small glass of water on the side.</p><a href="#menu" data-tab="coffee">See the coffees</a></article>
+<article class="s2 rv"><div class="ph"><img src="img/sig-matcha.jpg" alt="Bright green matcha latte in a white cup" loading="lazy"></div><h3>Matcha, properly green</h3><p>Whisked by hand until it holds its own foam, then met with warm milk. Grassy, creamy, never sweetened for you.</p><a href="#menu" data-tab="tea">See matcha and tea</a></article>
+<article class="s3 rv"><div class="ph"><img src="img/sig-brunch.jpg" alt="Fried egg with chilli flakes on avocado toast" loading="lazy"></div><h3>Avocado toast, fried egg</h3><p>Thick sourdough, crisp at the edges. Crushed avocado, an egg with a runny middle, chilli and flaky salt.</p><a href="#menu" data-tab="brunch">See the brunch plates</a></article>
+<article class="s4 rv"><div class="ph"><img src="img/sig-pastry.jpg" alt="A golden butter croissant on a cork board" loading="lazy"></div><div><h3>The three-day croissant</h3><p>Mixed on Monday, folded on Tuesday, baked on Wednesday. Then we start again. Best before ten, still warm.</p><a href="#menu" data-tab="pastries">See the pastries</a></div></article>
+</div></div></section>
+
+<style>
+#space .hd{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 60px;align-items:end;margin-bottom:clamp(32px,4vw,60px)}#space .hd p{color:var(--soft)}
+.gl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(110px,13.5vw,190px);gap:clamp(10px,1.2vw,18px)}.gl button{border:0;padding:0;background:var(--sg);cursor:zoom-in}
+.g1{grid-area:1/1/4/9;border-radius:clamp(80px,14vw,200px) 0 0 0}.g2{grid-area:1/9/3/13}.g3{grid-area:3/9/5/13}.g4{grid-area:4/1/6/4}.g5{grid-area:4/4/6/9}.g6{grid-area:5/9/6/13;border-radius:0 0 clamp(60px,9vw,130px) 0}
+.mt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,2.4vw,36px);margin-top:clamp(56px,7vw,100px)}.mt img{width:100%;aspect-ratio:4/7;object-fit:cover;border-radius:999px;margin-bottom:18px}.mt li{text-align:center}.mt b{display:block;font:400 20px/1.2 Gloock,Georgia,serif}.mt span{display:block;font-size:15px;line-height:1.4;color:var(--soft);margin-top:5px}
+@media(max-width:860px){#space .hd{grid-template-columns:minmax(0,1fr)}.mt{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--g)*-1);padding:0 var(--g) 8px;scroll-padding:var(--g);scrollbar-width:none}.mt li{flex:0 0 138px;scroll-snap-align:start}}
+@media(max-width:600px){.gl{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:43vw;grid-auto-flow:dense}.gl button{grid-area:auto}.gl .g1,.gl .g3{grid-column:1/-1;grid-row:span 1}.gl .g1{height:auto;grid-row:span 2}.gl .g3{grid-row:span 1}}
+#lb{border:0;padding:0;background:none;max-width:94vw;max-height:94dvh;margin:auto;overflow:visible}#lb::backdrop{background:#0a2f26f0}#lb img{max-width:94vw;max-height:80dvh;margin:auto}#lb p{color:var(--cr);text-align:center;padding:14px 8px}#lb div{display:flex;justify-content:center;gap:10px}#lb button{min-height:46px;padding:0 20px;border-radius:99px;border:1px solid #f5f1e888;background:none;color:var(--cr);font:500 16px Figtree,sans-serif;cursor:pointer}#lb button:hover{background:var(--cr);color:var(--fo)}
+</style>
+<section id="space" class="band"><div class="in">
+<div class="hd rv"><h2>A room that grows on you</h2><p>Dark green walls, a long oak bar, relief tiles that glow when the lamps come on. We kept the old windows and let the plants decide the rest.</p></div>
+<div class="gl rv"><button class="g1 ph" data-full="img/space-bar.jpg" aria-label="Enlarge photo: The bar, dark green with an oak counter and pendant lamps"><img src="img/space-bar.jpg" alt="The bar, dark green with an oak counter and pendant lamps" loading="lazy"></button><button class="g2 ph" data-full="img/space-tiles.jpg" aria-label="Enlarge photo: A wall of glazed relief tiles above a leather banquette, ferns overhead"><img src="img/space-tiles.jpg" alt="A wall of glazed relief tiles above a leather banquette, ferns overhead" loading="lazy"></button><button class="g3 ph" data-full="img/space-window.jpg" aria-label="Enlarge photo: Tables set beside tall factory windows full of trees"><img src="img/space-window.jpg" alt="Tables set beside tall factory windows full of trees" loading="lazy"></button><button class="g4 ph" data-full="img/space-corner.jpg" aria-label="Enlarge photo: A quiet corner with linen cushions and a vase of flowers"><img src="img/space-corner.jpg" alt="A quiet corner with linen cushions and a vase of flowers" loading="lazy"></button><button class="g5 ph" data-full="img/space-oak.jpg" aria-label="Enlarge photo: Slatted oak wall above a long bench"><img src="img/space-oak.jpg" alt="Slatted oak wall above a long bench" loading="lazy"></button><button class="g6 ph" data-full="img/space-table.jpg" aria-label="Enlarge photo: A round oak table in soft light beside a palm"><img src="img/space-table.jpg" alt="A round oak table in soft light beside a palm" loading="lazy"></button></div>
+<ul class="mt rv" aria-label="Materials"><li><img src="img/mat-tile.jpg" alt="" loading="lazy"><b>Relief tile</b><span>Hand-glazed, catches every lamp</span></li><li><img src="img/mat-oak.jpg" alt="" loading="lazy"><b>Slatted oak</b><span>Warm to lean on, soft on the ear</span></li><li><img src="img/mat-green.jpg" alt="" loading="lazy"><b>Hanging ivy</b><span>Watered before the doors open</span></li><li><img src="img/mat-light.jpg" alt="" loading="lazy"><b>Old windows</b><span>North light, all day</span></li><li><img src="img/mat-linen.jpg" alt="" loading="lazy"><b>Washed linen</b><span>The colour of sage</span></li><li><img src="img/mat-brass.jpg" alt="" loading="lazy"><b>Oiled wood</b><span>It keeps the rings of good mornings</span></li></ul>
+</div></section>
+<dialog id="lb" aria-label="Photo"><img alt=""><p></p><div><button data-d="-1">Previous</button><button data-d="1">Next</button><button data-d="0">Close</button></div></dialog>
+
+<style>
+#insta{background:var(--sg);padding-block:clamp(56px,7vw,100px)}#insta .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;margin-bottom:32px}#insta h2{font-size:clamp(30px,3.6vw,48px)}
+.ig{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1vw,14px)}.ig a{aspect-ratio:1}.ig a:first-child{border-radius:50%}.ig a:last-child{border-radius:0 0 50% 0}.ig a:nth-child(3){border-radius:50% 50% 0 0}
+@media(max-width:760px){.ig{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section id="insta" class="band"><div class="in rv"><div class="hd"><h2>Mornings, as they happen</h2><a class="btn d" href="https://www.instagram.com/" data-ig target="_blank" rel="noopener">Follow <span data-handle style="margin-left:.35em">@maragda.cafe</span></a></div><div class="ig"><a href="https://www.instagram.com/" data-ig target="_blank" rel="noopener" class="ph"><img src="img/ig-cheers.jpg" alt="Three hands raising coffees together" loading="lazy" width="700" height="700"></a><a href="https://www.instagram.com/" data-ig target="_blank" rel="noopener" class="ph"><img src="img/ig-crumb.jpg" alt="A croissant torn open" loading="lazy" width="700" height="700"></a><a href="https://www.instagram.com/" data-ig target="_blank" rel="noopener" class="ph"><img src="img/ig-tray.jpg" alt="Breakfast tray with croissant and passion fruit yoghurt" loading="lazy" width="700" height="700"></a><a href="https://www.instagram.com/" data-ig target="_blank" rel="noopener" class="ph"><img src="img/ig-egg.jpg" alt="Fried egg on toast with herbs on a floral plate" loading="lazy" width="700" height="700"></a><a href="https://www.instagram.com/" data-ig target="_blank" rel="noopener" class="ph"><img src="img/ig-iced.jpg" alt="Iced latte on the bar" loading="lazy" width="700" height="700"></a><a href="https://www.instagram.com/" data-ig target="_blank" rel="noopener" class="ph"><img src="img/ig-counter.jpg" alt="Croissants in the pastry case" loading="lazy" width="700" height="700"></a></div></div></section>
+
+<style>
+#visit .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,100px);align-items:stretch}
+#visit h2{margin-bottom:20px}#now{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--em)}#now::before{content:"";width:9px;height:9px;border-radius:50%;background:#3f9b6b}#now.c::before{background:#b08d4a}
+#visit dl{margin:30px 0 32px;display:grid;grid-template-columns:1fr 1fr;gap:28px 32px}#visit dt{font:400 20px/1.2 Gloock,Georgia,serif;margin-bottom:8px}#visit dd{margin:0;color:var(--soft)}#visit dd a{display:inline-block;padding:4px 0;text-underline-offset:4px;text-decoration-thickness:1px}
+#visit .fr{border-radius:0 clamp(90px,16vw,240px) 0 0;min-height:460px}.small{font-size:14px;color:var(--soft);margin-top:18px}
+#map{position:relative;min-height:clamp(320px,38vw,480px);margin-top:clamp(36px,5vw,72px);background:var(--em) var(--tile) center/132px 66px;display:grid;place-items:center;padding:24px;overflow:hidden;border-radius:0 0 0 clamp(80px,12vw,180px)}#map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.55) sepia(.12)}
+.pin{background:var(--iv);padding:32px clamp(24px,4vw,48px);text-align:center;max-width:430px}.pin h3{font-size:28px;margin-bottom:8px}.pin p{margin-bottom:20px;color:var(--soft)}
+@media(max-width:860px){#visit .top{grid-template-columns:minmax(0,1fr)}#visit .fr{min-height:0;aspect-ratio:4/3}}@media(max-width:480px){#visit dl{grid-template-columns:1fr}}
+</style>
+<section id="visit" class="band"><div class="in"><div class="top">
+<div class="rv"><span class="sc" lang="ca">Us esperem</span><h2>Come visit us</h2><p id="now" role="status">Open every day</p>
+<dl><div><dt>Address</dt><dd data-address>Carrer d’Exemple, 24<br>Eixample, 08000 Barcelona</dd></div>
+<div><dt>Opening hours</dt><dd>Monday to Friday, 8:00–18:00<br>Saturday and Sunday, 9:00–19:00</dd></div>
+<div><dt>Say hello</dt><dd><a href="tel:+34930000000">+34 930 000 000</a><br><a href="mailto:hola@maragda.example">hola@maragda.example</a></dd></div>
+<div><dt>Good to know</dt><dd>Walk-ins only, dogs welcome, terrace when the sun agrees.</dd></div></dl>
+<a class="btn d" data-maps href="https://www.google.com/maps" target="_blank" rel="noopener">Get directions</a><p class="small">Sample address, contact details, hours and prices.</p></div>
+<div class="ph fr rv"><img src="img/front.jpg" alt="People sharing a table in front of a green and white café façade filled with plants" loading="lazy"></div></div>
+<div id="map"><div class="pin"><h3>Find us in the Eixample</h3><p data-address>Carrer d’Exemple, 24<br>Eixample, 08000 Barcelona</p><a class="btn d" data-maps href="https://www.google.com/maps" target="_blank" rel="noopener">Open in Google Maps</a></div></div>
+</div></section>
+</main>
+<style>
+footer{background:var(--em);color:var(--cr)}footer .in{padding:clamp(60px,8vw,110px) 0 28px}footer .end{font:400 clamp(38px,6.6vw,92px)/1.02 Gloock,Georgia,serif;letter-spacing:-.015em;text-wrap:balance;max-width:13ch;margin-bottom:clamp(44px,6vw,80px)}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1.3fr 1.4fr;gap:36px;border-top:1px solid #f5f1e833;padding-top:36px}.fg a{text-decoration:none}.fg nav a,.fg .l{display:block;padding:5px 0}.fg a:hover{color:var(--be)}.fg p{color:#dbe3d7}
+.bt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:52px;font-size:14px;color:#c3cfbf}
+@media(max-width:860px){.fg{grid-template-columns:1fr 1fr}}@media(max-width:440px){.fg{grid-template-columns:1fr;gap:26px}}
+</style>
+<div class="tile" role="presentation"></div>
+<footer style="padding:0 var(--g)"><div class="in"><p class="end">Stay for one more. The light is lovely.</p>
+<div class="fg"><div><a class="logo" href="#home" aria-label="Maragda, back to top"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2h20l10 10v20L32 42H12L2 32V12z"/><path d="M11 33C11 18 18 11 33 11C33 26 26 33 11 33zM8 36C15 29 15 25 21 22S28 18 33 11"/></svg>Maragda</a></div>
+<nav aria-label="Footer"><a href="#about">Our story</a><a href="#menu">Menu</a><a href="#signature">Signatures</a><a href="#space">The space</a><a href="#visit">Visit</a></nav>
+<p><span data-address>Carrer d’Exemple, 24<br>Eixample, 08000 Barcelona</span><a class="l" href="https://www.instagram.com/" data-ig target="_blank" rel="noopener">Instagram <span data-handle>@maragda.cafe</span></a></p>
+<p>Monday to Friday, 8:00–18:00<br>Saturday and Sunday, 9:00–19:00</p></div>
+<div class="bt"><span>© <span id="yr">2026</span> Maragda</span><span>Photography from Unsplash and Pexels</span></div></div></footer>
+
+<script>
+{
+/* ---- Edit these when the café's real details are ready ---- */
+const SITE={
+  address:['Carrer d’Exemple, 24','Eixample, 08000 Barcelona'],
+  mapsQuery:'Eixample, Barcelona',          // replace with the café name and full address
+  instagramUrl:'https://www.instagram.com/', // replace with the full profile link
+  instagramHandle:'@maragda.cafe',
+  hours:[[9,19],[8,18],[8,18],[8,18],[8,18],[8,18],[9,19]] // Sunday first
+};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+$$('[data-address]').forEach(e=>e.replaceChildren(SITE.address[0],document.createElement('br'),SITE.address[1]));
+$$('[data-ig]').forEach(a=>a.href=SITE.instagramUrl);
+$$('[data-handle]').forEach(e=>e.textContent=SITE.instagramHandle);
+const q=encodeURIComponent(SITE.mapsQuery);
+$$('[data-maps]').forEach(a=>a.href='https://www.google.com/maps/search/?api=1&query='+q);
+$('#yr').textContent=new Date().getFullYear();
+
+/* Live Google map. Claude's preview blocks embedded sites, so there the address card stays. */
+if(self===top&&/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname)){
+  const f=document.createElement('iframe');f.title='Map to Maragda';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';
+  f.src='https://www.google.com/maps?q='+q+'&z=15&output=embed';$('#map').append(f);
+}
+
+/* Open or closed, by the clock in Barcelona */
+const now=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),h=+p.hour+p.minute/60,[a,b]=SITE.hours[d],open=h>=a&&h<b;
+  $('#now').className=open?'':'c';
+  $('#now').textContent=open?`Open now, until ${b}:00`:h<a?`Closed now, opens today at ${a}:00`:`Closed now, opens tomorrow at ${SITE.hours[(d+1)%7][0]}:00`};
+now();setInterval(now,60000);
+
+/* Header and mobile navigation */
+const hd=$('#top'),bg=$('#burger'),links=$$('#nav a');
+const onS=()=>{hd.classList.toggle('s',scrollY>60);let c='';for(const a of links){const s=$(a.getAttribute('href'));if(s.getBoundingClientRect().top<innerHeight*.4)c=a}links.forEach(a=>a.classList.toggle('at',a===c))};
+addEventListener('scroll',onS,{passive:true});onS();
+const nav=o=>{hd.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Close menu':'Open menu');document.documentElement.style.overflow=o?'hidden':''};
+bg.onclick=()=>nav(!hd.classList.contains('open'));links.forEach(a=>a.addEventListener('click',()=>nav(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&hd.classList.contains('open')){nav(false);bg.focus()}});
+matchMedia('(min-width:861px)').addEventListener('change',()=>nav(false));
+
+/* Menu tabs */
+const tabs=$$('[role=tab]');
+const pick=(k,focus)=>{for(const t of tabs){const on=t.id==='tab-'+k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$('#panel-'+t.id.slice(4)).hidden=!on;
+  if(on){const s=t.parentNode;s.scrollTo({left:t.offsetLeft-s.offsetLeft-(s.clientWidth-t.offsetWidth)/2,behavior:'smooth'});if(focus)t.focus({preventScroll:true})}}
+  $$('.mp img').forEach(i=>i.classList.toggle('on',i.dataset.for===k))};
+tabs.forEach((t,i)=>{t.onclick=()=>pick(t.id.slice(4));t.onkeydown=e=>{const n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];if(n!==undefined){e.preventDefault();pick(tabs[(n+tabs.length)%tabs.length].id.slice(4),true)}}});
+$$('[data-tab]').forEach(a=>a.addEventListener('click',()=>pick(a.dataset.tab)));
+addEventListener('load',()=>$$('.mp img').forEach(i=>i.loading='eager'));
+
+/* Gallery */
+const lb=$('#lb'),ph=$$('.gl button');let at=0;
+const show=n=>{at=(n+ph.length)%ph.length;const i=$('img',lb);i.src=ph[at].dataset.full;i.alt=$('img',ph[at]).alt;$('p',lb).textContent=i.alt};
+ph.forEach((b,i)=>b.onclick=()=>{show(i);lb.showModal()});
+lb.onclick=e=>{const d=e.target.dataset.d;if(e.target===lb||d==='0')lb.close();else if(d)show(at+ +d)};
+lb.onkeydown=e=>{if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)};
+
+/* Soft fade-in for what is still below the screen */
+const rvO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('in-v');rvO.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+$$('.rv').forEach(e=>rvO.observe(e));
+}
+</script>
+<noscript><style>.rv{opacity:1;translate:none}[role=tabpanel][hidden]{display:block}</style></noscript>
+</body>
+</html>
