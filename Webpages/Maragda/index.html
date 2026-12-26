@@ -5,7 +5,7 @@
 <title>Maragda</title>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-180.png">
-<meta name="claude:search" content="Website for Maragda, a sample boutique specialty café in Barcelona. Visitors browse an interactive menu with euro prices, signature dishes, a photo gallery of the space, opening hours, map and Instagram. Deep emerald and cream, large café photography, high-contrast serif headings. Also: coffee shop landing page, cafeteria site, brunch restaurant website.">
+<meta name="claude:search" content="Website for Maragda, a sample boutique specialty café in Barcelona. Visitors browse an interactive menu with euro prices, signature dishes, a photo gallery of the space, opening hours, map and Instagram. Polished emerald, cream and shimmering gold foil, large café photography, high-contrast serif headings. Also: coffee shop landing page, cafeteria site, brunch restaurant website.">
 <meta name="description" content="Maragda is a specialty coffee café in Barcelona: slow breakfasts, matcha, brunch and pastries baked every morning.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#123D32">
@@ -176,6 +176,34 @@ footer{background:var(--em);color:var(--cr)}footer .in{padding:clamp(60px,8vw,11
 <p><span data-address>Carrer d’Exemple, 24<br>Eixample, 08000 Barcelona</span><a class="l" href="https://www.instagram.com/" data-ig target="_blank" rel="noopener">Instagram <span data-handle>@maragda.cafe</span></a></p>
 <p>Monday to Friday, 8:00–18:00<br>Saturday and Sunday, 9:00–19:00</p></div>
 <div class="bt"><span>© <span id="yr">2026</span> Maragda</span><span>Photography from Unsplash and Pexels</span></div></div></footer>
+
+<style>
+/* Gold foil: metallic lettering, rims and moving light */
+:root{--foil:linear-gradient(105deg,#c39b52,#ecd6a2 16%,#fff8e2 27%,#dcbd7d 38%,#bd954b 52%,#f3e0b2 68%,#fffaea 76%,#cda862 88%,#c39b52);--foild:linear-gradient(105deg,#73561f,#a07a34 25%,#c29a50 34%,#86662a 46%,#6d511c 66%,#b08a42 80%,#73561f);
+--tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='44' fill='none' stroke='url(%23g)' stroke-width='1.5'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='88' y2='30'%3E%3Cstop stop-color='%23b08a44'/%3E%3Cstop offset='.3' stop-color='%23fff3cf'/%3E%3Cstop offset='.55' stop-color='%23bd954b'/%3E%3Cstop offset='.8' stop-color='%23f7e6ba'/%3E%3Cstop offset='1' stop-color='%23b08a44'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M11 2h22l9 9v22l-9 9H11l-9-9V11zM55 2h22l9 9v22l-9 9H55l-9-9V11z'/%3E%3Cpath d='M10 34C10 18 18 10 34 10C34 26 26 34 10 34zM10 34L28 16M78 34C78 18 70 10 54 10C54 26 62 34 78 34zM78 34L60 16'/%3E%3C/svg%3E")}
+@keyframes foil{to{background-position:-200% 0}}
+@keyframes sheen{0%,55%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(330%) skewX(-18deg)}}
+.hero h1,.sc,#menu h2,footer .end{background:var(--foil) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding:.06em .06em .2em 0;margin-bottom:-.2em;animation:foil 11s linear infinite}
+.hero h1{animation:up 1.1s var(--ease) both,foil 11s linear infinite;filter:none}.sc{background-image:var(--foild);width:max-content;max-width:100%;padding-right:.3em}
+footer .end{margin-bottom:clamp(36px,5vw,68px)}
+header .logo svg,footer .logo svg{color:#ecd6a2}header.s:not(.open) .logo svg{color:#94712f}
+#menu li span{color:#f3e0b2}.tabs [aria-selected=true]{border-image:var(--foil) 1}
+/* polished buttons */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after,.ph::after,.tile::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;pointer-events:none;background:linear-gradient(90deg,#fff0,#fffc,#fff0);transform:translateX(-130%) skewX(-18deg)}
+.btn:not(.o):not(.d){background:var(--foil) 0 0/200% 100%;border-color:#f7e8c0;color:#0c3529;box-shadow:inset 0 1px 0 #fff9,0 8px 26px #0006}.btn:not(.o):not(.d):hover{background-position:-90% 0;transition:background-position .9s var(--ease)}
+.btn.d{background:linear-gradient(#0d7359,#064E3B 52%,#053d2f);border-color:#c8a662;box-shadow:inset 0 1px 0 #ffffff40,0 6px 18px #064e3b38}.btn.d:hover{background:linear-gradient(#10866a,#075c46 52%,#054736)}.btn.o{border-color:#ecd6a2}
+.btn::after{z-index:-1;animation:sheen 6s ease-in-out infinite}.btn.o::after{display:none}.btn.d::after{opacity:.35}
+/* gold rims, and light passing over the photographs */
+.ph{position:relative}.ph::after{width:45%;opacity:.42;z-index:1}.ph:hover::after{transform:translateX(330%) skewX(-18deg);transition:transform 1.2s var(--ease)}
+.col .a,.s1 .ph,.s2 .ph,.g1,.g6,#visit .fr,.ig a:first-child,.ig a:nth-child(3){border:3px solid transparent!important;background:var(--foil) border-box!important}
+.mt img{border:3px solid transparent;background:var(--foil) border-box}.mp{border:2px solid transparent;background:var(--foil) border-box}
+.s4{background:linear-gradient(115deg,#d3b87e,#f3e3bd 38%,#fff4d6 48%,#e2ca95 62%,#cfb275)}
+/* deep emerald with a polished glow */
+#menu{background:radial-gradient(90% 70% at 78% 0,#1c6b54 0,#123D3200 70%),var(--fo)}footer{background:radial-gradient(80% 90% at 82% 8%,#0f7d60 0,#064E3B00 70%),var(--em)}
+.tile{position:relative;overflow:hidden;box-shadow:0 0 0 1px #c8a662}.tile::after{width:22%;opacity:.5;animation:sheen 8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.btn::after,.ph::after,.tile::after{display:none}}
+</style>
 
 <script>
 {
