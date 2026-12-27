@@ -49,6 +49,10 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;bo
 .sl>div{position:absolute;left:50%;bottom:4.2dvh;will-change:transform;transform-origin:50% 100%}
 .sl img{width:auto;max-width:none;height:calc(var(--k)*40dvh)}
 .sl .ref{position:absolute;left:0;top:98.5%}
+/* Smoked negroni: live fire behind the glass, smoke in front */
+.fx{position:absolute;left:50%;bottom:-1.5dvh;width:min(100vw,62dvh);height:60dvh;margin-left:max(-50vw,-31dvh);pointer-events:none}
+.sl .glass,.sl .ref{position:relative}.sl .ref{position:absolute}
+#shelf{transition:opacity .6s}#bar.smoky #shelf{opacity:.5}
 #info{position:absolute;left:0;right:0;top:63.5dvh}
 #info h1{font-size:46px;letter-spacing:-.01em}
 .row{display:flex;justify-content:space-between;align-items:center;gap:14px}
@@ -175,6 +179,7 @@ nav a[aria-current] b{background:radial-gradient(circle at 50% 35%,#ffe3ac,#d3a7
 {
 /* ---- Content: edit names, prices and texts here. k = glass size, c = colour of the room ---- */
 const D=[
+ {i:'negroni',n:'Smoked negroni',w:'Gin, bitter, vermouth, blood orange',t:'Tap the glass for more smoke.',p:17,c:'#4e0005',k:1.2,fire:1},
  {i:'martini',n:'Last light',w:'Gin, dry vermouth, olive',t:'Ice cold and very dry.',p:15,c:'#77704b',k:1},
  {i:'cherry',n:'Penthouse',w:'Bourbon, orange, black cherry',t:'Our old fashioned, stirred slowly.',p:16,c:'#c9a35f',k:.76},
  {i:'coupe',n:'Velvet hour',w:'Vodka, blackberry, lemon',t:'Soft and sharp. Contains egg white.',p:15,c:'#4e0005',k:.98},
@@ -192,19 +197,71 @@ const SPOTS=[
 const CLOSE=[25,25,25,25,25,27,27],OPEN=17; /* closing hour by weekday from Sunday, 25 = 01:00 */
 /* ---- end of content ---- */
 
+let now='';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const FL=['reception','lounge','bar','roof'],EL={reception:'#desk',lounge:'#lounge',bar:'#bar',roof:'#roof'},NO={reception:'G',lounge:'11',bar:'12',roof:'R'},LV={reception:0,lounge:11,bar:12,roof:13};
 const wait=ms=>new Promise(r=>setTimeout(r,ms)),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* Lists */
-$('#rail').innerHTML=D.map(d=>`<div class="sl"><div style="--k:${d.k}"><img class="glass" src="img/${d.i}.webp" alt="${d.n}, ${d.w}" draggable="false"><img class="ref" src="img/${d.i}.webp" alt="" draggable="false"></div></div>`).join('');
+$('#rail').innerHTML=D.map(d=>`<div class="sl"><div style="--k:${d.k}">${d.fire?'<canvas class="fx"></canvas>':''}<img class="glass" src="img/${d.i}.webp" alt="${d.n}, ${d.w}" draggable="false"><img class="ref" src="img/${d.i}.webp" alt="" draggable="false">${d.fire?'<canvas class="fx"></canvas>':''}</div></div>`).join('');
 $('#rooms').innerHTML=SPOTS.map(s=>`<div class="rm"><img src="img/${s.i}.jpg" alt="${s.n}. ${s.d}" draggable="false"></div>`).join('');
 $('#tabs').innerHTML=SPOTS.map(s=>`<button>${s.s}</button>`).join('');
 const item=(n,w,p)=>`<div class="it"><b>${n}</b><i>€${p}</i><span>${w}</span></div>`;
 $('#list').innerHTML='<h2 style="margin-top:22px">Cocktails</h2>'+D.map(d=>item(d.n,d.w,d.p)).join('')+Object.entries(MENU).map(([h,l])=>`<h2>${h}</h2>`+l.map(x=>item(...x)).join('')).join('')+'<p class="note">Sample menu. Tell us about any allergy before you order.</p>';
 $('#full').onclick=()=>{$('#menu').showModal();$('#card').scrollTop=0};
 $('#shut').onclick=()=>$('#menu').close();$('#menu').onclick=e=>{if(e.target.id==='menu')e.target.close()};
+
+/* Fire and smoke, drawn on the graphics chip. Runs only while the glass is on screen */
+const FI=D.findIndex(d=>d.fire);
+const Fire=(()=>{
+  const VS='attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
+  const FS=`precision highp float;varying vec2 v;uniform float t,asp,front,boost;
+float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.5;}return s;}
+void main(){
+  float x=(v.x-.5)*asp,y=v.y,edge=smoothstep(0.,.16,v.x)*smoothstep(1.,.84,v.x)*smoothstep(1.,.80,y);
+  if(front>.5){
+    /* smoke leaves the rim, twists and spreads */
+    float r=y-.47,k=max(r,0.);
+    vec2 q=vec2(x*3.2,y*2.1-t*.20);
+    vec2 w=vec2(fb(q+vec2(0.,t*.05)),fb(q+vec2(5.2,1.3)));
+    float cx=(w.x-.47)*k*2.1+sin(y*9.-t*.75)*.10*k;
+    float wd=.075+k*.40;
+    float body=exp(-pow((x-cx)/wd,2.));
+    float rid=1.-abs(2.*fb(vec2((x-cx)*5.5,y*2.6-t*.26)+w*1.9)-.94);
+    float d=body*(.30+1.05*pow(clamp(rid,0.,1.),4.))*smoothstep(-.05,.07,r)*edge*(.95+boost*.6);
+    d*=1.-.45*smoothstep(.62,1.,y);
+    vec3 c=mix(vec3(1.,.66,.40),vec3(.80,.74,.72),smoothstep(0.,.30,r));
+    d=clamp(d,0.,.8);gl_FragColor=vec4(c*d,d*.8);
+  }else{
+    float b=1.+boost*.35,yy=y-.045;
+    float s=.5+.5*sin(t*1.7)*sin(t*2.9+1.);
+    vec2 q=vec2(x*5.5,yy*3.1-t*1.15);
+    float f=fb(q+fb(q*1.7+vec2(0.,-t*.7))*1.25);
+    float sway=(fb(vec2(yy*2.5-t*.9,3.))-.47)*.32*yy;
+    float sh=1.-pow(abs(x+sway)/(.40*(1.-.50*yy)),2.)*.8-yy*(1.22-.12*s)/b;
+    float a=clamp((sh+(f-.47)*1.9)*1.45,0.,1.)*smoothstep(-.02,.09,yy);
+    vec3 c=vec3(1.05,.23,.035)*pow(a,1.5)+vec3(.30,.36,.11)*pow(a,3.4)+vec3(.15,.13,.16)*pow(a,8.);
+    float g=exp(-pow(length(vec2(x*1.25,yy-.30))/.34,2.));
+    c+=vec3(.42,.085,.02)*g*(.72+.28*s)*b;
+    /* embers */
+    for(int i=0;i<9;i++){float o=float(i),l=fract(t*(.11+.05*h(vec2(o,2.)))+h(vec2(o,7.)));vec2 e=vec2((h(vec2(o,floor(t*.11+o)))-.5)*.5+sin(t*1.3+o*2.)*.035,.12+l*.80);float z=length(vec2(x,y)-e);c+=vec3(1.,.50,.15)*exp(-z*z*42000.)*sin(l*3.14)*1.5;}
+    c*=edge*.86;gl_FragColor=vec4(c,clamp(a*.55*edge,0.,1.));
+  }}`;
+  const L=[];
+  $$('.fx').forEach((cv,i)=>{const g=cv.getContext('webgl',{premultipliedAlpha:true,antialias:false});if(!g)return;
+    const sh=(k,x)=>{const o=g.createShader(k);g.shaderSource(o,x);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(o));return o},p=g.createProgram();
+    g.attachShader(p,sh(g.VERTEX_SHADER,VS));g.attachShader(p,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))return;g.useProgram(p);
+    g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const a=g.getAttribLocation(p,'a');g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);
+    const u=k=>g.getUniformLocation(p,k);g.uniform1f(u('front'),i);L.push({cv,g,t:u('t'),asp:u('asp'),b:u('boost')})});
+  const F={near:false,on:false,boost:0,t:3,last:0,
+    draw(){for(const [i,l] of L.entries()){const k=i?1:.55,w=Math.round(l.cv.clientWidth*k),h=Math.round(l.cv.clientHeight*k);if(!w)continue;if(l.cv.width!==w||l.cv.height!==h){l.cv.width=w;l.cv.height=h}l.g.viewport(0,0,w,h);l.g.uniform1f(l.t,F.t);l.g.uniform1f(l.asp,w/h);l.g.uniform1f(l.b,F.boost);l.g.drawArrays(l.g.TRIANGLES,0,3)}},
+    step(ms){if(!F.near||now!=='bar'||document.hidden||$('#menu').open){F.on=false;return}
+      requestAnimationFrame(F.step);if(ms-F.last<24)return;const d=Math.min(.06,(ms-F.last)/1000);F.last=ms;F.t=(F.t+d)%900;F.boost*=Math.exp(-d*.42);F.draw()},
+    wake(){if(!L.length||now!=='bar'||!F.near)return;if(calm){F.draw();return}if(!F.on){F.on=true;requestAnimationFrame(F.step)}}};
+  return F})();
 
 /* Bar: glasses slide along the counter, the shelves follow more slowly */
 const rail=$('#rail'),slides=$$('.sl');let di=-1,rq=0;
@@ -214,13 +271,15 @@ function bar(){rq=0;
   sh.style.transform=`translateX(${-Math.max(0,room)*(.12+.76*cl(x/m,-.05,1.05))}px)`;
   slides.forEach((s,i)=>{const o=i-x,a=Math.min(Math.abs(o),1.6);s.firstChild.style.transform=`translateX(-50%) scale(${1-a*.34}) rotate(${calm?0:cl(o,-1,1)*5}deg)`;s.firstChild.style.opacity=1-a*.5});
   const i=cl(Math.round(x),0,m);if(i!==di)drink(i);
+  Fire.near=Math.abs(x-FI)<.95;Fire.wake();
 }
 function drink(i){
   const first=di<0;di=i;const d=D[i],put=()=>{$('#dn').textContent=d.n;$('#price').textContent='€'+d.p;$('#dw').textContent=d.w;$('#dt').textContent=d.t;$('#swap').classList.remove('x')};
-  $('#tint').style.backgroundColor=d.c;$('#pv').disabled=!i;$('#nx').disabled=i===D.length-1;
+  $('#tint').style.backgroundColor=d.c;$('#bar').classList.toggle('smoky',!!d.fire);$('#pv').disabled=!i;$('#nx').disabled=i===D.length-1;
   if(first||calm)put();else{$('#swap').classList.add('x');clearTimeout(drink.t);drink.t=setTimeout(put,150)}
 }
 const toDrink=i=>rail.scrollTo({left:cl(i,0,D.length-1)*slides[0].offsetWidth,behavior:calm?'auto':'smooth'});
+slides[FI].onclick=()=>{Fire.boost=Math.min(2.2,Fire.boost+1.3);Fire.wake()};$('#menu').addEventListener('close',()=>Fire.wake());document.addEventListener('visibilitychange',()=>Fire.wake());
 rail.onscroll=()=>rq||(rq=requestAnimationFrame(bar));$('#pv').onclick=()=>toDrink(di-1);$('#nx').onclick=()=>toDrink(di+1);
 
 /* Lounge */
@@ -249,7 +308,7 @@ roof.onpointerup=roof.onpointercancel=()=>{grab=null;idle=performance.now()};
 document.addEventListener('visibilitychange',wake);
 
 /* The lift. Doors close, the number runs through the floors, doors open on the new view */
-let now='',moving=false;
+let moving=false;
 const L=$('#dl'),R=$('#dr'),num=$('#num'),lift=$('#lift');
 const anim=(e,k,o)=>e.animate(k,{fill:'forwards',...o}).finished.catch(()=>{});
 const doors=(open,ms,ease)=>Promise.all([[L,-1],[R,1]].map(([e,s])=>{const a={transform:'none'},b={transform:`translateX(${s*125}%)`};return anim(e,open?[a,b]:[b,a],{duration:ms,easing:ease})}));
