@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Velada</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Website for a cocktail lounge bar, made for phones. Swipe through ten cocktails standing on a bar counter, look around the room, read the full menu and fill in a table booking. Black bar, cool white counter, and a camera-style whip and zoom between pages.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<style>
+@font-face{font-family:Anybody;src:url(fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:Instrument;src:url(fonts/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
+/* --l/--r: height of the counter edge at the left and right of the screen. Changing them tilts the bar. */
+@property --l{syntax:"<percentage>";inherits:true;initial-value:62%}
+@property --r{syntax:"<percentage>";inherits:true;initial-value:56%}
+@property --c{syntax:"<color>";inherits:true;initial-value:#e0223c}
+:root{color-scheme:light;--steel:#e4eaed;--ink:#08090b;--soft:#4b545b;--line:#b9c3c9;--nav:calc(60px + env(safe-area-inset-bottom))}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#000;overscroll-behavior:none}
+body{font:16px/1.45 Instrument,system-ui,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,dl,dd,fieldset{margin:0;padding:0;border:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.any{font-family:Anybody,Impact,sans-serif;font-weight:750}
+
+#bar{position:fixed;inset:0;height:100dvh;overflow:hidden;overflow:clip;background:#000;--e:calc((var(--l) + var(--r))/2);
+  transition:--l .75s cubic-bezier(.3,1.35,.5,1),--r .75s cubic-bezier(.3,1.35,.5,1),--c .6s}
+#bar[data-v=home]{--l:63%;--r:57%;--gh:41;--gx:0px}
+#bar[data-v=drinks]{--l:55%;--r:60%;--gh:42;--gx:0px}
+#bar[data-v=drinks].odd{--l:60%;--r:55%}
+#bar[data-v=room]{--l:66%;--r:59%;--gh:40;--gx:0px}
+#bar[data-v=book]{--l:20%;--r:26%;--gh:19;--gx:30vw}
+#bar[data-v=menu]{--l:25%;--r:19%;--gh:19;--gx:30vw}
+
+#pan,#room{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#pan{height:72%;aspect-ratio:2746/600;background:url(img/bar.jpg) 0 0/100% 100%;opacity:.62}
+#room{inset:0 0 25% 0;overflow:hidden;opacity:0;transition:opacity .35s}
+#room img{position:absolute;left:0;top:0;width:100%;height:auto;transform-origin:0 0;transition:transform 1.1s cubic-bezier(.3,.05,.15,1)}
+[data-v=room] #room{opacity:1}
+#glow{position:absolute;inset:0;background:radial-gradient(75% 38% at 50% calc(var(--e) - 14%),color-mix(in srgb,var(--c) 42%,transparent),transparent),linear-gradient(#000c,transparent 34%)}
+[data-v=room] #glow{background:linear-gradient(#0009,transparent 30%)}
+#mat{position:absolute;inset:0;transition:opacity .3s;
+  clip-path:polygon(0 calc(var(--l) - 11%),100% calc(var(--r) - 11%),100% 100%,0 100%);
+  background:radial-gradient(60% 13% at 50% calc(var(--e) - 4%),color-mix(in srgb,var(--c) 50%,transparent),transparent),repeating-linear-gradient(90deg,#0000 0 3px,#ffffff12 3px 4px),repeating-linear-gradient(#0000 0 4px,#0009 4px 6px),#101215}
+[data-v=room] #mat{opacity:0}
+
+#word{position:absolute;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 5.5dvh);height:16dvh;display:flex;align-items:flex-start;justify-content:center;color:#fff;line-height:.86;white-space:nowrap;pointer-events:none}
+[data-v=book] #word,[data-v=menu] #word{top:calc(env(safe-area-inset-top) + 3dvh);justify-content:flex-start}
+#word h1{flex:none;font-weight:680;font-size:80px;font-stretch:100%;letter-spacing:0}
+
+#cast{position:absolute;inset:0;pointer-events:none}
+.glass{position:absolute;left:50%;bottom:calc(100% - var(--e) + 4%);height:calc(var(--gh)*var(--k)*1dvh);transform:translateX(calc(-50% + var(--gx)));transition:bottom .6s}
+.glass div{height:100%;transform-origin:50% 70%;will-change:transform,opacity}
+.glass img{height:100%;width:auto;display:block;max-width:none}
+.glass .ref{position:absolute;top:99%;left:0;transform:scaleY(-1);opacity:.38;-webkit-mask:linear-gradient(transparent 82%,#000);mask:linear-gradient(transparent 82%,#000)}
+#grab{position:absolute;inset:0 0 44% 0;touch-action:pan-y;display:none}
+[data-v=drinks] #grab,[data-v=home] #grab{display:block}
+.arr{position:absolute;top:calc(var(--e) - 24%);width:48px;height:48px;border-radius:50%;background:#0008;border:1px solid #fff5;display:none;place-items:center}
+.arr svg{width:20px;stroke:#fff;fill:none;stroke-width:2.2}
+.arr:focus-visible{outline-color:#fff}
+[data-v=drinks] .arr{display:grid}
+#prev{left:12px}#next{right:12px}
+
+#slab{position:absolute;inset:0;clip-path:polygon(0 var(--l),100% var(--r),100% 100%,0 100%);
+  background:radial-gradient(70% 16% at 50% var(--e),color-mix(in srgb,var(--c) 34%,transparent),transparent),linear-gradient(#fff,var(--steel) 60%,#cfd8dd)}
+#lip{position:absolute;inset:0;clip-path:polygon(0 calc(var(--l) - 1.1%),100% calc(var(--r) - 1.1%),100% var(--r),0 var(--l));background:linear-gradient(90deg,#1b1e22,#8d979e 30%,#25292d 55%,#c9d2d7 80%,#30353a)}
+
+.pg{position:absolute;inset:0 0 var(--nav);padding:calc(var(--t)*1dvh + 16px) 20px 10px;display:none}
+.pg.on{display:block}
+#home{--t:62}#drinks{--t:60}#room-p{--t:66}
+.pg{pointer-events:none}.pg .in,#book,#menu{pointer-events:auto}
+#book,#menu{--t:0;padding-top:0;top:27dvh;overflow-y:auto;overscroll-behavior:contain;padding-bottom:28px}
+.in{max-width:560px;margin:auto}
+.btns{display:flex;gap:10px;margin-top:14px}
+.b{flex:1;min-height:50px;padding:0 14px;border-radius:9px;background:var(--ink);color:#fff;font-weight:600}
+.b.q{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.b:active{transform:scale(.97)}
+.big{font-size:21px;line-height:1.2;font-weight:650}
+.soft{color:var(--soft)}
+.row{display:flex;justify-content:space-between;gap:16px}
+#strip{display:flex;gap:8px;overflow-x:auto;margin:12px -20px 0;padding:4px 20px;scrollbar-width:none}
+#strip::-webkit-scrollbar,#book::-webkit-scrollbar,#menu::-webkit-scrollbar{display:none}
+#strip button{flex:none;width:52px;height:68px;border-radius:8px;background:#0d0f12;display:grid;place-items:center}
+#strip img{max-width:42px;max-height:58px}
+#strip [aria-current=true]{box-shadow:0 0 0 2px var(--steel),0 0 0 4px var(--c)}
+.lnk{min-height:44px;font-weight:650;text-decoration:underline;text-underline-offset:4px;margin:-8px 0}
+.seg{display:flex;gap:6px;margin:0 0 10px}
+.seg button{flex:1;min-height:44px;border-radius:9px;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--line)}
+.seg [aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+
+nav{position:absolute;left:0;right:0;bottom:0;height:var(--nav);padding:0 8px env(safe-area-inset-bottom);display:flex;justify-content:center;background:var(--ink)}
+nav a{flex:1;max-width:150px;display:grid;place-items:center;color:#a9b3b9;text-decoration:none;font-size:18px;font-stretch:60%;font-weight:600;transition:font-stretch .45s,color .3s;position:relative}
+nav a[aria-current]{color:#fff;font-stretch:115%;font-weight:750}
+nav a[aria-current]::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;background:var(--c);filter:brightness(1.3)}
+nav a:focus-visible{outline-color:#fff;outline-offset:-4px}
+
+h2{font-size:26px;font-stretch:80%;line-height:1;margin:28px 0 6px}
+.in>h2:first-child{margin-top:6px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.it b{font-weight:650}.it span{grid-column:1;color:var(--soft);font-size:15px}.it i{grid-area:1/2;font-style:normal;font-weight:650}
+form{display:grid;gap:20px}
+legend,label.f{font-weight:650;margin-bottom:8px;display:block}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:3px 20px;scrollbar-width:none}
+.chips label{flex:none;position:relative}
+.chips input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0}
+.chips span{display:grid;place-items:center;min-width:52px;min-height:48px;padding:6px 13px;border-radius:9px;background:#fff;font-weight:600;line-height:1.15;text-align:center;box-shadow:inset 0 0 0 1px var(--line)}
+.chips :checked+span{background:var(--ink);color:#fff;box-shadow:none}
+.chips :focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.two input{width:100%;height:50px;border-radius:9px;border:1px solid #87939b;background:#fff;padding:0 12px;font-size:16px}
+#err{color:#a30f27;font-weight:600}#err:empty,#done:empty{display:none}
+#done{background:var(--ink);color:#fff;border-radius:12px;padding:20px;margin-bottom:22px}
+#done p+p{margin-top:8px;color:#c4cdd2}
+.note{font-size:14px;color:var(--soft);margin-top:22px}
+@media(min-height:690px){#bar[data-v=drinks]{--l:60%;--r:65%;--gh:47}#bar[data-v=drinks].odd{--l:65%;--r:60%}#drinks{--t:65}}
+@media(max-height:689px){#bar[data-v=room]{--l:57%;--r:50%}#room-p{--t:57}}
+@media(min-width:900px){.in{max-width:640px}#book,#menu{padding-inline:40px}#bar[data-v=book],#bar[data-v=menu]{--gx:24vw}.btns{max-width:460px;margin-inline:auto}#home,#drinks,#room-p{text-align:center}#strip{justify-content:center}#prev{left:26vw}#next{right:26vw}#drinks .row{text-align:left}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="bar" data-v="home">
+  <div id="pan"></div>
+  <div id="room"><img src="img/room.jpg" alt="Long dark marble bar with leather stools, armchairs and a terrace behind glass doors"></div>
+  <div id="glow"></div>
+  <div id="mat"></div>
+  <div id="word"><h1 class="any" aria-live="polite">Velada</h1></div>
+  <div id="cast"></div>
+  <div id="grab"></div>
+  <button class="arr" id="prev" aria-label="Previous drink"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <button class="arr" id="next" aria-label="Next drink"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+  <div id="lip"></div>
+  <div id="slab"></div>
+
+  <section class="pg on" id="home"><div class="in">
+    <p class="big" id="open"></p>
+    <p class="soft">Cocktails at a long marble counter.</p>
+    <div class="btns"><button class="b" data-go="drinks">See the drinks</button><button class="b q" data-go="book">Book a table</button></div>
+  </div></section>
+
+  <section class="pg" id="drinks"><div class="in">
+    <div class="row"><div><p class="big" id="what"></p><p class="soft" id="taste"></p></div><div style="flex:none;text-align:right"><p class="big" id="price"></p><button class="lnk" data-go="menu">Full menu</button></div></div>
+    <div id="strip" aria-label="All cocktails"></div>
+  </div></section>
+
+  <section class="pg" id="room-p"><div class="in">
+    <div class="seg" id="seg"></div>
+    <p id="spot"></p>
+    <div class="btns" style="margin-top:10px"><button class="b" id="take">Book this spot</button></div>
+  </div></section>
+
+  <section class="pg" id="book"><div class="in">
+    <div id="done" role="status" tabindex="-1"></div>
+    <form id="form" novalidate>
+      <fieldset><legend>Day</legend><div class="chips" id="days"></div></fieldset>
+      <fieldset><legend>Time</legend><div class="chips" id="times"></div></fieldset>
+      <fieldset><legend>People</legend><div class="chips" id="ppl"></div></fieldset>
+      <fieldset><legend>Where</legend><div class="chips" id="seats"></div></fieldset>
+      <div class="two"><div><label class="f" for="name">Name</label><input id="name" autocomplete="name"></div><div><label class="f" for="tel">Phone</label><input id="tel" type="tel" autocomplete="tel"></div></div>
+      <p id="err" role="alert"></p>
+      <button class="b">Book table</button>
+    </form>
+    <h2 class="any">Find us</h2>
+    <div class="it"><b>Carrer de la Nit 12</b><span>Ring the bell, the door is black</span></div>
+    <div class="it"><b>Tuesday to Thursday</b><i>18:00 to 01:00</i></div>
+    <div class="it"><b>Friday and Saturday</b><i>18:00 to 03:00</i></div>
+    <div class="it"><b>Sunday</b><i>18:00 to 00:00</i></div>
+    <div class="it"><b>Monday</b><i>Closed</i></div>
+    <p class="note">Sample name, address, hours and prices. Adults only, 18+.</p>
+  </div></section>
+
+  <section class="pg" id="menu"><div class="in" id="list"></div></section>
+
+  <nav aria-label="Pages"><a class="any" href="#home">Home</a><a class="any" href="#drinks">Drinks</a><a class="any" href="#room">Room</a><a class="any" href="#book">Book</a></nav>
+</main>
+<script>
+{
+/* ---- Content: edit names, ingredients and prices here. k = glass size, c = colour of the light ---- */
+const D=[
+ {i:'rasp',n:'Late show',w:'Gin, raspberry, lemon',t:'Silky and sharp. Contains egg white.',p:13,c:'#e0223c',k:1},
+ {i:'pink',n:'Pink static',w:'Vodka, lychee, hibiscus',t:'Light, floral, topped with soda.',p:12,c:'#f050b4',k:1},
+ {i:'tall',n:'Deep end',w:'Rum, melon, blue curaçao',t:'Sweet on top, bitter below.',p:13,c:'#0fa06a',k:1},
+ {i:'dragon',n:'Dragon hour',w:'Tequila, dragon fruit, lime',t:'Bright, tart, very cold.',p:14,c:'#ff1f6e',k:.98},
+ {i:'blood',n:'Red alert',w:'Mezcal, blood orange',t:'Smoky and hot. Chilli salt rim.',p:14,c:'#ff4a1c',k:.86},
+ {i:'aqua',n:'Low tide',w:'White rum, lemon, mint',t:'Long, blue and minty.',p:12,c:'#16a9bd',k:.98},
+ {i:'cloud',n:'Soft focus',w:'Rum, coconut, lime',t:'Creamy, served over crushed ice.',p:13,c:'#b9d56a',k:.8},
+ {i:'mango',n:'Slow burn',w:'Tequila, mango, chilli',t:'Sweet first, then the heat.',p:14,c:'#ffb014',k:.86},
+ {i:'green',n:'Side garden',w:'Gin, cucumber, lime',t:'Dry, green and herbal.',p:12,c:'#5fae2a',k:.95},
+ {i:'garden',n:'Red alibi',w:'Bourbon, raspberry, mint',t:'A smash with plenty of lemon.',p:13,c:'#e3262a',k:1}];
+const MENU={
+ 'No alcohol':[['Quiet night','Cucumber, lime, tonic',8],['Fake tan','Mango, ginger, chilli',8],['Pink soda','Hibiscus, lychee, soda',7]],
+ 'Wine and beer':[['Cava brut nature','Glass',7],['Garnatxa','Glass, red',6],['Xarel·lo','Glass, white',6],['Lager on tap','33 cl',4]],
+ 'To eat':[['Olives and smoked almonds','Contains nuts',5],['Croquettes','Four, Iberian ham. Contains milk and gluten',9],['Steak tartare toast','Contains egg and gluten',14],['Manchego and quince','Contains milk',11]]};
+/* Camera positions in the room photo: x,y = centre of view (0 to 1), z = zoom */
+const SPOTS=[
+ {n:'Counter',d:'Ten stools facing the bartenders. Best for one or two.',x:.3,y:.5,z:1.35},
+ {n:'Armchairs',d:'Low tables along the wall for up to six people.',x:.86,y:.66,z:1.9},
+ {n:'Terrace',d:'Through the glass doors, open when the weather allows.',x:.8,y:.45,z:2.5}];
+const HOURS={0:24,2:25,3:25,4:25,5:27,6:27}; /* closing hour by weekday, opens 18. Monday closed */
+/* ---- end of content ---- */
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],bar=$('#bar'),pan=$('#pan'),word=$('#word h1'),cast=$('#cast');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ORDER=['home','drinks','menu','room','book'],PAN={home:.02,drinks:.12,menu:.62,room:.7,book:.97};
+const GLASS={home:0,book:5,menu:7},TITLE={home:'Velada',room:'The room',book:'Book',menu:'Menu'};
+let view='',di=1,cur=null,panX=0,spot=0;
+D.forEach(d=>{const m=new Image();m.src=`img/${d.i}.webp`});
+
+/* The title fills the width by stretching the letters themselves */
+function fit(txt){
+  word.getAnimations().forEach(a=>a.cancel());
+  word.textContent=txt;
+  const short=view==='book'||view==='menu',W=(innerWidth-32)*(short?.6:1),cap=Math.min(innerHeight*(short?.13:.155),190);
+  let fs=cap,lo=50,hi=150;
+  word.style.fontSize=fs+'px';
+  const w=s=>{word.style.fontStretch=s+'%';return word.getBoundingClientRect().width};
+  if(w(50)>W){fs*=W/w(50);word.style.fontSize=fs+'px';hi=50}
+  else if(w(150)>W){for(let i=0;i<8;i++){const m=(lo+hi)/2;w(m)>W?hi=m:lo=m}hi=lo}
+  word.style.fontStretch=hi+'%';
+  if(!calm)word.animate([{fontStretch:'50%',opacity:0},{fontStretch:'50%',opacity:0,offset:.25},{fontStretch:hi+'%',opacity:1}],{duration:750,easing:'cubic-bezier(.2,.9,.2,1)'});
+}
+function make(d){
+  const g=document.createElement('div'),u=`img/${d.i}.webp`;g.className='glass';g.style.setProperty('--k',d.k);
+  g.innerHTML=`<div><img src="${u}" alt=""><img class="ref" src="${u}" alt=""></div>`;
+  g.firstChild.firstChild.alt=d.n+', '+d.w;return g;
+}
+/* The cut. how: 'slide' = along the bar, 'push' = through the glass. dir: 1 forward, -1 back */
+function cut(d,how,dir,from=0){
+  [...cast.children].forEach(e=>e!==cur&&e.remove());
+  const old=cur;cur=d?make(d):null;
+  if(cur)cast.append(cur);
+  if(calm){old?.remove();return}
+  const far=innerWidth*.95*dir,T=how==='slide'?620:780;
+  const run=(el,kf,o)=>el.firstChild.animate(kf,{duration:T,fill:'both',...o});
+  if(how==='slide'){
+    const out=[{transform:`translateX(${from}px)`},{transform:`translateX(${-far}px) skewX(${dir*9}deg)`}],
+          inn=[{transform:`translateX(${far+from}px) skewX(${dir*9}deg)`},{transform:`translateX(${-far*.05}px) skewX(${-dir*3}deg)`,offset:.68},{transform:'none'}];
+    if(old)run(old,out,{duration:T*.55,easing:'cubic-bezier(.5,0,.9,.6)'}).onfinish=()=>old.remove();
+    if(cur){
+      run(cur,inn,{easing:'cubic-bezier(.15,.7,.2,1)'});
+      for(let i=1;i<4;i++){const g=make(d);cast.prepend(g); /* motion trail */
+        run(g,inn.map((k,j)=>({...k,opacity:j===2?0:.34/i})),{delay:i*38,easing:'cubic-bezier(.15,.7,.2,1)'}).onfinish=()=>g.remove()}
+    }
+  }else{
+    const near={transform:'translateY(6%) scale(3.4)',filter:'blur(9px)',opacity:0},away={transform:'scale(.22)',filter:'blur(5px)',opacity:0};
+    if(old)run(old,[{transform:'none',filter:'blur(0)',opacity:1},{opacity:1,offset:.55},dir>0?near:away],{duration:T*.55,easing:'cubic-bezier(.6,0,.9,.5)'}).onfinish=()=>old.remove();
+    if(cur)run(cur,[dir>0?away:near,{opacity:1,filter:'blur(0)',offset:.55},{transform:'scale(1.05)',offset:.78},{transform:'none',filter:'blur(0)',opacity:1}],{delay:T*.26,duration:T*.85,easing:'cubic-bezier(.2,.75,.25,1)'});
+  }
+}
+function camera(p,dir,how){
+  const max=pan.offsetWidth-innerWidth,x=-max*Math.min(1,Math.max(0,p)),o=panX;panX=x;
+  pan.getAnimations().forEach(a=>a.cancel());pan.style.transform=`translateX(${x}px)`;
+  if(calm)return;
+  const mid=(o+x)/2,s=how==='push'?1.5:1.06,cx=innerWidth/2;
+  pan.animate([{transform:`translateX(${o}px)`},{transform:`translateX(${cx-(cx-mid)*s}px) scale(${s})`,offset:.42},{transform:`translateX(${x}px)`}],{duration:850,easing:'cubic-bezier(.5,.1,.15,1)'});
+}
+function drink(i,dir,how='slide',from=0){
+  di=(i+D.length)%D.length;const d=D[di];
+  bar.style.setProperty('--c',d.c);bar.classList.toggle('odd',di%2===1);
+  cut(d,how,dir,from);camera(PAN.drinks+di*.045,dir,how);fit(d.n);
+  $('#what').textContent=d.w;$('#taste').textContent=d.t;$('#price').textContent='€'+d.p;
+  const st=$('#strip');[...st.children].forEach((b,j)=>b.setAttribute('aria-current',j===di));
+  const b=st.children[di];st.scrollTo({left:b.offsetLeft-st.offsetLeft-st.clientWidth/2+26,behavior:calm?'auto':'smooth'});
+}
+function look(i){
+  spot=i;const s=SPOTS[i],box=$('#room'),im=$('#room img');
+  $$('#seg button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#spot').textContent=s.d;
+  const W=box.clientWidth,H=box.clientHeight,h=W*1890/1151,z=Math.max(s.z,H/h),cl=(v,a)=>Math.min(0,Math.max(a,v));
+  im.style.transform=`translate(${cl(W/2-s.x*W*z,W-W*z)}px,${cl(H*.45-s.y*h*z,H-h*z)}px) scale(${z})`;
+}
+function show(){
+  let v=location.hash.slice(1);if(!ORDER.includes(v))v='home';
+  if(v===view)return;
+  const first=!view,dir=first||ORDER.indexOf(v)>ORDER.indexOf(view)?1:-1;view=v;
+  /* hold the outgoing glass where it stands while the bar changes shape */
+  if(cur){cur.firstChild.getAnimations().forEach(a=>a.finish());const q=cur.getBoundingClientRect();cur.style.cssText+=`;transition:none;height:${q.height}px;left:${q.left}px;top:${q.top}px;bottom:auto;transform:none`}
+  bar.dataset.v=v;
+  $$('nav a').forEach(a=>{const on=a.hash.slice(1)===(v==='menu'?'drinks':v);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  $$('.pg').forEach(p=>p.classList.toggle('on',p.id===(v==='room'?'room-p':v)));
+  const pg=$('.pg.on');pg.scrollTop=0;
+  if(!calm)pg.animate([{opacity:0,transform:`translateX(${dir*46}px)`},{opacity:1,transform:'none'}],{duration:480,delay:first?0:240,fill:'backwards',easing:'cubic-bezier(.2,.8,.2,1)'});
+  if(v==='drinks')drink(di,dir,'push');
+  else{
+    const d=v==='room'?null:D[GLASS[v]];
+    bar.style.setProperty('--c',d?d.c:'#c9d2d7');
+    cut(d,'push',dir);camera(PAN[v],dir,'push');fit(TITLE[v]);
+    if(v==='room'){look(spot);if(!calm)$('#room').animate([{transform:`scale(${dir>0?.7:1.6})`,transformOrigin:'50% 60%'},{transform:'none',transformOrigin:'50% 60%'}],{duration:850,easing:'cubic-bezier(.2,.75,.2,1)'})}
+  }
+}
+const go=v=>location.hash=v;
+
+/* Swipe the glass */
+{const g=$('#grab');let x0=null,dx=0;
+ g.onpointerdown=e=>{x0=e.clientX;dx=0;g.setPointerCapture(e.pointerId);cur?.firstChild.getAnimations().forEach(a=>a.finish())};
+ g.onpointermove=e=>{if(x0===null||!cur)return;dx=e.clientX-x0;
+   cur.firstChild.getAnimations().forEach(a=>a.cancel());cur.firstChild.style.transform=`translateX(${dx}px) skewX(${-dx/28}deg)`;pan.style.transform=`translateX(${Math.min(0,panX+dx*.35)}px)`};
+ const up=()=>{if(x0===null)return;x0=null;const n=cur?.firstChild;if(!n)return;
+   if(Math.abs(dx)<8){n.style.transform='';if(view==='home'){di=0;go('drinks')}return}
+   if(Math.abs(dx)>46){const dir=dx<0?1:-1;if(view==='home'){n.style.transform='';di=dir>0?1:D.length-1;go('drinks')}else drink(di+dir,dir,'slide',dx);return}
+   n.style.transform='';pan.style.transform=`translateX(${panX}px)`;if(!calm)n.animate([{transform:`translateX(${dx}px)`},{transform:'none'}],{duration:260,easing:'ease-out'})};
+ g.onpointerup=up;g.onpointercancel=up}
+$('#prev').onclick=()=>drink(di-1,-1);$('#next').onclick=()=>drink(di+1,1);
+addEventListener('keydown',e=>{if(view==='drinks'&&/^Arrow(Left|Right)$/.test(e.key)){const s=e.key==='ArrowLeft'?-1:1;drink(di+s,s)}});
+$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+/* Fill lists */
+$('#strip').innerHTML=D.map(d=>`<button aria-label="${d.n}"><img src="img/${d.i}.webp" alt=""></button>`).join('');
+[...$('#strip').children].forEach((b,i)=>b.onclick=()=>{if(i!==di)drink(i,i>di?1:-1)});
+const item=(n,w,p)=>`<div class="it"><b>${n}</b><i>€${p}</i><span>${w}</span></div>`;
+$('#list').innerHTML='<h2 class="any">Cocktails</h2>'+D.map(d=>item(d.n,d.w,d.p)).join('')+Object.entries(MENU).map(([h,l])=>`<h2 class="any">${h}</h2>`+l.map(x=>item(...x)).join('')).join('')+'<p class="note">Sample menu. Tell us about any allergy before you order.</p>';
+$('#seg').innerHTML=SPOTS.map(s=>`<button>${s.n}</button>`).join('');
+$$('#seg button').forEach((b,i)=>b.onclick=()=>look(i));
+$('#take').onclick=()=>{$('#seat'+spot).checked=true;go('book')};
+
+/* Opening hours */
+const now=new Date(),DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],hh=h=>String(h%24).padStart(2,'0')+':00';
+{const d=now.getDay(),h=now.getHours(),y=(d+6)%7;let t;
+ if(HOURS[y]&&h<HOURS[y]-24)t='Open now until '+hh(HOURS[y]);
+ else if(HOURS[d]&&h>=18)t='Open now until '+hh(HOURS[d]);
+ else if(HOURS[d])t='Open tonight, 18:00 to '+hh(HOURS[d]);
+ else t='Closed today. Open Tuesday from 18:00';
+ $('#open').textContent=t}
+
+/* Booking */
+const chip=(g,i,v,l,on)=>`<label><input type="radio" name="${g}" id="${g}${i}" value="${v}"${on?' checked':''}><span>${l}</span></label>`;
+{const ds=[];for(let i=0;ds.length<9;i++){const x=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if(HOURS[x.getDay()])ds.push(x)}
+ $('#days').innerHTML=ds.map((x,i)=>{const l=x.toLocaleDateString('en-GB',{day:'numeric',month:'short'});return chip('day',i,DAY[x.getDay()]+' '+l,DAY[x.getDay()].slice(0,3)+'<br>'+l,!i)}).join('')}
+$('#times').innerHTML=['18:00','19:00','20:00','21:00','22:00','23:00'].map((t,i)=>chip('time',i,t,t,i===3)).join('');
+$('#ppl').innerHTML=[1,2,3,4,5,6].map((n,i)=>chip('ppl',i,n,n,n===2)).join('');
+$('#seats').innerHTML=SPOTS.map((s,i)=>chip('seat',i,s.n,s.n,!i)).join('');
+$('#form').onsubmit=e=>{e.preventDefault();
+  const f=k=>$(`[name=${k}]:checked`).value,n=$('#name').value.trim(),t=$('#tel').value.trim(),er=$('#err');
+  if(!n){er.textContent='Add a name for the table.';$('#name').focus();return}
+  if(t.replace(/\D/g,'').length<7){er.textContent='Add a phone number with at least 7 digits.';$('#tel').focus();return}
+  er.textContent='';const b=$('#done');b.innerHTML='<p class="big"></p><p></p><p>Preview only: this form is not connected to the bar yet, so no table is held.</p>';
+  b.children[0].textContent=`${f('day')} at ${f('time')}`;b.children[1].textContent=`${n}, table for ${f('ppl')}, ${f('seat').toLowerCase()}`;
+  $('#form').reset();$('#book').scrollTo({top:0,behavior:calm?'auto':'smooth'});b.focus({preventScroll:true})};
+
+addEventListener('hashchange',show);
+let rw=innerWidth,rt;addEventListener('resize',()=>{if(innerWidth===rw)return;rw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{fit(view==='drinks'?D[di].n:TITLE[view]);if(view==='room')look(spot);camera(view==='drinks'?PAN.drinks+di*.045:PAN[view],1,'slide')},120)});
+(document.fonts?.load?Promise.race([document.fonts.load('750 80px Anybody'),new Promise(r=>setTimeout(r,1200))]):Promise.resolve()).then(show,show);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
