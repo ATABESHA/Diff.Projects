@@ -29,10 +29,11 @@ button{border:0;background:none;padding:0;cursor:pointer}
 .main{background:var(--acc);color:var(--on);font-weight:600;border-radius:12px;min-height:48px;padding:0 18px;width:100%}
 input,select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px;font-size:17px;appearance:none;-webkit-appearance:none}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.list{background:var(--card);border-radius:16px;overflow:hidden}
+.list{background:var(--card);border-radius:16px}
+.list .row:first-child{border-radius:16px 16px 0 0}.list .row:last-child{border-radius:0 0 16px 16px}.list .row:only-child{border-radius:16px}
 .row{display:flex;align-items:center;gap:12px;min-height:72px;padding:10px 14px;color:inherit;text-decoration:none;width:100%;text-align:left}
 .row+.row{border-top:1px solid var(--line)}
-a.row:active,.row button:active{opacity:.55}
+a.row:active{background:var(--line)}
 .ic{width:50px;height:50px;border-radius:12px;flex:none;object-fit:cover;display:grid;place-items:center;color:#fff;font-weight:700;font-size:22px}
 .t{flex:1;min-width:0;text-align:left}
 .t b,.t span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -186,6 +187,16 @@ $('scan').onclick=async()=>{
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('add').onclick=()=>openForm(-1); $('edit').onclick=()=>{editing=!editing;draw()}; $('q').oninput=draw;
 draw();
+// iPhone can leave tapped rows unpainted after a page is closed, so build the rows again on return.
+let away=false, beat=Date.now(), touching=false;
+const back=()=>{ if(!away||touching||document.hidden) return; away=false; if(document.activeElement&&$('out').contains(document.activeElement)) document.activeElement.blur(); draw(); requestAnimationFrame(()=>requestAnimationFrame(draw)) };
+$('out').addEventListener('click',e=>{ if(e.target.closest('a.row')){ away=true; setTimeout(()=>{away=true;back()},700) } });
+addEventListener('touchstart',()=>{touching=true},{passive:true});
+for(const t of ['touchend','touchcancel']) addEventListener(t,()=>{touching=false},{passive:true});
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) away=true; else {touching=false; back()} });
+for(const t of ['pageshow','focus']) addEventListener(t,()=>{touching=false; away=true; back()});
+// Some returns send no event at all: notice that the app was paused.
+setInterval(()=>{ const n=Date.now(); if(n-beat>3000){touching=false; away=true} beat=n; back() },1000);
 if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
