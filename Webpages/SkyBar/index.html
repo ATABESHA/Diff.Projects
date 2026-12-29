@@ -43,10 +43,10 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;bo
 /* Bar */
 #shelf{position:absolute;left:0;top:0;height:72dvh;width:auto;min-width:125vw;max-width:none;object-fit:cover;object-position:50% 80%;will-change:transform;-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
 #tint{position:absolute;inset:0 0 28% 0;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent);mix-blend-mode:soft-light;opacity:.85;transition:background-color .6s}
-#rail{position:absolute;inset:0;bottom:auto;height:62dvh;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 19vw}
+#rail{position:absolute;inset:0;bottom:auto;height:62dvh;display:flex;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;overscroll-behavior:none;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 19vw}
 #rail::-webkit-scrollbar,#rooms::-webkit-scrollbar,#desk::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
 .sl{flex:0 0 62vw;scroll-snap-align:center;height:100%;position:relative}
-.sl>div{position:absolute;left:50%;bottom:4.2dvh;will-change:transform;transform-origin:50% 100%}
+.sl>div{position:absolute;left:50%;bottom:4.2dvh;transform:translateX(-50%)}
 .sl img{width:auto;max-width:none;height:calc(var(--k)*40dvh)}
 .sl .ref{position:absolute;left:0;top:98.5%}
 /* Smoked negroni: live fire behind the glass, smoke in front */
@@ -63,7 +63,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;bo
 .ar:disabled{opacity:.3;cursor:default}
 
 /* Lounge */
-#rooms{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#rooms{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;overscroll-behavior:none;scroll-snap-type:x mandatory;scrollbar-width:none}
 .rm{flex:0 0 100%;scroll-snap-align:center;position:relative;overflow:hidden}
 .rm img{position:absolute;left:-12%;top:0;width:124%;height:68dvh;object-fit:cover;object-position:50% 88%;will-change:transform}
 #lounge::after{content:"";position:absolute;inset:46dvh 0 0;background:linear-gradient(transparent,#0f0f0fd9 14dvh,var(--black) 21dvh);pointer-events:none}
@@ -269,7 +269,7 @@ function bar(){rq=0;
   const w=slides[0].offsetWidth;if(!w)return;
   const x=rail.scrollLeft/w,m=D.length-1,sh=$('#shelf'),room=sh.offsetWidth-innerWidth;
   sh.style.transform=`translateX(${-Math.max(0,room)*(.12+.76*cl(x/m,-.05,1.05))}px)`;
-  slides.forEach((s,i)=>{const o=i-x,a=Math.min(Math.abs(o),1.6);s.firstChild.style.transform=`translateX(-50%) scale(${1-a*.34}) rotate(${calm?0:cl(o,-1,1)*5}deg)`;s.firstChild.style.opacity=1-a*.5});
+  slides.forEach((s,i)=>{const o=i-x,a=Math.min(Math.abs(o),1.6);s.firstChild.style.opacity=1-a*.55});
   const i=cl(Math.round(x),0,m);if(i!==di)drink(i);
   Fire.near=Math.abs(x-FI)<.95;Fire.wake();
 }
