@@ -6,16 +6,19 @@
 <meta name="theme-color" content="#2f9fdc"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Alexandre run"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>@font-face{font-family:'Lilita One';src:url(lilita-one.woff2) format('woff2');font-display:swap}@font-face{font-family:Nunito;font-weight:700;src:url(nunito-700.woff2) format('woff2');font-display:swap}@font-face{font-family:Nunito;font-weight:900;src:url(nunito-900.woff2) format('woff2');font-display:swap}</style>
+<script>if(navigator.standalone)document.documentElement.classList.add('app')</script>
 <style>
 :root{--blue:#0b4f9c;--sun:#ffc629;--red:#e23d2b;--cream:#fff6e3;--ink:#12305c;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:calc(100% + var(--gap,0px));overflow:hidden;background:#62c3e8;color:var(--ink);font:700 17px/1.4 Nunito,system-ui,sans-serif;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-canvas{position:fixed;left:0;top:0;width:100%;height:calc(100% + var(--gap,0px));display:block}
+html,body{margin:0;height:100%;overflow:hidden;background:#62c3e8;color:var(--ink);font:700 17px/1.4 Nunito,system-ui,sans-serif;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+/* iOS 26 launches Home Screen apps one status bar too short unless the page itself is 100vh tall (WebKit 301108) */
+@media (display-mode:standalone),(display-mode:fullscreen){html,body{height:100vh}}html.app,html.app body{height:100vh}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 [hidden]{display:none!important}
 button{font:400 24px 'Lilita One',system-ui,sans-serif;color:var(--ink);background:var(--sun);border:0;border-radius:18px;min-height:60px;padding:10px 38px;box-shadow:0 6px 0 #c98a00;cursor:pointer}
 button:active{transform:translateY(4px);box-shadow:0 2px 0 #c98a00}
 button:focus-visible{outline:4px solid #fff;outline-offset:3px}
-.scr{position:fixed;inset:0 0 calc(var(--gap,0px)*-1);display:flex;flex-direction:column;align-items:center;padding:calc(var(--t) + 26px) 20px calc(var(--b) + 26px)}
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(var(--t) + 26px) 20px calc(var(--b) + 26px)}
 h1,h2{font:400 clamp(46px,17vw,100px)/.88 'Lilita One',system-ui,sans-serif;margin:0;color:#fff;text-align:center;text-shadow:0 5px 0 var(--blue),0 9px 22px #0b2f6055}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -33,7 +36,7 @@ h1,h2{font:400 clamp(46px,17vw,100px)/.88 'Lilita One',system-ui,sans-serif;marg
 #pw{position:fixed;left:14px;top:calc(var(--t) + 74px);display:grid;gap:8px;pointer-events:none}
 #pw div{width:132px;background:#fff;border-radius:12px;padding:5px 10px 8px;font-size:14px;font-weight:900}
 #pw b{display:block;height:6px;border-radius:3px;background:var(--red);transform-origin:left}
-#brd{position:fixed;left:14px;bottom:calc(var(--b) + 18px - var(--gap,0px));background:#fff;box-shadow:0 4px 0 #0b2f6040;border-radius:16px;min-height:54px;padding:6px 14px;font-size:18px;display:flex;gap:8px;align-items:center}
+#brd{position:fixed;left:14px;bottom:calc(var(--b) + 26px);background:#fff;box-shadow:0 4px 0 #0b2f6040;border-radius:16px;min-height:54px;padding:6px 14px;font-size:18px;display:flex;gap:8px;align-items:center}
 #toast{position:fixed;left:50%;top:calc(var(--t) + 84px);transform:translateX(-50%);background:var(--cream);border-radius:14px;padding:8px 16px;font-size:16px;font-weight:900;text-align:center;width:max-content;max-width:86vw;pointer-events:none}
 #quiz{position:fixed;left:50%;top:calc(var(--t) + 86px);transform:translateX(-50%);width:min(350px,calc(100vw - 28px));background:var(--cream);border-radius:20px;padding:8px 12px 12px;text-align:center;pointer-events:none;box-shadow:0 5px 0 #0b2f6035}
 #quiz b{display:block;font:400 clamp(32px,10vw,42px)/1.15 'Lilita One',system-ui,sans-serif}
@@ -96,7 +99,7 @@ dd{margin:0;text-align:right;font:400 26px 'Lilita One',system-ui,sans-serif}
 .it span{display:flex;gap:6px}.bar{grid-column:1/3;height:10px;border-radius:5px;background:#e3d7bd;overflow:hidden}.bar i{display:block;height:100%;background:#2aa87e}
 </style>
 <section id="shop" class="scr pan" hidden><h2>Shop</h2><div class="bank"></div><div class="list" id="shopl"></div><button data-close>Done</button></section>
-<section id="mis" class="scr pan" hidden><h2>Missions</h2><div class="bank"></div><div class="list" id="misl"></div><button data-close>Done</button></section>
+<section id="mis" class="scr pan" hidden><h2>Missions</h2><div class="bank"></div><div class="list" id="misl"></div><small id="ver" style="color:#cfe3ff;font-size:13px"></small><button data-close>Done</button></section>
 
 <script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
 <script type="module">
@@ -406,7 +409,7 @@ function section(){
    if(r<.17&&s>250){put('train',l,s+6,CAR,{come:1});G.clear[l+1]=s+6+75}
    else if(r<.62){const a=s+(roof?RAMP:R()*4);put('train',l,a,CAR);if(roof||R()<.45)put('train',l,a+CAR,CAR)}
    else if(r<.76)put('low',l,mid,.3);else if(r<.9)put('high',l,mid,.2)}}
- if(s>G.nextPow){const sky=[0,130,260,390].every(q=>placeAt(s+q)!='tunnel');put(pick(['ball','ball','magnet','double','swap','board','bolt','bolt',...(sky?['fly','fly','fly']:[])]),safe,s+L+3,0,{pick:1});G.nextPow=s+190+R()*130}
+ if(s>G.nextPow){const sky=[0,130,260,390].every(q=>placeAt(s+q)!='tunnel');put(pick(['ball','ball','magnet','double','swap','board','board','bolt','bolt',...(sky?['fly','fly','fly']:[])]),safe,s+L+3,0,{pick:1});G.nextPow=s+190+R()*130}
  G.plan.push({s,L,safe,act,mid});if(G.plan.length>12)G.plan.shift();G.next=s+Math.max(L,roof?RAMP+CAR*2+2:0)+v*.75+5}
 const fill=()=>{while(G.next<G.dist+VIEW+10)section()};
 const act={
@@ -506,7 +509,7 @@ function pose(dt){
  const base=G.y>4?G.y-.4:G.y>=TOP-.8?TOP:G.y*.25;G.camY=(G.camY||0)+(base-(G.camY||0))*Math.min(1,dt*5);
  const sh=dead&&!calm?Math.max(0,.3-G.dead)*.8:0,mix=(a,b,t)=>a+(b-a)*t,e=dead?clamp((G.dead-.2)*1.6,0,1):0,c=e*e*(3-2*e),n=menu?0:clamp((G.gz-2.6)/1.4,0,1)*(1-c);
  const x=mix(G.x*.72,G.x,c)+(R()-.5)*sh;cam.position.set(x,mix(menu?4.3:4.75+.35*n,run_=='boy'?3.2:2.9,c)+G.camY+(R()-.5)*sh,mix(menu?6.4:8.1+.9*n,5.7,c));cam.lookAt(mix(x*.94,G.x,c),mix(1.75,.95,c)+G.camY*mix(.85,1,c),mix(-6,.6,c));
- if(G.sayT>0){cam.updateMatrixWorld();V3.set(G.gx,G.gy+(run_=='boy'?1.75:2.15),G.gz).project(cam);const e=$('say'),w=e.offsetWidth;e.style.transform=`translate(${clamp((V3.x+1)/2*innerWidth-w/2,8,innerWidth-w-8)}px,${Math.min((1-V3.y)/2*tall()-44,tall()-60)}px)`}}
+ if(G.sayT>0){cam.updateMatrixWorld();V3.set(G.gx,G.gy+(run_=='boy'?1.75:2.15),G.gz).project(cam);const e=$('say'),w=e.offsetWidth;e.style.transform=`translate(${clamp((V3.x+1)/2*innerWidth-w/2,8,innerWidth-w-8)}px,${Math.min((1-V3.y)/2*innerHeight-44,innerHeight-60)}px)`}}
 const V3=new T.Vector3
 
 /* ---------- screens ---------- */
@@ -515,12 +518,12 @@ function show(){const h=G.mode=='menu'?'':fmt(G.score)+'|'+G.coins;if(h!=hud){hu
  const p=G.mode=='run'?[['Magnet',G.magnet,'magnet'],['Double score',G.double,'double'],['Balloons',G.fly,'fly'],['Super speed',G.bolt,'bolt'],['Scooter',G.board,'board']].filter(a=>a[1]>0):[],w=$('pw'),key=p.map(a=>a[0]).join();if(w.dataset.k!=key){w.dataset.k=key;w.innerHTML=p.map(a=>`<div>${a[0]}<b></b></div>`).join('')}
  p.forEach((a,i)=>w.children[i].lastChild.style.transform=`scaleX(${Math.min(1,a[1]/span(a[2]))})`);
  const bn=G.mode=='run'&&!(G.board>0)&&SV.boards>0?SV.boards:0;if(bn!=show.b){show.b=bn;$('brd').hidden=!bn;$('brdn').textContent=bn}}
-function begin(){wake();reset();G.mode='run';$('start').hidden=$('over').hidden=true;$('hud').hidden=false}
+function begin(){if(SV.boards<1){SV.boards=1;save()}wake();reset();G.mode='run';$('start').hidden=$('over').hidden=true;$('hud').hidden=false}
 function finish(){SV.bank+=G.coins;save();$('msg').textContent='';const nb=G.score>best;if(nb){best=G.score;store.set('best',Math.floor(best))}$('ot').textContent=G.out?'Out of chances!':nb?'New best!':'Caught you!';$('os').textContent=fmt(G.score);$('oc').textContent=G.coins;$('ob').textContent=fmt(best);$('over').hidden=false;$('hud').hidden=true;quizCard(null)}
 function pause(){if(G.mode!='run'||cd)return;G.mode='pause';$('paused').hidden=false}
 const ITEMS=[['board','Scooter','One ride. It saves you from one crash.',60],['u:magnet','Longer magnet','',150],['u:double','Longer double score','',150],['u:board','Longer scooter rides','',200],['u:bolt','Longer super speed','',200],['glasses','Sunglasses','You see them when they get caught.',150],['cap','Red cap','',200],['party','Party hat','',250],['cape','Hero cape','It flies behind them as they run.',400],['crown','Golden crown','',800]];
 const cost=i=>i[0][1]==':'?i[3]*((SV.up[i[0].slice(2)]||0)+1):i[3];
-function shop(){for(const e of document.querySelectorAll('.bank'))e.textContent=fmt(SV.bank)+' coins';
+function shop(){$('ver').textContent='Version 10, screen '+innerWidth+' x '+innerHeight+' of '+screen.height;for(const e of document.querySelectorAll('.bank'))e.textContent=fmt(SV.bank)+' coins';
  $('shopl').innerHTML=ITEMS.map((i,n)=>{const k=i[0],u=k[1]==':'&&k.slice(2),c=cost(i),max=u&&SV.up[u]>=3;return`<div class="it"><b>${i[1]}</b><small>${u?'Level '+SV.up[u]+' of 3':k=='board'?i[2]+' You have '+SV.boards+'.':i[2]||'For him, her or both.'}</small>${SV.own[k]?`<span>${['boy','girl'].map(w=>`<button class="${SV.wear[w][k]?'on':'off'}" aria-pressed="${!!SV.wear[w][k]}" data-w="${w}" data-k="${k}">${w=='boy'?'Him':'Her'}</button>`).join('')}</span>`:`<button data-b="${n}" ${max||SV.bank<c?'disabled':''}>${max?'Full':c}</button>`}</div>`}).join('');
  $('misl').innerHTML=`<div class="it"><b>Maths gates</b><small>${SV.maths?`Level ${SV.ml+1} of 10: ${STEPS[SV.ml][0]}. ${fmt(SV.right)} right so far.`:'Turned off'}</small><button class="${SV.maths?'on':'off'}" data-m="0">${SV.maths?'On':'Off'}</button>${SV.maths?`<span class="lv"><button data-m="-1" ${SV.ml?'':'disabled'}>Easier</button><button data-m="1" ${SV.ml<9?'':'disabled'}>Harder</button></span>`:''}</div>`+SV.mis.map(m=>`<div class="it"><b>${text(m)}</b><small>${fmt(Math.min(m.p,goal(m)))} of ${fmt(goal(m))}</small><span><b>+${prize(m)}</b></span><div class="bar"><i style="width:${Math.min(100,m.p/goal(m)*100)}%"></i></div></div>`).join('')}
 $('shopl').onclick=e=>{const b=e.target.closest('button');if(!b)return;wake();if(b.dataset.b){const i=ITEMS[b.dataset.b],k=i[0],c=cost(i);if(SV.bank<c)return;SV.bank-=c;if(k=='board')SV.boards++;else if(k[1]==':')SV.up[k.slice(2)]++;else{SV.own[k]=1;wear('boy',k,1);wear('girl',k,1)}sfx.power()}else wear(b.dataset.w,b.dataset.k,!SV.wear[b.dataset.w][b.dataset.k]);save();shop()};
@@ -546,10 +549,7 @@ document.addEventListener('touchmove',e=>{if(!e.target.closest?.('.list'))e.prev
 addEventListener('keydown',e=>{const k=e.key;if(G.mode=='run'){const f={ArrowLeft:()=>act.move(-1),a:()=>act.move(-1),ArrowRight:()=>act.move(1),d:()=>act.move(1),ArrowUp:act.jump,w:act.jump,' ':act.jump,ArrowDown:act.down,s:act.down,b:ride,p:pause,Escape:pause}[k];if(f){e.preventDefault();if(!e.repeat)f()}}else if(G.mode=='pause'&&(k=='p'||k=='Escape'))resume()});
 
 let baseFov=64;
-/* iOS Home Screen apps report a height that is one status bar too short: measure the gap and fill it */
-let gap=0;const tall=()=>innerHeight+gap;
-function size(){const miss=screen.height-innerHeight;gap=navigator.standalone===true&&innerWidth<innerHeight&&miss>0&&miss<100?miss:0;document.documentElement.style.setProperty('--gap',gap+'px');
- const w=innerWidth,h=tall();ren.setSize(w,h,false);cam.aspect=w/h;baseFov=cam.fov=w<h?64:52;cam.updateProjectionMatrix()}
+function size(){const w=innerWidth,h=innerHeight;ren.setSize(w,h,false);cam.aspect=w/h;baseFov=cam.fov=w<h?64:52;cam.updateProjectionMatrix()}
 addEventListener('resize',size);addEventListener('pageshow',size);document.addEventListener('visibilitychange',()=>document.hidden||size());for(const t of[150,600,1500])setTimeout(size,t);size();
 let last=0;function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(G.mode!='pause'){const n=Math.ceil(dt/.017)||1;for(let i=0;i<n;i++)step(dt/n);pose(dt)}show();ren.render(scene,cam);requestAnimationFrame(frame)}
 /* load the characters, their faces and their laughs, showing real progress */
