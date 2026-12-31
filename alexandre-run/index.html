@@ -74,13 +74,13 @@ h1,h2{font:400 clamp(46px,17vw,100px)/.88 'Lilita One',system-ui,sans-serif;marg
 <style>
 #over,#paused{background:#0b4f9cd0;justify-content:center;gap:18px}
 #over h2,#paused h2{font-size:clamp(46px,14vw,72px)}
-#over .duo{flex:0 0 32vh;margin:0}
+#peek{margin:0;background:var(--cream);border-radius:14px;padding:10px 18px;font-size:18px;text-align:center}#over .duo{flex:0 0 32vh;margin:0}
 dl{display:grid;grid-template-columns:1fr auto;gap:4px 30px;background:var(--cream);border-radius:20px;padding:16px 24px;margin:0;width:min(320px,100%);font-size:19px}
 dd{margin:0;text-align:right;font:400 26px 'Lilita One',system-ui,sans-serif}
 .alt{background:#fff;box-shadow:0 6px 0 #a9bfdc;min-height:52px;font-size:20px}
 .alt:active{box-shadow:0 2px 0 #a9bfdc}
 </style>
-<section id="paused" class="scr" hidden><h2>Paused</h2><button id="resume">Keep running</button><button id="snd" class="alt">Sound: on</button></section>
+<section id="paused" class="scr" hidden><h2>Paused</h2><p id="peek" hidden>Nice try! A new question is waiting for you.</p><button id="resume">Keep running</button><button id="snd" class="alt">Sound: on</button></section>
 <section id="over" class="scr" hidden><h2 id="ot">Caught you!</h2><div class="duo"><img src="character.png" alt=""><img src="chaser.png" alt=""></div>
  <dl><dt>Score</dt><dd id="os">0</dd><dt>Coins</dt><dd id="oc">0</dd><dt>Best score</dt><dd id="ob">0</dd></dl>
  <button id="again">Run again</button><div class="row"><button class="alt" data-open="shop">Shop</button><button class="alt" data-open="mis">Missions</button><button id="swap2" class="alt">Swap</button></div></section>
@@ -520,10 +520,16 @@ function show(){const h=G.mode=='menu'?'':fmt(G.score)+'|'+G.coins;if(h!=hud){hu
  const bn=G.mode=='run'&&!(G.board>0)&&SV.boards>0?SV.boards:0;if(bn!=show.b){show.b=bn;$('brd').hidden=!bn;$('brdn').textContent=bn}}
 function begin(){if(SV.boards<1){SV.boards=1;save()}wake();reset();G.mode='run';$('start').hidden=$('over').hidden=true;$('hud').hidden=false}
 function finish(){SV.bank+=G.coins;save();$('msg').textContent='';const nb=G.score>best;if(nb){best=G.score;store.set('best',Math.floor(best))}$('ot').textContent=G.out?'Out of chances!':nb?'New best!':'Caught you!';$('os').textContent=fmt(G.score);$('oc').textContent=G.coins;$('ob').textContent=fmt(best);$('over').hidden=false;$('hud').hidden=true;quizCard(null)}
-function pause(){if(G.mode!='run'||cd)return;G.mode='pause';$('paused').hidden=false}
+/* Pausing (or leaving the app) during a question swaps it for a new one with full time; the old one comes back later. */
+function noPeeking(){const g=G.gate,on=!!g&&g.done===undefined&&G.dist>g.from&&G.y<4;$('peek').hidden=!on;if(!on)return;
+ if(SV.miss.length<6&&!SV.miss.some(m=>m.q[0]==g.q[0]))SV.miss.push({q:g.q,w:1});let n;for(let i=0;i<9;i++){n=ask();if(n.q[0]!=g.q[0])break}
+ const add=G.dist-g.from;for(const o of live)if(o.s>G.dist)o.s+=add;for(const c of coins)if(c.s>G.dist)c.s+=add;for(const q of G.plan)if(q.s+q.L>=g.s-1){q.s+=add;q.mid+=add}
+ G.next+=add;G.nextMath+=add;G.nextPow+=add;g.s+=add;g.from=G.dist;Object.assign(g,n);const q=G.plan.find(q=>q.act=='math'&&Math.abs(q.mid-g.s)<2);if(q)q.safe=g.at-1;
+ g.o.forEach((v,i)=>writeOn(banner[i],v));quizCard(null);save()}
+function pause(){if(G.mode!='run'||cd)return;noPeeking();G.mode='pause';$('paused').hidden=false}
 const ITEMS=[['board','Scooter','One ride. It saves you from one crash.',60],['u:magnet','Longer magnet','',150],['u:double','Longer double score','',150],['u:board','Longer scooter rides','',200],['u:bolt','Longer super speed','',200],['glasses','Sunglasses','You see them when they get caught.',150],['cap','Red cap','',200],['party','Party hat','',250],['cape','Hero cape','It flies behind them as they run.',400],['crown','Golden crown','',800]];
 const cost=i=>i[0][1]==':'?i[3]*((SV.up[i[0].slice(2)]||0)+1):i[3];
-function shop(){$('ver').textContent='Version 10, screen '+innerWidth+' x '+innerHeight+' of '+screen.height;for(const e of document.querySelectorAll('.bank'))e.textContent=fmt(SV.bank)+' coins';
+function shop(){$('ver').textContent='Version 11, screen '+innerWidth+' x '+innerHeight+' of '+screen.height;for(const e of document.querySelectorAll('.bank'))e.textContent=fmt(SV.bank)+' coins';
  $('shopl').innerHTML=ITEMS.map((i,n)=>{const k=i[0],u=k[1]==':'&&k.slice(2),c=cost(i),max=u&&SV.up[u]>=3;return`<div class="it"><b>${i[1]}</b><small>${u?'Level '+SV.up[u]+' of 3':k=='board'?i[2]+' You have '+SV.boards+'.':i[2]||'For him, her or both.'}</small>${SV.own[k]?`<span>${['boy','girl'].map(w=>`<button class="${SV.wear[w][k]?'on':'off'}" aria-pressed="${!!SV.wear[w][k]}" data-w="${w}" data-k="${k}">${w=='boy'?'Him':'Her'}</button>`).join('')}</span>`:`<button data-b="${n}" ${max||SV.bank<c?'disabled':''}>${max?'Full':c}</button>`}</div>`}).join('');
  $('misl').innerHTML=`<div class="it"><b>Maths gates</b><small>${SV.maths?`Level ${SV.ml+1} of 10: ${STEPS[SV.ml][0]}. ${fmt(SV.right)} right so far.`:'Turned off'}</small><button class="${SV.maths?'on':'off'}" data-m="0">${SV.maths?'On':'Off'}</button>${SV.maths?`<span class="lv"><button data-m="-1" ${SV.ml?'':'disabled'}>Easier</button><button data-m="1" ${SV.ml<9?'':'disabled'}>Harder</button></span>`:''}</div>`+SV.mis.map(m=>`<div class="it"><b>${text(m)}</b><small>${fmt(Math.min(m.p,goal(m)))} of ${fmt(goal(m))}</small><span><b>+${prize(m)}</b></span><div class="bar"><i style="width:${Math.min(100,m.p/goal(m)*100)}%"></i></div></div>`).join('')}
 $('shopl').onclick=e=>{const b=e.target.closest('button');if(!b)return;wake();if(b.dataset.b){const i=ITEMS[b.dataset.b],k=i[0],c=cost(i);if(SV.bank<c)return;SV.bank-=c;if(k=='board')SV.boards++;else if(k[1]==':')SV.up[k.slice(2)]++;else{SV.own[k]=1;wear('boy',k,1);wear('girl',k,1)}sfx.power()}else wear(b.dataset.w,b.dataset.k,!SV.wear[b.dataset.w][b.dataset.k]);save();shop()};
@@ -561,6 +567,6 @@ async function load(){const b=$('play');b.disabled=true;b.onclick=begin;
   reset();live.forEach(drop);live=[];coins=[];setRole(role);requestAnimationFrame(frame);b.disabled=false;b.textContent='Play'
  }catch{b.textContent='Try again';b.disabled=false;b.onclick=load}}
 const KIDS=4745646;load();
-window.barna={cam,scene,T,bolt,ask,STEPS,flocks,SV,ride,dressKid,shop,G,act,step,pose,begin,setRole};
+window.barna={pause,resume,cam,scene,T,bolt,ask,STEPS,flocks,SV,ride,dressKid,shop,G,act,step,pose,begin,setRole};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
