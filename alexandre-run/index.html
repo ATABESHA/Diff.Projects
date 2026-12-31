@@ -9,13 +9,13 @@
 <style>
 :root{--blue:#0b4f9c;--sun:#ffc629;--red:#e23d2b;--cream:#fff6e3;--ink:#12305c;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;background:#62c3e8;color:var(--ink);font:700 17px/1.4 Nunito,system-ui,sans-serif;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+html,body{margin:0;height:calc(100% + var(--gap,0px));overflow:hidden;background:#62c3e8;color:var(--ink);font:700 17px/1.4 Nunito,system-ui,sans-serif;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;left:0;top:0;width:100%;height:calc(100% + var(--gap,0px));display:block}
 [hidden]{display:none!important}
 button{font:400 24px 'Lilita One',system-ui,sans-serif;color:var(--ink);background:var(--sun);border:0;border-radius:18px;min-height:60px;padding:10px 38px;box-shadow:0 6px 0 #c98a00;cursor:pointer}
 button:active{transform:translateY(4px);box-shadow:0 2px 0 #c98a00}
 button:focus-visible{outline:4px solid #fff;outline-offset:3px}
-.scr{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(var(--t) + 26px) 20px calc(var(--b) + 26px)}
+.scr{position:fixed;inset:0 0 calc(var(--gap,0px)*-1);display:flex;flex-direction:column;align-items:center;padding:calc(var(--t) + 26px) 20px calc(var(--b) + 26px)}
 h1,h2{font:400 clamp(46px,17vw,100px)/.88 'Lilita One',system-ui,sans-serif;margin:0;color:#fff;text-align:center;text-shadow:0 5px 0 var(--blue),0 9px 22px #0b2f6055}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -33,7 +33,7 @@ h1,h2{font:400 clamp(46px,17vw,100px)/.88 'Lilita One',system-ui,sans-serif;marg
 #pw{position:fixed;left:14px;top:calc(var(--t) + 74px);display:grid;gap:8px;pointer-events:none}
 #pw div{width:132px;background:#fff;border-radius:12px;padding:5px 10px 8px;font-size:14px;font-weight:900}
 #pw b{display:block;height:6px;border-radius:3px;background:var(--red);transform-origin:left}
-#brd{position:fixed;left:14px;bottom:calc(var(--b) + 18px);background:#fff;box-shadow:0 4px 0 #0b2f6040;border-radius:16px;min-height:54px;padding:6px 14px;font-size:18px;display:flex;gap:8px;align-items:center}
+#brd{position:fixed;left:14px;bottom:calc(var(--b) + 18px - var(--gap,0px));background:#fff;box-shadow:0 4px 0 #0b2f6040;border-radius:16px;min-height:54px;padding:6px 14px;font-size:18px;display:flex;gap:8px;align-items:center}
 #toast{position:fixed;left:50%;top:calc(var(--t) + 84px);transform:translateX(-50%);background:var(--cream);border-radius:14px;padding:8px 16px;font-size:16px;font-weight:900;text-align:center;width:max-content;max-width:86vw;pointer-events:none}
 #quiz{position:fixed;left:50%;top:calc(var(--t) + 86px);transform:translateX(-50%);width:min(350px,calc(100vw - 28px));background:var(--cream);border-radius:20px;padding:8px 12px 12px;text-align:center;pointer-events:none;box-shadow:0 5px 0 #0b2f6035}
 #quiz b{display:block;font:400 clamp(32px,10vw,42px)/1.15 'Lilita One',system-ui,sans-serif}
@@ -506,7 +506,7 @@ function pose(dt){
  const base=G.y>4?G.y-.4:G.y>=TOP-.8?TOP:G.y*.25;G.camY=(G.camY||0)+(base-(G.camY||0))*Math.min(1,dt*5);
  const sh=dead&&!calm?Math.max(0,.3-G.dead)*.8:0,mix=(a,b,t)=>a+(b-a)*t,e=dead?clamp((G.dead-.2)*1.6,0,1):0,c=e*e*(3-2*e),n=menu?0:clamp((G.gz-2.6)/1.4,0,1)*(1-c);
  const x=mix(G.x*.72,G.x,c)+(R()-.5)*sh;cam.position.set(x,mix(menu?4.3:4.75+.35*n,run_=='boy'?3.2:2.9,c)+G.camY+(R()-.5)*sh,mix(menu?6.4:8.1+.9*n,5.7,c));cam.lookAt(mix(x*.94,G.x,c),mix(1.75,.95,c)+G.camY*mix(.85,1,c),mix(-6,.6,c));
- if(G.sayT>0){cam.updateMatrixWorld();V3.set(G.gx,G.gy+(run_=='boy'?1.75:2.15),G.gz).project(cam);const e=$('say'),w=e.offsetWidth;e.style.transform=`translate(${clamp((V3.x+1)/2*innerWidth-w/2,8,innerWidth-w-8)}px,${Math.min((1-V3.y)/2*innerHeight-44,innerHeight-60)}px)`}}
+ if(G.sayT>0){cam.updateMatrixWorld();V3.set(G.gx,G.gy+(run_=='boy'?1.75:2.15),G.gz).project(cam);const e=$('say'),w=e.offsetWidth;e.style.transform=`translate(${clamp((V3.x+1)/2*innerWidth-w/2,8,innerWidth-w-8)}px,${Math.min((1-V3.y)/2*tall()-44,tall()-60)}px)`}}
 const V3=new T.Vector3
 
 /* ---------- screens ---------- */
@@ -546,8 +546,11 @@ document.addEventListener('touchmove',e=>{if(!e.target.closest?.('.list'))e.prev
 addEventListener('keydown',e=>{const k=e.key;if(G.mode=='run'){const f={ArrowLeft:()=>act.move(-1),a:()=>act.move(-1),ArrowRight:()=>act.move(1),d:()=>act.move(1),ArrowUp:act.jump,w:act.jump,' ':act.jump,ArrowDown:act.down,s:act.down,b:ride,p:pause,Escape:pause}[k];if(f){e.preventDefault();if(!e.repeat)f()}}else if(G.mode=='pause'&&(k=='p'||k=='Escape'))resume()});
 
 let baseFov=64;
-function size(){const w=innerWidth,h=innerHeight;ren.setSize(w,h,false);cam.aspect=w/h;baseFov=cam.fov=w<h?64:52;cam.updateProjectionMatrix()}
-addEventListener('resize',size);size();
+/* iOS Home Screen apps report a height that is one status bar too short: measure the gap and fill it */
+let gap=0;const tall=()=>innerHeight+gap;
+function size(){const miss=screen.height-innerHeight;gap=navigator.standalone===true&&innerWidth<innerHeight&&miss>0&&miss<100?miss:0;document.documentElement.style.setProperty('--gap',gap+'px');
+ const w=innerWidth,h=tall();ren.setSize(w,h,false);cam.aspect=w/h;baseFov=cam.fov=w<h?64:52;cam.updateProjectionMatrix()}
+addEventListener('resize',size);addEventListener('pageshow',size);document.addEventListener('visibilitychange',()=>document.hidden||size());for(const t of[150,600,1500])setTimeout(size,t);size();
 let last=0;function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(G.mode!='pause'){const n=Math.ceil(dt/.017)||1;for(let i=0;i<n;i++)step(dt/n);pose(dt)}show();ren.render(scene,cam);requestAnimationFrame(frame)}
 /* load the characters, their faces and their laughs, showing real progress */
 async function load(){const b=$('play');b.disabled=true;b.onclick=begin;
